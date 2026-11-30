@@ -1,0 +1,62 @@
+# Product
+
+<!-- impeccable:product-schema 1 -->
+
+## Platform
+
+web
+
+## Users
+
+Pakistani SMEs, established companies, and enterprises. Daily users include business owners, managers, accountants, sales teams, HR professionals, warehouse staff, procurement teams, manufacturing personnel, and system administrators with varying levels of technical knowledge.
+
+## Product Purpose
+
+QuanLinx is a customizable ERP frontend for managing business operations including sales, purchases, inventory, accounting, CRM, employees, manufacturing, and reporting. Success means users can efficiently manage daily work through an intuitive interface that adapts to their installed applications, features, permissions, company configuration, and industry needs.
+
+## Positioning
+
+A React frontend that can be configured for different business implementations and will later connect to customer-managed Odoo 20 Community installations. Phase 01 is frontend-only and uses realistic mock data.
+
+## Operating Context
+
+Users work daily across business operations in professionally configured company and enterprise implementations. A simplified, guided experience for small shops is a later goal and is outside this phase.
+
+## Capabilities and Constraints
+
+- Phase 01 established the interactive React foundation, responsive shell, component showcase, Contacts demonstration, sample form, typed provider contracts, and mock data.
+- Phase 02 adds the complete frontend-only mock authentication experience: sign-in, recovery/reset, invitations, activation, two-factor and recovery-code verification, database selection, session restoration and expiry, protected routes, access denied, and sign-out.
+- Phase 03 adds a customer-facing business dashboard, reusable responsive application shell, metadata-driven company navigation, three demonstration business configurations, global command search, and categorized mock notifications.
+- Phase 04 adds a metadata-driven Universal View Engine with typed schemas, registered field/renderer/action registries, safe unsupported-metadata fallback, and shared List, Form, Kanban, Calendar, Graph, Pivot, and Activity views across ten demonstration models. All data, calculations, permissions, and workflow transitions remain synthetic and in-memory. See `docs/phase-04.md` and `screenshots/phase-04-review-20261130/`.
+- Phase 05 adds a metadata-driven field/widget library with registered standard, relational, transactional, business, file/media, and record-communication widgets, structured conditions, formatting, validation, and safe fallbacks. All values, calculations, permissions, and activity state remain synthetic and in-memory. See `docs/phase-05.md` and `screenshots/phase-05-review-20261130/`.
+- Phase 06 extends the Application Center into a reusable metadata-driven catalog with 26 illustrative applications, dependency and lifecycle contracts, simulated install/update/uninstall flows, reusable configuration routes, and dynamic navigation/search/dashboard integration. Installation, feature enablement, permissions, and settings remain separate mock concerns; no real module is installed and no full Settings Center is added. See `docs/phase-06.md` and `screenshots/phase-06-review-20261130/`.
+- Odoo 20 Community integration follows after frontend development; no live integration is implemented or tested in the current phases.
+- Odoo remains authoritative for business calculations, permissions, validation, and workflow execution.
+- Do not build SaaS infrastructure, database provisioning, subscriptions, or a separate ERP business engine.
+- Preserve the existing QuanLinx brand and Spectrum V1.0 identity. The approved visual reference PDF and pilot repository are not available in the current project folder.
+- Universal Odoo compatibility has not been established.
+
+## Brand Commitments
+
+- Brand: QuanLinx.
+- Brand philosophy: “Powerful underneath. Peaceful on the surface.”
+- Design system: QuanLinx Spectrum V1.0.
+- Typography: Space Grotesk headings and Inter interface text.
+- Iconography: Hugeicons Stroke Rounded; standalone monochromatic outline icons for primary actions and navigation.
+- Use warm neutral surfaces, soft functional accents, restrained shadows, no gradients, and no decorative icon containers.
+
+## Evidence on Hand
+
+The user supplied the Spectrum V1.0 tokens and requirements in the project brief. No logo, wordmark, guidelines PDF, or pilot source files were found in the project folder. Any demonstration business data must be synthetic and clearly labeled.
+
+## Product Principles
+
+- Keep complex ERP capability calm and learnable.
+- Adapt the interface to business configuration and permissions.
+- Keep visual components independent of backend providers.
+- Treat mock content as demonstration data, not customer data.
+- Leave business authority with the future Odoo provider.
+
+## Accessibility & Inclusion
+
+Use semantic HTML, keyboard-accessible interactions, visible focus states, and responsive layouts for users with varying levels of technical knowledge.

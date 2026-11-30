@@ -1,0 +1,15 @@
+node_modules/
+dist/
+coverage/
+.vite/
+*.tsbuildinfo
+.env
+.env.*
+*.local
+*.log
+test-results/
+playwright-report/
+.build003-scratch/
+.impeccable/
+.DS_Store
+Thumbs.db
