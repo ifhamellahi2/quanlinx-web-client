@@ -1,3 +1,4 @@
+import assert from "node:assert/strict";
 import { existsSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { chromium } from "playwright";
@@ -17,53 +18,99 @@ const viewports = [
   [1024, 768], [1280, 800], [1440, 900], [1920, 1080],
 ];
 const checks = [
-  ["/", null],
-  ["/data/res.partner", null],
-  ["/data/sale.order", "Kanban"],
-  ["/data/sale.order", "Graph"],
-  ["/apps", null],
-  ["/settings", null],
-  ["/work/pos", null],
+  ["/", /Business overview/i],
+  ["/data/res.partner", /customer/i],
+  ["/data/sale.order", /sales/i, "Kanban"],
+  ["/data/sale.order", /sales/i, "Revenue graph"],
+  ["/apps", /Application Center/i],
+  ["/settings", /settings/i],
+  ["/work/pos", /Point of Sale/i],
 ];
 
-const browser = await chromium.launch({ executablePath: installedChromium() });
 const failures = [];
+const browser = await chromium.launch({ executablePath: installedChromium() });
 
-for (const [width, height] of viewports) {
-  const page = await browser.newPage({ viewport: { width, height }, isMobile: width < 768 });
-  page.on("pageerror", (error) => failures.push(`${width}x${height}: ${error.message}`));
-  await page.goto(baseUrl, { waitUntil: "networkidle" });
-  if (await page.getByLabel(/Email or username/i).count()) {
-    await page.getByLabel(/Email or username/i).fill("demo@quanlinx.example");
-    await page.getByLabel(/password/i).fill("SpectrumDemo!24");
-    await page.getByRole("button", { name: /sign in/i }).click();
-    await page.waitForLoadState("networkidle");
-  }
-  await page.evaluate(() => localStorage.setItem("quanlinx.settings.v1", JSON.stringify({ version: 1, values: {
-    "i:inventory:inventory.barcode.enabled": true,
-    "c:company-1:manufacturing:manufacturing.workOrders.enabled": true,
-  } })));
-  for (const [route, view] of checks) {
-    await page.goto(`${baseUrl}${route}`, { waitUntil: "networkidle" });
-    if (view) {
-      const tab = page.getByRole("tab", { name: view });
-      if (await tab.count()) await tab.click();
+function watch(page, label) {
+  page.on("pageerror", (error) => failures.push(`${label}: page error: ${error.message}`));
+  page.on("console", (message) => {
+    if (message.type() !== "error") return;
+    const url = message.location().url ?? "unknown";
+    if (/\/favicon\.ico$/.test(url)) return;
+    failures.push(`${label}: console error (${url}): ${message.text()}`);
+  });
+  page.on("response", (response) => {
+    if (response.status() >= 400 && !/\/favicon\.ico$/.test(response.url())) {
+      failures.push(`${label}: HTTP ${response.status()} ${response.url()}`);
     }
-    const state = await page.evaluate(() => ({
-      inner: window.innerWidth,
-      scroll: document.documentElement.scrollWidth,
-    }));
-    if (state.scroll > state.inner + 1) {
-      failures.push(`${width}x${height} ${route}${view ? ` (${view})` : ""}: page overflow ${state.scroll}px > ${state.inner}px`);
-    }
-  }
-  await page.close();
+  });
 }
 
-await browser.close();
+async function installSession(context) {
+  await context.addInitScript(() => {
+    localStorage.setItem("quanlinx.mock-auth.session", JSON.stringify({
+      userId: "user-demo", companyId: "company-1", databaseId: "operations-demo",
+      issuedAt: Date.now(), expiresAt: Date.now() + 8 * 60 * 60 * 1000,
+    }));
+    localStorage.setItem("quanlinx.settings.v1", JSON.stringify({ version: 1, values: {
+      "i:inventory:inventory.barcode.enabled": true,
+      "c:company-1:manufacturing:manufacturing.workOrders.enabled": true,
+    } }));
+  });
+}
+
+try {
+  for (const [width, height] of viewports) {
+    const label = `${width}x${height}`;
+    const options = { viewport: { width, height }, isMobile: width < 768 };
+
+    const authContext = await browser.newContext(options);
+    try {
+      const authPage = await authContext.newPage();
+      watch(authPage, `${label} /auth/sign-in`);
+      await authPage.goto(`${baseUrl}/auth/sign-in`, { waitUntil: "networkidle" });
+      await authPage.getByRole("button", { name: "Sign in" }).waitFor({ state: "visible", timeout: 10_000 });
+    } catch (error) {
+      failures.push(`${label} /auth/sign-in: ${error instanceof Error ? error.message : String(error)}`);
+    } finally {
+      await authContext.close();
+    }
+
+    const context = await browser.newContext(options);
+    try {
+      await installSession(context);
+      const page = await context.newPage();
+      watch(page, label);
+      for (const [route, expected, view] of checks) {
+        await page.goto(`${baseUrl}${route}`, { waitUntil: "networkidle" });
+        await page.locator("main").waitFor({ state: "visible", timeout: 10_000 });
+        assert.match(await page.locator("main").innerText(), expected, `${label} ${route}: expected page content is missing`);
+        if (view) {
+          const tab = page.getByRole("tab", { name: view, exact: true });
+          assert.equal(await tab.count(), 1, `${label} ${route}: ${view} tab is missing`);
+          await tab.click();
+          await page.waitForFunction((name) => Array.from(document.querySelectorAll('[role="tab"]'))
+            .some((node) => node.textContent?.trim() === name && node.getAttribute("aria-selected") === "true"), view, { timeout: 10_000 })
+            .catch(() => { throw new Error(`${label} ${route}: ${view} tab did not activate`); });
+        }
+        const state = await page.evaluate(() => ({
+          inner: window.innerWidth,
+          scroll: Math.max(document.documentElement.scrollWidth, document.body.scrollWidth),
+        }));
+        assert.ok(state.scroll <= state.inner + 1, `${label} ${route}${view ? ` (${view})` : ""}: page overflow ${state.scroll}px > ${state.inner}px`);
+      }
+    } catch (error) {
+      failures.push(`${label}: ${error instanceof Error ? error.message : String(error)}`);
+    } finally {
+      await context.close();
+    }
+  }
+} finally {
+  await browser.close();
+}
+
 if (failures.length) {
   console.error(failures.join("\n"));
   process.exitCode = 1;
 } else {
-  console.log(`Responsive smoke passed: ${viewports.length} viewports, ${checks.length} checks each.`);
+  console.log(`Responsive smoke passed: ${viewports.length} viewports, ${checks.length} checks each, no page/console/HTTP errors.`);
 }

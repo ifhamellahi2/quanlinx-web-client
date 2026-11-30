@@ -389,6 +389,7 @@ export function AppShell() {
 
   return (
     <div className={`app-shell ${sidebarCollapsed ? "app-shell--collapsed" : ""}`}>
+      <a className="sr-only skip-link" href="#main-content">Skip to main content</a>
       <aside className="sidebar">
         <div className="sidebar__top">
           <Link className="brand" to="/" aria-label="QuanLinx home">
@@ -521,7 +522,7 @@ export function AppShell() {
           </div>
         </header>
 
-        <main className="main-content"><Outlet /></main>
+        <main id="main-content" className="main-content" tabIndex={-1}><Outlet /></main>
       </div>
 
       <nav className="mobile-bottom-nav" aria-label="Primary navigation">

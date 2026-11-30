@@ -2,7 +2,7 @@ import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { ADMIN_ROLES } from "../../administration/contracts";
 import { Badge, Button, EmptyState, SelectField, Surface } from "../../components/ui/Primitives";
-import { mockEngineProvider } from "../../engine/mock-provider";
+import { useEngineProvider } from "../../engine/EngineProvider";
 import { settingsProvider } from "../../settings/provider";
 import { SpecializedPageFrame, useSpecializedContext } from "../SpecializedContext";
 import type { SpecializedPageProps } from "../contracts";
@@ -24,6 +24,7 @@ const amount = (value: unknown) => Number(value ?? 0);
 
 export function DocumentPreviewWorkspacePage({ definition }: SpecializedPageProps) {
   const { companyId, userId, showToast } = useSpecializedContext(definition);
+  const engine = useEngineProvider();
   const [kind, setKind] = useState<PreviewKind>("quotation");
   const [documentId, setDocumentId] = useState("");
 
@@ -33,7 +34,7 @@ export function DocumentPreviewWorkspacePage({ definition }: SpecializedPageProp
     queryFn: async (): Promise<BusinessDocument[]> => {
       const context = { page: 1, pageSize: 200, companyId, role: ADMIN_ROLES.admin };
       if (kind === "quotation" || kind === "delivery") {
-        const result = await mockEngineProvider.list("sale.order", context);
+        const result = await engine.list("sale.order", context);
         return result.records.map((record) => ({
           id: String(record.id), kind, reference: text(record.values.name),
           party: text((record.values.customer as { name?: string } | undefined)?.name ?? record.values.customer),
@@ -42,7 +43,7 @@ export function DocumentPreviewWorkspacePage({ definition }: SpecializedPageProp
         }));
       }
       if (kind === "invoice" || kind === "receipt") {
-        const result = await mockEngineProvider.list("account.move", context);
+        const result = await engine.list("account.move", context);
         return result.records.map((record) => ({
           id: String(record.id), kind, reference: text(record.values.name),
           party: text((record.values.customer as { name?: string } | undefined)?.name ?? record.values.customer),
@@ -50,7 +51,7 @@ export function DocumentPreviewWorkspacePage({ definition }: SpecializedPageProp
           details: [`Status: ${text(record.values.status)}`, `Residual: PKR ${amount(record.values.amount_residual).toLocaleString("en-PK")}`],
         }));
       }
-      const result = await mockEngineProvider.list("mrp.production", context);
+      const result = await engine.list("mrp.production", context);
       return result.records.map((record) => ({
         id: String(record.id), kind, reference: text(record.values.name),
         party: text(record.values.work_center), date: text(record.values.planned_start), amount: amount(record.values.estimated_cost),

@@ -7,13 +7,18 @@ colors:
   sidebar: "#F0EEEA"
   border: "#E7E4DE"
   ink: "#292923"
-  muted: "#77766F"
+  muted: "#6C6B64"
   action: "#30352F"
   iris: "#8D73C2"
   sky: "#7098C5"
   sage: "#6E9B80"
   amber: "#C99556"
   rose: "#C88C95"
+  iris-ink: "#6C5398"
+  sky-ink: "#46698E"
+  sage-ink: "#3D6F4D"
+  amber-ink: "#81591E"
+  rose-ink: "#944640"
   iris-soft: "#EEE7F7"
   sky-soft: "#E6EDF6"
   sage-soft: "#E5EEE5"
@@ -25,28 +30,28 @@ colors:
   info: "#4C7097"
 typography:
   display:
-    fontFamily: "Space Grotesk, sans-serif"
+    fontFamily: "Space Grotesk Variable, Space Grotesk, sans-serif"
     fontSize: "clamp(25px, 2.4vw, 32px)"
     fontWeight: 520
     lineHeight: 1.15
     letterSpacing: "-.045em"
   headline:
-    fontFamily: "Space Grotesk, sans-serif"
+    fontFamily: "Space Grotesk Variable, Space Grotesk, sans-serif"
     fontSize: "17px"
     fontWeight: 540
     letterSpacing: "-.025em"
   title:
-    fontFamily: "Space Grotesk, sans-serif"
+    fontFamily: "Space Grotesk Variable, Space Grotesk, sans-serif"
     fontSize: "15px"
     fontWeight: 550
     letterSpacing: "-.02em"
   body:
-    fontFamily: "Inter, sans-serif"
+    fontFamily: "Inter Variable, Inter, sans-serif"
     fontSize: "13px"
     fontWeight: 400
     lineHeight: 1.55
   label:
-    fontFamily: "Inter, sans-serif"
+    fontFamily: "Inter Variable, Inter, sans-serif"
     fontSize: "10px"
     fontWeight: 600
 rounded:
@@ -129,6 +134,7 @@ The palette pairs warm studio neutrals with quiet, functional accents; the prima
 - **Soft Amber** (`colors.amber`): Use for warning and demo-state cues.
 - **Dusty Rose** (`colors.rose`): Use for subdued alert markers and rose-toned categories.
 - **Accent surfaces** (`colors.*-soft`): Pair each accent with its soft surface for badges and small semantic groupings; avoid large saturated fills.
+- **Accent inks** (`colors.*-ink`): Use the darker ink variant for text on soft accent surfaces so labels stay legible without relying on the pale fill.
 
 ### Tertiary
 - **Success Green** (`colors.success`): Confirmation and positive status text.
@@ -149,8 +155,8 @@ The palette pairs warm studio neutrals with quiet, functional accents; the prima
 
 ## Typography
 
-**Display Font:** Space Grotesk (with sans-serif fallback)  
-**Body Font:** Inter (with sans-serif fallback)  
+**Display Font:** Space Grotesk Variable (with Space Grotesk and sans-serif fallback)<br>
+**Body Font:** Inter Variable (with Inter and sans-serif fallback)<br>
 **Label/Mono Font:** Inter; use tabular numerals for financial and numerical values.
 
 **Character:** Space Grotesk gives headings a compact, slightly distinctive voice; Inter keeps dense controls and records neutral and highly readable. Use weight and spacing to establish hierarchy rather than oversized type.
@@ -173,7 +179,7 @@ At 1100px, outer padding tightens and the navigation rail narrows. At 820px, the
 
 ## Elevation & Depth
 
-Surfaces are flat at rest. Borders and subtle changes in surface tone establish hierarchy; restrained shadows are reserved for menus, popovers, dialogs, notifications, and transient overlays. Focus is communicated with a visible blue-tinted ring, not elevation.
+Surfaces are flat at rest. Borders and subtle changes in surface tone establish hierarchy; restrained shadows are reserved for menus, popovers, dialogs, notifications, and transient overlays. Focus is a visible 2 px `sky-ink` outline with 2 px offset on every focusable control, not elevation or a low-contrast shadow.
 
 ### Shadow Vocabulary
 - **Overlay:** `0 8px 24px rgba(40, 39, 33, .10)` for menus and popovers.
@@ -199,7 +205,7 @@ Controls use gently rounded corners (6px); paper surfaces use a slightly more op
 - **Loading / Disabled:** Loading disables the control and displays a spinner; disabled controls use muted colors and a not-allowed cursor.
 
 ### Chips
-- **Style:** Compact status badges (4px radius) with a pale semantic surface and legible darker text.
+- **Style:** Compact status badges (4px radius) with a pale semantic surface and legible `*--ink` text.
 - **State:** Use the semantic tone for meaning; never use accent color alone when text can name the status.
 
 ### Cards / Containers
@@ -236,3 +242,7 @@ Controls use gently rounded corners (6px); paper surfaces use a slightly more op
 - **Don't** spread functional accents across large areas or use color as the only status cue.
 - **Don't** compress wide data tables to fit a narrow viewport; preserve their readable columns and allow horizontal scrolling.
 - **Don't** imply that mock data, permissions, calculations, or workflows are authoritative production behavior.
+
+## Revision
+
+Phase 11 (v1.0.0-rc.1) aligned these tokens with the implementation: darker muted and accent-ink text, variable font families, visible focus outlines and no resting shadows. See `docs/accessibility-report.md`; formal WCAG 2.2 AA conformance is not claimed.

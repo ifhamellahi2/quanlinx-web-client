@@ -41,4 +41,10 @@ describe("Phase 05 formatting", () => {
     expect(toCsv(records, fields)).toBe('"Balance","Name"\r\n"PKR 184,500.50","Mehran, Trading"');
     expect(records[0].balance).toBe(184500.5);
   });
+
+  it("neutralizes formula-like values in engine CSV exports", () => {
+    const records = [{ name: "=HYPERLINK(\"http://example.com\")", notes: "+cmd" }];
+    const fields = [field({ name: "name", label: "Name", type: "char" }), field({ name: "notes", label: "Notes", type: "char" })];
+    expect(toCsv(records, fields)).toBe('"Name","Notes"\r\n"\'=HYPERLINK(""http://example.com"")","\'+cmd"');
+  });
 });

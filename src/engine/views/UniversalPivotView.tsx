@@ -2,6 +2,7 @@ import { useMemo, useState } from "react";
 import type { EngineRecord, FieldDefinition, FilterGroup, ModelDefinition, PivotViewDefinition } from "../contracts";
 import { evaluateFilterGroup } from "../conditions";
 import { formatFieldValue } from "../format";
+import { toSafeCsv } from "../../specialized/csv";
 import { FilterBuilder } from "../filters/FilterBuilder";
 import "../engine.css";
 
@@ -69,11 +70,13 @@ export function UniversalPivotView({
 
   function exportPivot() {
     if (!model.permissions.canExport) return;
-    const rowsText = [
+    const rowsText = toSafeCsv(
       [rowField?.label ?? view.rowDimension, ...columnKeys, "Total"],
-      ...sortedRows.map((row) => [row.key, ...columnKeys.map((key) => String(row.cells.get(key) ?? 0)), String(aggregateRecords(row.records, selectedMeasure.field, selectedMeasure.aggregation))]),
-      ["Grand total", ...grandTotals.map(String), String(grandTotal)],
-    ].map((line) => line.map((value) => `"${value.replaceAll('"', '""')}"`).join(",")).join("\r\n");
+      [
+        ...sortedRows.map((row) => [row.key, ...columnKeys.map((key) => String(row.cells.get(key) ?? 0)), String(aggregateRecords(row.records, selectedMeasure.field, selectedMeasure.aggregation))]),
+        ["Grand total", ...grandTotals.map(String), String(grandTotal)],
+      ],
+    );
     const anchor = document.createElement("a");
     anchor.href = `data:text/csv;charset=utf-8,${encodeURIComponent(rowsText)}`;
     anchor.download = `${model.id.replaceAll(".", "-")}-pivot.csv`;

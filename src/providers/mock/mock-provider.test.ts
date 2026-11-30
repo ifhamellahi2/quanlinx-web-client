@@ -1,10 +1,12 @@
 import { beforeEach, describe, expect, it } from "vitest";
+import { mutateAdministrationSnapshot, resetAdministrationState } from "../../administration/state";
 import { createMockProvider, DEMO_AUTH } from "./mock-provider";
 
 describe("mock authentication provider", () => {
   beforeEach(() => {
     window.localStorage.clear();
     window.sessionStorage.clear();
+    resetAdministrationState();
   });
 
   it("starts anonymous and rejects invalid sign-in details", async () => {
@@ -30,6 +32,39 @@ describe("mock authentication provider", () => {
     expect(await provider.authentication.restoreSession()).toMatchObject({ status: "authenticated" });
     await provider.authentication.signOut();
     expect(await provider.authentication.restoreSession()).toEqual({ status: "anonymous" });
+  });
+
+  it("rejects a stored session for an inactive user", async () => {
+    const provider = createMockProvider();
+    const result = await provider.authentication.signIn({
+      username: DEMO_AUTH.username,
+      password: DEMO_AUTH.password,
+      rememberMe: true,
+      databaseId: "operations-demo",
+    });
+    if (result.status !== "authenticated") throw new Error("Expected a demo session");
+    mutateAdministrationSnapshot((current) => ({
+      ...current,
+      users: current.users.map((user) => user.id === "user-demo" ? { ...user, status: "inactive" } : user),
+    }));
+    expect(await provider.authentication.restoreSession()).toEqual({ status: "anonymous" });
+    expect(await provider.sessions.getActiveSession()).toBeNull();
+  });
+
+  it("keeps the active session company in sync with workspace switching", async () => {
+    const provider = createMockProvider();
+    await provider.authentication.signIn({
+      username: DEMO_AUTH.username,
+      password: DEMO_AUTH.password,
+      rememberMe: true,
+      databaseId: "operations-demo",
+    });
+    await provider.sessions.setActiveCompany("company-2");
+    expect(await provider.sessions.getActiveSession()).toMatchObject({ companyId: "company-2" });
+    expect(await provider.authentication.restoreSession()).toMatchObject({
+      status: "authenticated",
+      session: { companyId: "company-2" },
+    });
   });
 
   it("supports MFA verification and recovery codes", async () => {

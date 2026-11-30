@@ -1,8 +1,9 @@
-import type {
-  ButtonHTMLAttributes,
-  InputHTMLAttributes,
-  ReactNode,
-  TextareaHTMLAttributes,
+import {
+  useId,
+  type ButtonHTMLAttributes,
+  type InputHTMLAttributes,
+  type ReactNode,
+  type TextareaHTMLAttributes,
 } from "react";
 import * as SelectPrimitive from "@radix-ui/react-select";
 import { ArrowDown01Icon, CheckmarkCircle01Icon } from "@hugeicons/core-free-icons";
@@ -185,7 +186,7 @@ export function Checkbox({
   onChange: (checked: boolean) => void;
   disabled?: boolean;
 }) {
-  const id = label.toLowerCase().replace(/\s+/g, "-");
+  const id = `${useId()}-${label.toLowerCase().replace(/\s+/g, "-")}`;
   return (
     <label className={`check-control ${disabled ? "is-disabled" : ""}`} htmlFor={id}>
       <input
@@ -212,7 +213,7 @@ export function Toggle({
   onChange: (checked: boolean) => void;
   disabled?: boolean;
 }) {
-  const id = label.toLowerCase().replace(/\s+/g, "-");
+  const id = `${useId()}-${label.toLowerCase().replace(/\s+/g, "-")}`;
   return (
     <label className={`toggle-control ${disabled ? "is-disabled" : ""}`} htmlFor={id}>
       <span>{label}</span>

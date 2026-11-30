@@ -333,6 +333,12 @@ export function createMockProvider(): QuanLinxProviders {
     return Boolean(user && user.status === "active" && user.companyIds.includes(companyId));
   }
 
+  function sessionAllowedFor(session: AuthSession): boolean {
+    const user = adminUserFor(session.userId);
+    if (!user) return session.userId in users || session.userId === invitedUser?.profile.id;
+    return user.status === "active" && user.companyIds.includes(session.companyId);
+  }
+
   function toUserProfile(user: { id: string; name: string; email: string; role: string }): UserProfile {
     return { id: user.id, name: user.name, email: user.email, role: user.role };
   }
@@ -372,6 +378,10 @@ export function createMockProvider(): QuanLinxProviders {
         if (parsed.expiresAt <= Date.now()) {
           clearStoredSession();
           return { status: "expired" };
+        }
+        if (!sessionAllowedFor(parsed)) {
+          clearStoredSession();
+          return { status: "anonymous" };
         }
 
         currentSession = parsed;
@@ -473,6 +483,14 @@ export function createMockProvider(): QuanLinxProviders {
         return currentSession
           ? { userId: currentSession.userId, companyId: currentSession.companyId }
           : null;
+      },
+      async setActiveCompany(companyId) {
+        if (!currentSession) return;
+        const next = { ...currentSession, companyId };
+        if (!sessionAllowedFor(next)) return;
+        currentSession = next;
+        const storage = window.localStorage.getItem(authStorageKey) ? window.localStorage : window.sessionStorage;
+        storage.setItem(authStorageKey, JSON.stringify(next));
       },
     },
     users: {

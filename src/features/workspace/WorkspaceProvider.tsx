@@ -39,9 +39,7 @@ export function WorkspaceProvider({ children }: { children: ReactNode }) {
   function setCompanyId(next: string) {
     if (!allowedCompanyIds.includes(next)) return;
     setActiveCompanyId(next);
-    void queryClient.invalidateQueries({ queryKey: ["navigation"] });
-    void queryClient.invalidateQueries({ queryKey: ["dashboard"] });
-    void queryClient.invalidateQueries({ queryKey: ["global-search"] });
+    void providers.sessions.setActiveCompany(next).then(() => queryClient.invalidateQueries());
   }
 
   const value = useMemo<WorkspaceContextValue>(() => ({

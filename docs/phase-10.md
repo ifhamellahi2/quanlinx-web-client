@@ -83,4 +83,4 @@ Viewport matrix: 320×640, 375×812, 390×844, 430×932, 768×1024, 1024×768, 1
 
 ## Reset and continuity
 
-Phase 10 adds no new persisted keys. Existing browser-local keys (`quanlinx.settings.v1`, `quanlinx.applications.v1`, `quanlinx.administration.v1`, `quanlinx.specialized.v1` and `quanlinx.mock-auth.session`) behave exactly as in Phases 06–09. The work is committed locally and has not been pushed. Phase 11 is not started.
+Phase 10 adds no new persisted keys. Existing browser-local keys (`quanlinx.settings.v1`, `quanlinx.mock-applications.v1`, `quanlinx.administration.v1`, `quanlinx.specialized.v1` and `quanlinx.mock-auth.session`) behave exactly as in Phases 06–09. The work is committed locally and has not been pushed. Phase 11 is not started.

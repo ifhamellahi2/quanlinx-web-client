@@ -6,6 +6,19 @@ import { LineItemsWidget } from "./LineItemsWidget";
 
 type Option = { value: string; label: string };
 
+function readRecent(model: string): Option[] {
+  try {
+    const parsed: unknown = JSON.parse(window.sessionStorage.getItem(`quanlinx.recent-relations.${model}`) ?? "[]");
+    if (!Array.isArray(parsed)) return [];
+    return parsed.filter((entry): entry is Option => Boolean(entry)
+      && typeof entry === "object"
+      && typeof (entry as Option).value === "string"
+      && typeof (entry as Option).label === "string");
+  } catch {
+    return [];
+  }
+}
+
 const idOf = (value: unknown) => value && typeof value === "object" && "id" in value ? String((value as { id: unknown }).id) : String(value ?? "");
 const labelOf = (value: unknown, fallback = "") => value && typeof value === "object" && "name" in value ? String((value as { name: unknown }).name) : fallback;
 
@@ -31,13 +44,7 @@ function useRelatedOptions(props: FieldRendererProps) {
 }
 
 function RecentSelections({ model, onPick }: { model: string; onPick: (option: Option) => void }) {
-  const [recent] = useState<Option[]>(() => {
-    try {
-      return JSON.parse(window.sessionStorage.getItem(`quanlinx.recent-relations.${model}`) ?? "[]") as Option[];
-    } catch {
-      return [];
-    }
-  });
+  const [recent] = useState<Option[]>(() => readRecent(model));
   if (!recent.length) return null;
   return (
     <div className="engine-relation__recent">
@@ -50,7 +57,7 @@ function RecentSelections({ model, onPick }: { model: string; onPick: (option: O
 function remember(model: string, option: Option) {
   try {
     const key = `quanlinx.recent-relations.${model}`;
-    const current = JSON.parse(window.sessionStorage.getItem(key) ?? "[]") as Option[];
+    const current = readRecent(model);
     window.sessionStorage.setItem(key, JSON.stringify([option, ...current.filter((entry) => entry.value !== option.value)].slice(0, 5)));
   } catch {
     // Recent selections are optional; storage may be unavailable.

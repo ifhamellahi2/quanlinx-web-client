@@ -80,6 +80,7 @@ export interface AuthenticationProvider {
 
 export interface SessionProvider {
   getActiveSession(): Promise<{ userId: string; companyId: string } | null>;
+  setActiveCompany(companyId: string): Promise<void>;
 }
 
 export interface UserProvider {

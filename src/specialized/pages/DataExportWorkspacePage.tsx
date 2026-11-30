@@ -2,23 +2,27 @@ import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { ADMIN_ROLES } from "../../administration/contracts";
 import { Badge, Button, Checkbox, EmptyState, SelectField, Surface } from "../../components/ui/Primitives";
-import { mockEngineProvider } from "../../engine/mock-provider";
+import { useEngineProvider } from "../../engine/EngineProvider";
 import { sanitizeCsvCell, toSafeCsv } from "../csv";
 import { SpecializedPageFrame, useSpecializedContext } from "../SpecializedContext";
 import type { SpecializedPageProps } from "../contracts";
 
 export function DataExportWorkspacePage({ definition }: SpecializedPageProps) {
-  const { providers, companyId, showToast } = useSpecializedContext(definition);
+  const { companyId, showToast } = useSpecializedContext(definition);
+  const engine = useEngineProvider();
   const [model, setModel] = useState("res.partner");
   const [selected, setSelected] = useState<string[]>(["name", "email", "phone"]);
   const [filter, setFilter] = useState("");
   const [preview, setPreview] = useState<string[][]>([]);
 
-  const models = useQuery({ queryKey: ["specialized", "models"], queryFn: () => providers.models.listModels() });
-  const fields = useQuery({ queryKey: ["specialized", "fields", model], queryFn: () => providers.fields.listFields(model) });
+  const models = useQuery({ queryKey: ["specialized", "engine-models", companyId], queryFn: () => engine.listModels(undefined, companyId, ADMIN_ROLES.admin) });
+  const fields = useQuery({
+    queryKey: ["specialized", "engine-fields", model, companyId],
+    queryFn: async () => (await engine.getModel(model, companyId, ADMIN_ROLES.admin)).fields,
+  });
   const records = useQuery({
     queryKey: ["specialized", "export-records", model, companyId],
-    queryFn: () => mockEngineProvider.list(model, { page: 1, pageSize: 200, companyId, role: ADMIN_ROLES.admin }),
+    queryFn: () => engine.list(model, { page: 1, pageSize: 200, companyId, role: ADMIN_ROLES.admin }),
   });
 
   function buildPreview() {
@@ -49,7 +53,7 @@ export function DataExportWorkspacePage({ definition }: SpecializedPageProps) {
       <div className="specialized-grid">
         <Surface>
           <h2 className="specialized-section-title">Export setup</h2>
-          <SelectField label="Model" value={model} onValueChange={(value) => { setModel(value); setSelected([]); setPreview([]); }} options={(models.data ?? []).map((item) => ({ value: item.name, label: item.label }))} />
+          <SelectField label="Model" value={model} onValueChange={(value) => { setModel(value); setSelected([]); setPreview([]); }} options={(models.data ?? []).map((item) => ({ value: item.id, label: item.label }))} />
           <h3 className="specialized-section-title">Fields</h3>
           <div className="specialized-field-list">
             {(fields.data ?? []).map((field) => (

@@ -1,16 +1,25 @@
 import type { DisplayFormat, FieldDefinition } from "./contracts";
+import { sanitizeCsvCell } from "../specialized/csv";
 
 const dateFormatter = new Intl.DateTimeFormat("en-PK", { day: "numeric", month: "short", year: "numeric" });
 const dateTimeFormatter = new Intl.DateTimeFormat("en-PK", { dateStyle: "medium", timeStyle: "short" });
+const numberFormatters = new Map<string, Intl.NumberFormat>();
+const timeZoneFormatters = new Map<string, Intl.DateTimeFormat>();
 
 function isRelation(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
 }
 
 export function formatNumber(value: number, precision?: number, locale = "en-PK") {
-  return new Intl.NumberFormat(locale, precision === undefined
-    ? { maximumFractionDigits: 2 }
-    : { minimumFractionDigits: precision, maximumFractionDigits: precision }).format(value);
+  const key = `${locale}|${precision ?? "auto"}`;
+  let formatter = numberFormatters.get(key);
+  if (!formatter) {
+    formatter = new Intl.NumberFormat(locale, precision === undefined
+      ? { maximumFractionDigits: 2 }
+      : { minimumFractionDigits: precision, maximumFractionDigits: precision });
+    numberFormatters.set(key, formatter);
+  }
+  return formatter.format(value);
 }
 
 export function formatMoney(value: number, currency = "PKR", precision?: number) {
@@ -36,11 +45,17 @@ export function formatDateTime(value: string, timeZone?: string, withTime = true
   const date = new Date(value);
   if (Number.isNaN(date.getTime())) return value;
   if (!timeZone) return (withTime ? dateTimeFormatter : dateFormatter).format(date);
-  return new Intl.DateTimeFormat("en-PK", {
-    day: "numeric", month: "short", year: "numeric",
-    ...(withTime ? { hour: "numeric", minute: "2-digit", timeZoneName: "short" as const } : {}),
-    timeZone,
-  }).format(date);
+  const key = `${timeZone}|${withTime}`;
+  let formatter = timeZoneFormatters.get(key);
+  if (!formatter) {
+    formatter = new Intl.DateTimeFormat("en-PK", {
+      day: "numeric", month: "short", year: "numeric",
+      ...(withTime ? { hour: "numeric", minute: "2-digit", timeZoneName: "short" as const } : {}),
+      timeZone,
+    });
+    timeZoneFormatters.set(key, formatter);
+  }
+  return formatter.format(date);
 }
 
 export function formatFieldValue(field: FieldDefinition, value: unknown): string {
@@ -84,7 +99,7 @@ export function isNumericField(field: FieldDefinition): boolean {
 }
 
 export function toCsv(records: Array<Record<string, unknown>>, fields: FieldDefinition[]): string {
-  const escape = (value: string) => `"${value.replaceAll('"', '""')}"`;
+  const escape = (value: unknown) => `"${sanitizeCsvCell(value).replaceAll('"', '""')}"`;
   const header = fields.map((field) => escape(field.label)).join(",");
   const rows = records.map((record) => fields.map((field) => escape(formatFieldValue(field, record[field.name]))).join(","));
   return [header, ...rows].join("\r\n");
