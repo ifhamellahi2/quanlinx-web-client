@@ -116,25 +116,24 @@ function navigationItems(items: NavigableItem[], role: string): NavigationApplic
 }
 
 function createNavigation(companyId: string, role: string): NavigationApplication[] {
+  const specializedItems = new Map<string, NavigationApplication["items"]>();
+  for (const definition of visibleSpecializedInterfaces(companyId)) {
+    const item = { id: `specialized-${definition.id}`, label: definition.label, path: definition.route, enabled: true };
+    specializedItems.set(definition.applicationId, [...(specializedItems.get(definition.applicationId) ?? []), item]);
+  }
   const applications = applicationCatalog
     .map((metadata) => toApplicationCatalogEntry(metadata, companyId, role))
-    .filter((application) => application.accessible)
+    .filter((application) => application.accessible && (import.meta.env.DEV || application.id !== "studio"))
     .map((application) => ({
       id: application.id,
       name: application.name,
       installed: application.installed,
       enabled: application.enabled,
-      items: navigationItems(application.navigation, role),
+      items: [...navigationItems(application.navigation, role), ...(specializedItems.get(application.id) ?? [])],
     }));
   return [
     { id: "dashboard", name: "Dashboard", installed: true, enabled: true, items: [{ id: "dashboard-home", label: "Overview", path: "/", enabled: true }] },
     ...applications,
-    ...(() => {
-      const items = visibleSpecializedInterfaces(companyId).map((definition) => ({
-        id: `specialized-${definition.id}`, label: definition.label, path: definition.route, enabled: true,
-      }));
-      return items.length ? [{ id: "specialized", name: "Specialized workspaces", installed: true, enabled: true, items }] : [];
-    })(),
     ...(role === ADMIN_ROLES.admin ? [{
       id: "administration", name: "Administration", installed: true, enabled: true,
       items: administrationCatalog.navigation.map((item) => ({ id: item.id, label: item.label, path: item.path, enabled: true })),

@@ -51,9 +51,9 @@ export function StatusBadge({ state }: { state: ApplicationLifecycleState }) {
   return <Badge tone={statusTones[state]}>{statusLabels[state]}</Badge>;
 }
 
-export function AppIcon({ application, size = 22 }: { application: Pick<ApplicationCatalogEntry, "id" | "icon">; size?: number }) {
+export function AppIcon({ application, size = 22 }: { application: Pick<ApplicationCatalogEntry, "id" | "icon" | "accent">; size?: number }) {
   return (
-    <span className={`app-icon app-icon--${application.icon}`} aria-hidden="true">
+    <span className={`app-icon app-icon--${application.accent}`} aria-hidden="true">
       <Icon icon={iconForApplication(application.id, application.icon)} size={size} strokeWidth={1.6} />
     </span>
   );

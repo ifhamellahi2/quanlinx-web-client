@@ -32,7 +32,7 @@ export function SettingsCenterPage({ applicationId }: Props) {
   const queryClient = useQueryClient();
   const providers = useProviders();
   const { showToast } = useToast();
-  const { companyId } = useWorkspace();
+  const { companyId, activeCompany } = useWorkspace();
   const { dirty, setDirty, guard } = useSettingsDraft();
   const { data: user } = useQuery({ queryKey: ["current-user"], queryFn: () => providers.users.getCurrentUser() });
   const [draft, setDraft] = useState<Record<string, SettingValue>>({});
@@ -244,8 +244,8 @@ export function SettingsCenterPage({ applicationId }: Props) {
           {activeCategory && !activeCategory.restricted && activeCategory.sections.length > 0 && (
             <>
               <div className="settings-context">
-                <span>Company: <strong>{companyId}</strong></span>
-                <span>User: <strong>{userId}</strong></span>
+                <span>Company: <strong>{activeCompany?.name ?? companyId}</strong></span>
+                <span>User: <strong>{user?.name ?? userId}</strong></span>
                 <span>Role: <strong>{role || "Unknown"}</strong></span>
               </div>
 
@@ -320,9 +320,9 @@ export function SettingsCenterPage({ applicationId }: Props) {
 
               <div className="settings-footer">
                 <ConfirmationDialog
-                  trigger={<Button type="button" variant="secondary" disabled={saving || fieldIds.length === 0}>Reset category to defaults</Button>}
-                  title="Reset these settings?"
-                  description="Every field in this category returns to its default value. Saved values for other categories and companies are untouched."
+                  trigger={<Button type="button" variant="secondary" disabled={saving || fieldIds.length === 0}>Reset {activeCategory.label} to defaults</Button>}
+                  title={`Reset ${activeCategory.label}?`}
+                  description={`Every field in ${activeCategory.label} returns to its default value. Saved values for other categories and companies are untouched.`}
                   confirmLabel="Reset category"
                   onConfirm={handleResetCategory}
                 />

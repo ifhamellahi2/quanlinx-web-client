@@ -1,0 +1,2324 @@
+[
+  {
+    "label": "320x640 auth",
+    "metrics": {
+      "inner": 320,
+      "scroll": 320,
+      "fonts": {
+        "h1": {
+          "px": 28,
+          "weight": "400",
+          "lineHeight": "31.36px",
+          "family": "\"Space Grotesk Variable\""
+        },
+        "h2": null,
+        "h3": null,
+        "button": {
+          "px": 11,
+          "weight": "700",
+          "lineHeight": "16.5px",
+          "family": "\"Inter Variable\""
+        },
+        "input": {
+          "px": 13,
+          "weight": "400",
+          "lineHeight": "19.5px",
+          "family": "\"Inter Variable\""
+        },
+        "small": null
+      },
+      "sticky": [],
+      "headingTop": 92
+    }
+  },
+  {
+    "label": "320x640 dashboard",
+    "metrics": {
+      "inner": 320,
+      "scroll": 320,
+      "fonts": {
+        "h1": {
+          "px": 26,
+          "weight": "520",
+          "lineHeight": "29.9px",
+          "family": "\"Space Grotesk Variable\""
+        },
+        "h2": {
+          "px": 16,
+          "weight": "550",
+          "lineHeight": "24px",
+          "family": "\"Space Grotesk Variable\""
+        },
+        "h3": null,
+        "button": {
+          "px": 16,
+          "weight": "400",
+          "lineHeight": "24px",
+          "family": "\"Inter Variable\""
+        },
+        "input": null,
+        "small": {
+          "px": 11,
+          "weight": "550",
+          "lineHeight": "16.5px",
+          "family": "\"Inter Variable\""
+        }
+      },
+      "sticky": [
+        {
+          "cls": "sidebar",
+          "position": "sticky",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 0,
+            "left": 0
+          }
+        },
+        {
+          "cls": "topbar",
+          "position": "sticky",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 320,
+            "height": 58,
+            "top": 0,
+            "right": 320,
+            "bottom": 58,
+            "left": 0
+          }
+        }
+      ],
+      "headingTop": 79
+    }
+  },
+  {
+    "label": "320x640 list",
+    "metrics": {
+      "inner": 320,
+      "scroll": 320,
+      "fonts": {
+        "h1": {
+          "px": 26,
+          "weight": "520",
+          "lineHeight": "29.9px",
+          "family": "\"Space Grotesk Variable\""
+        },
+        "h2": null,
+        "h3": null,
+        "button": {
+          "px": 16,
+          "weight": "400",
+          "lineHeight": "24px",
+          "family": "\"Inter Variable\""
+        },
+        "input": {
+          "px": 13,
+          "weight": "400",
+          "lineHeight": "19.5px",
+          "family": "\"Inter Variable\""
+        },
+        "small": {
+          "px": 11,
+          "weight": "550",
+          "lineHeight": "16.5px",
+          "family": "\"Inter Variable\""
+        }
+      },
+      "sticky": [
+        {
+          "cls": "sidebar",
+          "position": "sticky",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 0,
+            "left": 0
+          }
+        },
+        {
+          "cls": "topbar",
+          "position": "sticky",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 320,
+            "height": 58,
+            "top": 0,
+            "right": 320,
+            "bottom": 58,
+            "left": 0
+          }
+        }
+      ],
+      "headingTop": 79
+    }
+  },
+  {
+    "label": "320x640 apps",
+    "metrics": {
+      "inner": 320,
+      "scroll": 320,
+      "fonts": {
+        "h1": {
+          "px": 26,
+          "weight": "520",
+          "lineHeight": "29.9px",
+          "family": "\"Space Grotesk Variable\""
+        },
+        "h2": {
+          "px": 14,
+          "weight": "620",
+          "lineHeight": "21px",
+          "family": "\"Inter Variable\""
+        },
+        "h3": {
+          "px": 15,
+          "weight": "600",
+          "lineHeight": "22.5px",
+          "family": "\"Space Grotesk Variable\""
+        },
+        "button": {
+          "px": 16,
+          "weight": "400",
+          "lineHeight": "24px",
+          "family": "\"Inter Variable\""
+        },
+        "input": null,
+        "small": {
+          "px": 11,
+          "weight": "550",
+          "lineHeight": "16.5px",
+          "family": "\"Inter Variable\""
+        }
+      },
+      "sticky": [
+        {
+          "cls": "sidebar",
+          "position": "sticky",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 0,
+            "left": 0
+          }
+        },
+        {
+          "cls": "topbar",
+          "position": "sticky",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 320,
+            "height": 58,
+            "top": 0,
+            "right": 320,
+            "bottom": 58,
+            "left": 0
+          }
+        }
+      ],
+      "headingTop": 79
+    }
+  },
+  {
+    "label": "320x640 settings",
+    "metrics": {
+      "inner": 320,
+      "scroll": 320,
+      "fonts": {
+        "h1": {
+          "px": 26,
+          "weight": "520",
+          "lineHeight": "29.9px",
+          "family": "\"Space Grotesk Variable\""
+        },
+        "h2": {
+          "px": 16,
+          "weight": "600",
+          "lineHeight": "24px",
+          "family": "\"Space Grotesk Variable\""
+        },
+        "h3": {
+          "px": 12,
+          "weight": "650",
+          "lineHeight": "18px",
+          "family": "\"Inter Variable\""
+        },
+        "button": {
+          "px": 16,
+          "weight": "400",
+          "lineHeight": "24px",
+          "family": "\"Inter Variable\""
+        },
+        "input": {
+          "px": 12,
+          "weight": "400",
+          "lineHeight": "18px",
+          "family": "\"Inter Variable\""
+        },
+        "small": {
+          "px": 11,
+          "weight": "550",
+          "lineHeight": "16.5px",
+          "family": "\"Inter Variable\""
+        }
+      },
+      "sticky": [
+        {
+          "cls": "sidebar",
+          "position": "sticky",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 0,
+            "left": 0
+          }
+        },
+        {
+          "cls": "topbar",
+          "position": "sticky",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 320,
+            "height": 58,
+            "top": 0,
+            "right": 320,
+            "bottom": 58,
+            "left": 0
+          }
+        }
+      ],
+      "headingTop": 79
+    }
+  },
+  {
+    "label": "320x640 pos",
+    "metrics": {
+      "inner": 320,
+      "scroll": 320,
+      "fonts": {
+        "h1": {
+          "px": 26,
+          "weight": "520",
+          "lineHeight": "29.9px",
+          "family": "\"Space Grotesk Variable\""
+        },
+        "h2": {
+          "px": 15,
+          "weight": "650",
+          "lineHeight": "22.5px",
+          "family": "\"Inter Variable\""
+        },
+        "h3": {
+          "px": 13,
+          "weight": "550",
+          "lineHeight": "19.5px",
+          "family": "\"Space Grotesk Variable\""
+        },
+        "button": {
+          "px": 16,
+          "weight": "400",
+          "lineHeight": "24px",
+          "family": "\"Inter Variable\""
+        },
+        "input": {
+          "px": 13,
+          "weight": "400",
+          "lineHeight": "19.5px",
+          "family": "\"Inter Variable\""
+        },
+        "small": {
+          "px": 11,
+          "weight": "550",
+          "lineHeight": "16.5px",
+          "family": "\"Inter Variable\""
+        }
+      },
+      "sticky": [
+        {
+          "cls": "sidebar",
+          "position": "sticky",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 0,
+            "left": 0
+          }
+        },
+        {
+          "cls": "topbar",
+          "position": "sticky",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 320,
+            "height": 58,
+            "top": 0,
+            "right": 320,
+            "bottom": 58,
+            "left": 0
+          }
+        }
+      ],
+      "headingTop": 79
+    }
+  },
+  {
+    "label": "390x844 auth",
+    "metrics": {
+      "inner": 390,
+      "scroll": 390,
+      "fonts": {
+        "h1": {
+          "px": 28,
+          "weight": "400",
+          "lineHeight": "31.36px",
+          "family": "\"Space Grotesk Variable\""
+        },
+        "h2": null,
+        "h3": null,
+        "button": {
+          "px": 11,
+          "weight": "700",
+          "lineHeight": "16.5px",
+          "family": "\"Inter Variable\""
+        },
+        "input": {
+          "px": 13,
+          "weight": "400",
+          "lineHeight": "19.5px",
+          "family": "\"Inter Variable\""
+        },
+        "small": null
+      },
+      "sticky": [],
+      "headingTop": 92
+    }
+  },
+  {
+    "label": "390x844 dashboard",
+    "metrics": {
+      "inner": 390,
+      "scroll": 390,
+      "fonts": {
+        "h1": {
+          "px": 26,
+          "weight": "520",
+          "lineHeight": "29.9px",
+          "family": "\"Space Grotesk Variable\""
+        },
+        "h2": {
+          "px": 16,
+          "weight": "550",
+          "lineHeight": "24px",
+          "family": "\"Space Grotesk Variable\""
+        },
+        "h3": null,
+        "button": {
+          "px": 16,
+          "weight": "400",
+          "lineHeight": "24px",
+          "family": "\"Inter Variable\""
+        },
+        "input": null,
+        "small": {
+          "px": 11,
+          "weight": "550",
+          "lineHeight": "16.5px",
+          "family": "\"Inter Variable\""
+        }
+      },
+      "sticky": [
+        {
+          "cls": "sidebar",
+          "position": "sticky",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 0,
+            "left": 0
+          }
+        },
+        {
+          "cls": "topbar",
+          "position": "sticky",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 390,
+            "height": 58,
+            "top": 0,
+            "right": 390,
+            "bottom": 58,
+            "left": 0
+          }
+        }
+      ],
+      "headingTop": 79
+    }
+  },
+  {
+    "label": "390x844 list",
+    "metrics": {
+      "inner": 390,
+      "scroll": 390,
+      "fonts": {
+        "h1": {
+          "px": 26,
+          "weight": "520",
+          "lineHeight": "29.9px",
+          "family": "\"Space Grotesk Variable\""
+        },
+        "h2": null,
+        "h3": null,
+        "button": {
+          "px": 16,
+          "weight": "400",
+          "lineHeight": "24px",
+          "family": "\"Inter Variable\""
+        },
+        "input": {
+          "px": 13,
+          "weight": "400",
+          "lineHeight": "19.5px",
+          "family": "\"Inter Variable\""
+        },
+        "small": {
+          "px": 11,
+          "weight": "550",
+          "lineHeight": "16.5px",
+          "family": "\"Inter Variable\""
+        }
+      },
+      "sticky": [
+        {
+          "cls": "sidebar",
+          "position": "sticky",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 0,
+            "left": 0
+          }
+        },
+        {
+          "cls": "topbar",
+          "position": "sticky",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 390,
+            "height": 58,
+            "top": 0,
+            "right": 390,
+            "bottom": 58,
+            "left": 0
+          }
+        }
+      ],
+      "headingTop": 79
+    }
+  },
+  {
+    "label": "390x844 apps",
+    "metrics": {
+      "inner": 390,
+      "scroll": 390,
+      "fonts": {
+        "h1": {
+          "px": 26,
+          "weight": "520",
+          "lineHeight": "29.9px",
+          "family": "\"Space Grotesk Variable\""
+        },
+        "h2": {
+          "px": 14,
+          "weight": "620",
+          "lineHeight": "21px",
+          "family": "\"Inter Variable\""
+        },
+        "h3": {
+          "px": 15,
+          "weight": "600",
+          "lineHeight": "22.5px",
+          "family": "\"Space Grotesk Variable\""
+        },
+        "button": {
+          "px": 16,
+          "weight": "400",
+          "lineHeight": "24px",
+          "family": "\"Inter Variable\""
+        },
+        "input": null,
+        "small": {
+          "px": 11,
+          "weight": "550",
+          "lineHeight": "16.5px",
+          "family": "\"Inter Variable\""
+        }
+      },
+      "sticky": [
+        {
+          "cls": "sidebar",
+          "position": "sticky",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 0,
+            "left": 0
+          }
+        },
+        {
+          "cls": "topbar",
+          "position": "sticky",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 390,
+            "height": 58,
+            "top": 0,
+            "right": 390,
+            "bottom": 58,
+            "left": 0
+          }
+        }
+      ],
+      "headingTop": 79
+    }
+  },
+  {
+    "label": "390x844 settings",
+    "metrics": {
+      "inner": 390,
+      "scroll": 390,
+      "fonts": {
+        "h1": {
+          "px": 26,
+          "weight": "520",
+          "lineHeight": "29.9px",
+          "family": "\"Space Grotesk Variable\""
+        },
+        "h2": {
+          "px": 16,
+          "weight": "600",
+          "lineHeight": "24px",
+          "family": "\"Space Grotesk Variable\""
+        },
+        "h3": {
+          "px": 12,
+          "weight": "650",
+          "lineHeight": "18px",
+          "family": "\"Inter Variable\""
+        },
+        "button": {
+          "px": 16,
+          "weight": "400",
+          "lineHeight": "24px",
+          "family": "\"Inter Variable\""
+        },
+        "input": {
+          "px": 12,
+          "weight": "400",
+          "lineHeight": "18px",
+          "family": "\"Inter Variable\""
+        },
+        "small": {
+          "px": 11,
+          "weight": "550",
+          "lineHeight": "16.5px",
+          "family": "\"Inter Variable\""
+        }
+      },
+      "sticky": [
+        {
+          "cls": "sidebar",
+          "position": "sticky",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 0,
+            "left": 0
+          }
+        },
+        {
+          "cls": "topbar",
+          "position": "sticky",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 390,
+            "height": 58,
+            "top": 0,
+            "right": 390,
+            "bottom": 58,
+            "left": 0
+          }
+        }
+      ],
+      "headingTop": 79
+    }
+  },
+  {
+    "label": "390x844 pos",
+    "metrics": {
+      "inner": 390,
+      "scroll": 390,
+      "fonts": {
+        "h1": {
+          "px": 26,
+          "weight": "520",
+          "lineHeight": "29.9px",
+          "family": "\"Space Grotesk Variable\""
+        },
+        "h2": {
+          "px": 15,
+          "weight": "650",
+          "lineHeight": "22.5px",
+          "family": "\"Inter Variable\""
+        },
+        "h3": {
+          "px": 13,
+          "weight": "550",
+          "lineHeight": "19.5px",
+          "family": "\"Space Grotesk Variable\""
+        },
+        "button": {
+          "px": 16,
+          "weight": "400",
+          "lineHeight": "24px",
+          "family": "\"Inter Variable\""
+        },
+        "input": {
+          "px": 13,
+          "weight": "400",
+          "lineHeight": "19.5px",
+          "family": "\"Inter Variable\""
+        },
+        "small": {
+          "px": 11,
+          "weight": "550",
+          "lineHeight": "16.5px",
+          "family": "\"Inter Variable\""
+        }
+      },
+      "sticky": [
+        {
+          "cls": "sidebar",
+          "position": "sticky",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 0,
+            "left": 0
+          }
+        },
+        {
+          "cls": "topbar",
+          "position": "sticky",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 390,
+            "height": 58,
+            "top": 0,
+            "right": 390,
+            "bottom": 58,
+            "left": 0
+          }
+        }
+      ],
+      "headingTop": 79
+    }
+  },
+  {
+    "label": "768x1024 auth",
+    "metrics": {
+      "inner": 768,
+      "scroll": 768,
+      "fonts": {
+        "h1": {
+          "px": 28,
+          "weight": "400",
+          "lineHeight": "31.36px",
+          "family": "\"Space Grotesk Variable\""
+        },
+        "h2": null,
+        "h3": null,
+        "button": {
+          "px": 11,
+          "weight": "700",
+          "lineHeight": "16.5px",
+          "family": "\"Inter Variable\""
+        },
+        "input": {
+          "px": 13,
+          "weight": "400",
+          "lineHeight": "19.5px",
+          "family": "\"Inter Variable\""
+        },
+        "small": null
+      },
+      "sticky": [],
+      "headingTop": 92
+    }
+  },
+  {
+    "label": "768x1024 dashboard",
+    "metrics": {
+      "inner": 768,
+      "scroll": 768,
+      "fonts": {
+        "h1": {
+          "px": 26,
+          "weight": "520",
+          "lineHeight": "29.9px",
+          "family": "\"Space Grotesk Variable\""
+        },
+        "h2": {
+          "px": 18,
+          "weight": "550",
+          "lineHeight": "27px",
+          "family": "\"Space Grotesk Variable\""
+        },
+        "h3": null,
+        "button": {
+          "px": 16,
+          "weight": "400",
+          "lineHeight": "24px",
+          "family": "\"Inter Variable\""
+        },
+        "input": null,
+        "small": {
+          "px": 11,
+          "weight": "550",
+          "lineHeight": "16.5px",
+          "family": "\"Inter Variable\""
+        }
+      },
+      "sticky": [
+        {
+          "cls": "sidebar",
+          "position": "sticky",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 0,
+            "left": 0
+          }
+        },
+        {
+          "cls": "topbar",
+          "position": "sticky",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 768,
+            "height": 58,
+            "top": 0,
+            "right": 768,
+            "bottom": 58,
+            "left": 0
+          }
+        }
+      ],
+      "headingTop": 83
+    }
+  },
+  {
+    "label": "768x1024 list",
+    "metrics": {
+      "inner": 768,
+      "scroll": 768,
+      "fonts": {
+        "h1": {
+          "px": 26,
+          "weight": "520",
+          "lineHeight": "29.9px",
+          "family": "\"Space Grotesk Variable\""
+        },
+        "h2": null,
+        "h3": null,
+        "button": {
+          "px": 16,
+          "weight": "400",
+          "lineHeight": "24px",
+          "family": "\"Inter Variable\""
+        },
+        "input": {
+          "px": 13,
+          "weight": "400",
+          "lineHeight": "19.5px",
+          "family": "\"Inter Variable\""
+        },
+        "small": {
+          "px": 11,
+          "weight": "550",
+          "lineHeight": "16.5px",
+          "family": "\"Inter Variable\""
+        }
+      },
+      "sticky": [
+        {
+          "cls": "sidebar",
+          "position": "sticky",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 0,
+            "left": 0
+          }
+        },
+        {
+          "cls": "topbar",
+          "position": "sticky",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 768,
+            "height": 58,
+            "top": 0,
+            "right": 768,
+            "bottom": 58,
+            "left": 0
+          }
+        }
+      ],
+      "headingTop": 83
+    }
+  },
+  {
+    "label": "768x1024 apps",
+    "metrics": {
+      "inner": 768,
+      "scroll": 768,
+      "fonts": {
+        "h1": {
+          "px": 26,
+          "weight": "520",
+          "lineHeight": "29.9px",
+          "family": "\"Space Grotesk Variable\""
+        },
+        "h2": {
+          "px": 14,
+          "weight": "620",
+          "lineHeight": "21px",
+          "family": "\"Inter Variable\""
+        },
+        "h3": {
+          "px": 15,
+          "weight": "600",
+          "lineHeight": "22.5px",
+          "family": "\"Space Grotesk Variable\""
+        },
+        "button": {
+          "px": 16,
+          "weight": "400",
+          "lineHeight": "24px",
+          "family": "\"Inter Variable\""
+        },
+        "input": null,
+        "small": {
+          "px": 11,
+          "weight": "550",
+          "lineHeight": "16.5px",
+          "family": "\"Inter Variable\""
+        }
+      },
+      "sticky": [
+        {
+          "cls": "sidebar",
+          "position": "sticky",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 0,
+            "left": 0
+          }
+        },
+        {
+          "cls": "topbar",
+          "position": "sticky",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 768,
+            "height": 58,
+            "top": 0,
+            "right": 768,
+            "bottom": 58,
+            "left": 0
+          }
+        }
+      ],
+      "headingTop": 83
+    }
+  },
+  {
+    "label": "768x1024 settings",
+    "metrics": {
+      "inner": 768,
+      "scroll": 768,
+      "fonts": {
+        "h1": {
+          "px": 26,
+          "weight": "520",
+          "lineHeight": "29.9px",
+          "family": "\"Space Grotesk Variable\""
+        },
+        "h2": {
+          "px": 16,
+          "weight": "600",
+          "lineHeight": "24px",
+          "family": "\"Space Grotesk Variable\""
+        },
+        "h3": {
+          "px": 12,
+          "weight": "650",
+          "lineHeight": "18px",
+          "family": "\"Inter Variable\""
+        },
+        "button": {
+          "px": 16,
+          "weight": "400",
+          "lineHeight": "24px",
+          "family": "\"Inter Variable\""
+        },
+        "input": {
+          "px": 12,
+          "weight": "400",
+          "lineHeight": "18px",
+          "family": "\"Inter Variable\""
+        },
+        "small": {
+          "px": 11,
+          "weight": "550",
+          "lineHeight": "16.5px",
+          "family": "\"Inter Variable\""
+        }
+      },
+      "sticky": [
+        {
+          "cls": "sidebar",
+          "position": "sticky",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 0,
+            "left": 0
+          }
+        },
+        {
+          "cls": "topbar",
+          "position": "sticky",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 768,
+            "height": 58,
+            "top": 0,
+            "right": 768,
+            "bottom": 58,
+            "left": 0
+          }
+        }
+      ],
+      "headingTop": 83
+    }
+  },
+  {
+    "label": "768x1024 pos",
+    "metrics": {
+      "inner": 768,
+      "scroll": 768,
+      "fonts": {
+        "h1": {
+          "px": 26,
+          "weight": "520",
+          "lineHeight": "29.9px",
+          "family": "\"Space Grotesk Variable\""
+        },
+        "h2": {
+          "px": 15,
+          "weight": "650",
+          "lineHeight": "22.5px",
+          "family": "\"Inter Variable\""
+        },
+        "h3": {
+          "px": 13,
+          "weight": "550",
+          "lineHeight": "19.5px",
+          "family": "\"Space Grotesk Variable\""
+        },
+        "button": {
+          "px": 16,
+          "weight": "400",
+          "lineHeight": "24px",
+          "family": "\"Inter Variable\""
+        },
+        "input": {
+          "px": 13,
+          "weight": "400",
+          "lineHeight": "19.5px",
+          "family": "\"Inter Variable\""
+        },
+        "small": {
+          "px": 11,
+          "weight": "550",
+          "lineHeight": "16.5px",
+          "family": "\"Inter Variable\""
+        }
+      },
+      "sticky": [
+        {
+          "cls": "sidebar",
+          "position": "sticky",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 0,
+            "left": 0
+          }
+        },
+        {
+          "cls": "topbar",
+          "position": "sticky",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 768,
+            "height": 58,
+            "top": 0,
+            "right": 768,
+            "bottom": 58,
+            "left": 0
+          }
+        }
+      ],
+      "headingTop": 83
+    }
+  },
+  {
+    "label": "1024x768 auth",
+    "metrics": {
+      "inner": 1024,
+      "scroll": 1024,
+      "fonts": {
+        "h1": {
+          "px": 30,
+          "weight": "400",
+          "lineHeight": "33.6px",
+          "family": "\"Space Grotesk Variable\""
+        },
+        "h2": null,
+        "h3": null,
+        "button": {
+          "px": 11,
+          "weight": "700",
+          "lineHeight": "16.5px",
+          "family": "\"Inter Variable\""
+        },
+        "input": {
+          "px": 13,
+          "weight": "400",
+          "lineHeight": "19.5px",
+          "family": "\"Inter Variable\""
+        },
+        "small": null
+      },
+      "sticky": [],
+      "headingTop": 118
+    }
+  },
+  {
+    "label": "1024x768 dashboard",
+    "metrics": {
+      "inner": 1024,
+      "scroll": 1024,
+      "fonts": {
+        "h1": {
+          "px": 26,
+          "weight": "520",
+          "lineHeight": "29.9px",
+          "family": "\"Space Grotesk Variable\""
+        },
+        "h2": {
+          "px": 18,
+          "weight": "550",
+          "lineHeight": "27px",
+          "family": "\"Space Grotesk Variable\""
+        },
+        "h3": null,
+        "button": {
+          "px": 16,
+          "weight": "400",
+          "lineHeight": "24px",
+          "family": "\"Inter Variable\""
+        },
+        "input": null,
+        "small": {
+          "px": 11,
+          "weight": "550",
+          "lineHeight": "16.5px",
+          "family": "\"Inter Variable\""
+        }
+      },
+      "sticky": [
+        {
+          "cls": "sidebar",
+          "position": "sticky",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 226,
+            "height": 768,
+            "top": 0,
+            "right": 226,
+            "bottom": 768,
+            "left": 0
+          }
+        },
+        {
+          "cls": "topbar",
+          "position": "sticky",
+          "rect": {
+            "x": 226,
+            "y": 0,
+            "width": 798,
+            "height": 64,
+            "top": 0,
+            "right": 1024,
+            "bottom": 64,
+            "left": 226
+          }
+        }
+      ],
+      "headingTop": 98
+    }
+  },
+  {
+    "label": "1024x768 list",
+    "metrics": {
+      "inner": 1024,
+      "scroll": 1024,
+      "fonts": {
+        "h1": {
+          "px": 26,
+          "weight": "520",
+          "lineHeight": "29.9px",
+          "family": "\"Space Grotesk Variable\""
+        },
+        "h2": null,
+        "h3": null,
+        "button": {
+          "px": 16,
+          "weight": "400",
+          "lineHeight": "24px",
+          "family": "\"Inter Variable\""
+        },
+        "input": {
+          "px": 13,
+          "weight": "400",
+          "lineHeight": "19.5px",
+          "family": "\"Inter Variable\""
+        },
+        "small": {
+          "px": 11,
+          "weight": "550",
+          "lineHeight": "16.5px",
+          "family": "\"Inter Variable\""
+        }
+      },
+      "sticky": [
+        {
+          "cls": "sidebar",
+          "position": "sticky",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 226,
+            "height": 768,
+            "top": 0,
+            "right": 226,
+            "bottom": 768,
+            "left": 0
+          }
+        },
+        {
+          "cls": "topbar",
+          "position": "sticky",
+          "rect": {
+            "x": 226,
+            "y": 0,
+            "width": 798,
+            "height": 64,
+            "top": 0,
+            "right": 1024,
+            "bottom": 64,
+            "left": 226
+          }
+        }
+      ],
+      "headingTop": 98
+    }
+  },
+  {
+    "label": "1024x768 apps",
+    "metrics": {
+      "inner": 1024,
+      "scroll": 1024,
+      "fonts": {
+        "h1": {
+          "px": 26,
+          "weight": "520",
+          "lineHeight": "29.9px",
+          "family": "\"Space Grotesk Variable\""
+        },
+        "h2": {
+          "px": 14,
+          "weight": "620",
+          "lineHeight": "21px",
+          "family": "\"Inter Variable\""
+        },
+        "h3": {
+          "px": 15,
+          "weight": "600",
+          "lineHeight": "22.5px",
+          "family": "\"Space Grotesk Variable\""
+        },
+        "button": {
+          "px": 16,
+          "weight": "400",
+          "lineHeight": "24px",
+          "family": "\"Inter Variable\""
+        },
+        "input": null,
+        "small": {
+          "px": 11,
+          "weight": "550",
+          "lineHeight": "16.5px",
+          "family": "\"Inter Variable\""
+        }
+      },
+      "sticky": [
+        {
+          "cls": "sidebar",
+          "position": "sticky",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 226,
+            "height": 768,
+            "top": 0,
+            "right": 226,
+            "bottom": 768,
+            "left": 0
+          }
+        },
+        {
+          "cls": "topbar",
+          "position": "sticky",
+          "rect": {
+            "x": 226,
+            "y": 0,
+            "width": 798,
+            "height": 64,
+            "top": 0,
+            "right": 1024,
+            "bottom": 64,
+            "left": 226
+          }
+        }
+      ],
+      "headingTop": 98
+    }
+  },
+  {
+    "label": "1024x768 settings",
+    "metrics": {
+      "inner": 1024,
+      "scroll": 1024,
+      "fonts": {
+        "h1": {
+          "px": 26,
+          "weight": "520",
+          "lineHeight": "29.9px",
+          "family": "\"Space Grotesk Variable\""
+        },
+        "h2": {
+          "px": 16,
+          "weight": "600",
+          "lineHeight": "24px",
+          "family": "\"Space Grotesk Variable\""
+        },
+        "h3": {
+          "px": 12,
+          "weight": "650",
+          "lineHeight": "18px",
+          "family": "\"Inter Variable\""
+        },
+        "button": {
+          "px": 16,
+          "weight": "400",
+          "lineHeight": "24px",
+          "family": "\"Inter Variable\""
+        },
+        "input": {
+          "px": 12,
+          "weight": "400",
+          "lineHeight": "18px",
+          "family": "\"Inter Variable\""
+        },
+        "small": {
+          "px": 11,
+          "weight": "550",
+          "lineHeight": "16.5px",
+          "family": "\"Inter Variable\""
+        }
+      },
+      "sticky": [
+        {
+          "cls": "sidebar",
+          "position": "sticky",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 226,
+            "height": 768,
+            "top": 0,
+            "right": 226,
+            "bottom": 768,
+            "left": 0
+          }
+        },
+        {
+          "cls": "topbar",
+          "position": "sticky",
+          "rect": {
+            "x": 226,
+            "y": 0,
+            "width": 798,
+            "height": 64,
+            "top": 0,
+            "right": 1024,
+            "bottom": 64,
+            "left": 226
+          }
+        }
+      ],
+      "headingTop": 98
+    }
+  },
+  {
+    "label": "1024x768 pos",
+    "metrics": {
+      "inner": 1024,
+      "scroll": 1024,
+      "fonts": {
+        "h1": {
+          "px": 26,
+          "weight": "520",
+          "lineHeight": "29.9px",
+          "family": "\"Space Grotesk Variable\""
+        },
+        "h2": {
+          "px": 15,
+          "weight": "650",
+          "lineHeight": "22.5px",
+          "family": "\"Inter Variable\""
+        },
+        "h3": {
+          "px": 13,
+          "weight": "550",
+          "lineHeight": "19.5px",
+          "family": "\"Space Grotesk Variable\""
+        },
+        "button": {
+          "px": 16,
+          "weight": "400",
+          "lineHeight": "24px",
+          "family": "\"Inter Variable\""
+        },
+        "input": {
+          "px": 13,
+          "weight": "400",
+          "lineHeight": "19.5px",
+          "family": "\"Inter Variable\""
+        },
+        "small": {
+          "px": 11,
+          "weight": "550",
+          "lineHeight": "16.5px",
+          "family": "\"Inter Variable\""
+        }
+      },
+      "sticky": [
+        {
+          "cls": "sidebar",
+          "position": "sticky",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 226,
+            "height": 768,
+            "top": 0,
+            "right": 226,
+            "bottom": 768,
+            "left": 0
+          }
+        },
+        {
+          "cls": "topbar",
+          "position": "sticky",
+          "rect": {
+            "x": 226,
+            "y": 0,
+            "width": 798,
+            "height": 64,
+            "top": 0,
+            "right": 1024,
+            "bottom": 64,
+            "left": 226
+          }
+        }
+      ],
+      "headingTop": 98
+    }
+  },
+  {
+    "label": "1440x900 auth",
+    "metrics": {
+      "inner": 1440,
+      "scroll": 1440,
+      "fonts": {
+        "h1": {
+          "px": 30,
+          "weight": "400",
+          "lineHeight": "33.6px",
+          "family": "\"Space Grotesk Variable\""
+        },
+        "h2": null,
+        "h3": null,
+        "button": {
+          "px": 11,
+          "weight": "700",
+          "lineHeight": "16.5px",
+          "family": "\"Inter Variable\""
+        },
+        "input": {
+          "px": 13,
+          "weight": "400",
+          "lineHeight": "19.5px",
+          "family": "\"Inter Variable\""
+        },
+        "small": null
+      },
+      "sticky": [],
+      "headingTop": 184
+    }
+  },
+  {
+    "label": "1440x900 dashboard",
+    "metrics": {
+      "inner": 1440,
+      "scroll": 1440,
+      "fonts": {
+        "h1": {
+          "px": 30,
+          "weight": "520",
+          "lineHeight": "34.5px",
+          "family": "\"Space Grotesk Variable\""
+        },
+        "h2": {
+          "px": 18,
+          "weight": "550",
+          "lineHeight": "27px",
+          "family": "\"Space Grotesk Variable\""
+        },
+        "h3": null,
+        "button": {
+          "px": 16,
+          "weight": "400",
+          "lineHeight": "24px",
+          "family": "\"Inter Variable\""
+        },
+        "input": null,
+        "small": {
+          "px": 11,
+          "weight": "550",
+          "lineHeight": "16.5px",
+          "family": "\"Inter Variable\""
+        }
+      },
+      "sticky": [
+        {
+          "cls": "sidebar",
+          "position": "sticky",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 248,
+            "height": 900,
+            "top": 0,
+            "right": 248,
+            "bottom": 900,
+            "left": 0
+          }
+        },
+        {
+          "cls": "topbar",
+          "position": "sticky",
+          "rect": {
+            "x": 248,
+            "y": 0,
+            "width": 1192,
+            "height": 64,
+            "top": 0,
+            "right": 1440,
+            "bottom": 64,
+            "left": 248
+          }
+        }
+      ],
+      "headingTop": 98
+    }
+  },
+  {
+    "label": "1440x900 list",
+    "metrics": {
+      "inner": 1440,
+      "scroll": 1440,
+      "fonts": {
+        "h1": {
+          "px": 30,
+          "weight": "520",
+          "lineHeight": "34.5px",
+          "family": "\"Space Grotesk Variable\""
+        },
+        "h2": null,
+        "h3": null,
+        "button": {
+          "px": 16,
+          "weight": "400",
+          "lineHeight": "24px",
+          "family": "\"Inter Variable\""
+        },
+        "input": {
+          "px": 13,
+          "weight": "400",
+          "lineHeight": "19.5px",
+          "family": "\"Inter Variable\""
+        },
+        "small": {
+          "px": 11,
+          "weight": "550",
+          "lineHeight": "16.5px",
+          "family": "\"Inter Variable\""
+        }
+      },
+      "sticky": [
+        {
+          "cls": "sidebar",
+          "position": "sticky",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 248,
+            "height": 900,
+            "top": 0,
+            "right": 248,
+            "bottom": 900,
+            "left": 0
+          }
+        },
+        {
+          "cls": "topbar",
+          "position": "sticky",
+          "rect": {
+            "x": 248,
+            "y": 0,
+            "width": 1192,
+            "height": 64,
+            "top": 0,
+            "right": 1440,
+            "bottom": 64,
+            "left": 248
+          }
+        }
+      ],
+      "headingTop": 98
+    }
+  },
+  {
+    "label": "1440x900 apps",
+    "metrics": {
+      "inner": 1440,
+      "scroll": 1440,
+      "fonts": {
+        "h1": {
+          "px": 30,
+          "weight": "520",
+          "lineHeight": "34.5px",
+          "family": "\"Space Grotesk Variable\""
+        },
+        "h2": {
+          "px": 14,
+          "weight": "620",
+          "lineHeight": "21px",
+          "family": "\"Inter Variable\""
+        },
+        "h3": {
+          "px": 15,
+          "weight": "600",
+          "lineHeight": "22.5px",
+          "family": "\"Space Grotesk Variable\""
+        },
+        "button": {
+          "px": 16,
+          "weight": "400",
+          "lineHeight": "24px",
+          "family": "\"Inter Variable\""
+        },
+        "input": null,
+        "small": {
+          "px": 11,
+          "weight": "550",
+          "lineHeight": "16.5px",
+          "family": "\"Inter Variable\""
+        }
+      },
+      "sticky": [
+        {
+          "cls": "sidebar",
+          "position": "sticky",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 248,
+            "height": 900,
+            "top": 0,
+            "right": 248,
+            "bottom": 900,
+            "left": 0
+          }
+        },
+        {
+          "cls": "topbar",
+          "position": "sticky",
+          "rect": {
+            "x": 248,
+            "y": 0,
+            "width": 1192,
+            "height": 64,
+            "top": 0,
+            "right": 1440,
+            "bottom": 64,
+            "left": 248
+          }
+        }
+      ],
+      "headingTop": 98
+    }
+  },
+  {
+    "label": "1440x900 settings",
+    "metrics": {
+      "inner": 1440,
+      "scroll": 1440,
+      "fonts": {
+        "h1": {
+          "px": 30,
+          "weight": "520",
+          "lineHeight": "34.5px",
+          "family": "\"Space Grotesk Variable\""
+        },
+        "h2": {
+          "px": 16,
+          "weight": "600",
+          "lineHeight": "24px",
+          "family": "\"Space Grotesk Variable\""
+        },
+        "h3": {
+          "px": 12,
+          "weight": "650",
+          "lineHeight": "18px",
+          "family": "\"Inter Variable\""
+        },
+        "button": {
+          "px": 16,
+          "weight": "400",
+          "lineHeight": "24px",
+          "family": "\"Inter Variable\""
+        },
+        "input": {
+          "px": 12,
+          "weight": "400",
+          "lineHeight": "18px",
+          "family": "\"Inter Variable\""
+        },
+        "small": {
+          "px": 11,
+          "weight": "550",
+          "lineHeight": "16.5px",
+          "family": "\"Inter Variable\""
+        }
+      },
+      "sticky": [
+        {
+          "cls": "sidebar",
+          "position": "sticky",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 248,
+            "height": 900,
+            "top": 0,
+            "right": 248,
+            "bottom": 900,
+            "left": 0
+          }
+        },
+        {
+          "cls": "topbar",
+          "position": "sticky",
+          "rect": {
+            "x": 248,
+            "y": 0,
+            "width": 1192,
+            "height": 64,
+            "top": 0,
+            "right": 1440,
+            "bottom": 64,
+            "left": 248
+          }
+        }
+      ],
+      "headingTop": 98
+    }
+  },
+  {
+    "label": "1440x900 pos",
+    "metrics": {
+      "inner": 1440,
+      "scroll": 1440,
+      "fonts": {
+        "h1": {
+          "px": 30,
+          "weight": "520",
+          "lineHeight": "34.5px",
+          "family": "\"Space Grotesk Variable\""
+        },
+        "h2": {
+          "px": 15,
+          "weight": "650",
+          "lineHeight": "22.5px",
+          "family": "\"Inter Variable\""
+        },
+        "h3": {
+          "px": 13,
+          "weight": "550",
+          "lineHeight": "19.5px",
+          "family": "\"Space Grotesk Variable\""
+        },
+        "button": {
+          "px": 16,
+          "weight": "400",
+          "lineHeight": "24px",
+          "family": "\"Inter Variable\""
+        },
+        "input": {
+          "px": 13,
+          "weight": "400",
+          "lineHeight": "19.5px",
+          "family": "\"Inter Variable\""
+        },
+        "small": {
+          "px": 11,
+          "weight": "550",
+          "lineHeight": "16.5px",
+          "family": "\"Inter Variable\""
+        }
+      },
+      "sticky": [
+        {
+          "cls": "sidebar",
+          "position": "sticky",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 248,
+            "height": 900,
+            "top": 0,
+            "right": 248,
+            "bottom": 900,
+            "left": 0
+          }
+        },
+        {
+          "cls": "topbar",
+          "position": "sticky",
+          "rect": {
+            "x": 248,
+            "y": 0,
+            "width": 1192,
+            "height": 64,
+            "top": 0,
+            "right": 1440,
+            "bottom": 64,
+            "left": 248
+          }
+        }
+      ],
+      "headingTop": 98
+    }
+  },
+  {
+    "label": "1920x1080 auth",
+    "metrics": {
+      "inner": 1920,
+      "scroll": 1920,
+      "fonts": {
+        "h1": {
+          "px": 30,
+          "weight": "400",
+          "lineHeight": "33.6px",
+          "family": "\"Space Grotesk Variable\""
+        },
+        "h2": null,
+        "h3": null,
+        "button": {
+          "px": 11,
+          "weight": "700",
+          "lineHeight": "16.5px",
+          "family": "\"Inter Variable\""
+        },
+        "input": {
+          "px": 13,
+          "weight": "400",
+          "lineHeight": "19.5px",
+          "family": "\"Inter Variable\""
+        },
+        "small": null
+      },
+      "sticky": [],
+      "headingTop": 274
+    }
+  },
+  {
+    "label": "1920x1080 dashboard",
+    "metrics": {
+      "inner": 1920,
+      "scroll": 1920,
+      "fonts": {
+        "h1": {
+          "px": 30,
+          "weight": "520",
+          "lineHeight": "34.5px",
+          "family": "\"Space Grotesk Variable\""
+        },
+        "h2": {
+          "px": 18,
+          "weight": "550",
+          "lineHeight": "27px",
+          "family": "\"Space Grotesk Variable\""
+        },
+        "h3": null,
+        "button": {
+          "px": 16,
+          "weight": "400",
+          "lineHeight": "24px",
+          "family": "\"Inter Variable\""
+        },
+        "input": null,
+        "small": {
+          "px": 11,
+          "weight": "550",
+          "lineHeight": "16.5px",
+          "family": "\"Inter Variable\""
+        }
+      },
+      "sticky": [
+        {
+          "cls": "sidebar",
+          "position": "sticky",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 248,
+            "height": 1080,
+            "top": 0,
+            "right": 248,
+            "bottom": 1080,
+            "left": 0
+          }
+        },
+        {
+          "cls": "topbar",
+          "position": "sticky",
+          "rect": {
+            "x": 248,
+            "y": 0,
+            "width": 1672,
+            "height": 64,
+            "top": 0,
+            "right": 1920,
+            "bottom": 64,
+            "left": 248
+          }
+        }
+      ],
+      "headingTop": 98
+    }
+  },
+  {
+    "label": "1920x1080 list",
+    "metrics": {
+      "inner": 1920,
+      "scroll": 1920,
+      "fonts": {
+        "h1": {
+          "px": 30,
+          "weight": "520",
+          "lineHeight": "34.5px",
+          "family": "\"Space Grotesk Variable\""
+        },
+        "h2": null,
+        "h3": null,
+        "button": {
+          "px": 16,
+          "weight": "400",
+          "lineHeight": "24px",
+          "family": "\"Inter Variable\""
+        },
+        "input": {
+          "px": 13,
+          "weight": "400",
+          "lineHeight": "19.5px",
+          "family": "\"Inter Variable\""
+        },
+        "small": {
+          "px": 11,
+          "weight": "550",
+          "lineHeight": "16.5px",
+          "family": "\"Inter Variable\""
+        }
+      },
+      "sticky": [
+        {
+          "cls": "sidebar",
+          "position": "sticky",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 248,
+            "height": 1080,
+            "top": 0,
+            "right": 248,
+            "bottom": 1080,
+            "left": 0
+          }
+        },
+        {
+          "cls": "topbar",
+          "position": "sticky",
+          "rect": {
+            "x": 248,
+            "y": 0,
+            "width": 1672,
+            "height": 64,
+            "top": 0,
+            "right": 1920,
+            "bottom": 64,
+            "left": 248
+          }
+        }
+      ],
+      "headingTop": 98
+    }
+  },
+  {
+    "label": "1920x1080 apps",
+    "metrics": {
+      "inner": 1920,
+      "scroll": 1920,
+      "fonts": {
+        "h1": {
+          "px": 30,
+          "weight": "520",
+          "lineHeight": "34.5px",
+          "family": "\"Space Grotesk Variable\""
+        },
+        "h2": {
+          "px": 14,
+          "weight": "620",
+          "lineHeight": "21px",
+          "family": "\"Inter Variable\""
+        },
+        "h3": {
+          "px": 15,
+          "weight": "600",
+          "lineHeight": "22.5px",
+          "family": "\"Space Grotesk Variable\""
+        },
+        "button": {
+          "px": 16,
+          "weight": "400",
+          "lineHeight": "24px",
+          "family": "\"Inter Variable\""
+        },
+        "input": null,
+        "small": {
+          "px": 11,
+          "weight": "550",
+          "lineHeight": "16.5px",
+          "family": "\"Inter Variable\""
+        }
+      },
+      "sticky": [
+        {
+          "cls": "sidebar",
+          "position": "sticky",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 248,
+            "height": 1080,
+            "top": 0,
+            "right": 248,
+            "bottom": 1080,
+            "left": 0
+          }
+        },
+        {
+          "cls": "topbar",
+          "position": "sticky",
+          "rect": {
+            "x": 248,
+            "y": 0,
+            "width": 1672,
+            "height": 64,
+            "top": 0,
+            "right": 1920,
+            "bottom": 64,
+            "left": 248
+          }
+        }
+      ],
+      "headingTop": 98
+    }
+  },
+  {
+    "label": "1920x1080 settings",
+    "metrics": {
+      "inner": 1920,
+      "scroll": 1920,
+      "fonts": {
+        "h1": {
+          "px": 30,
+          "weight": "520",
+          "lineHeight": "34.5px",
+          "family": "\"Space Grotesk Variable\""
+        },
+        "h2": {
+          "px": 16,
+          "weight": "600",
+          "lineHeight": "24px",
+          "family": "\"Space Grotesk Variable\""
+        },
+        "h3": {
+          "px": 12,
+          "weight": "650",
+          "lineHeight": "18px",
+          "family": "\"Inter Variable\""
+        },
+        "button": {
+          "px": 16,
+          "weight": "400",
+          "lineHeight": "24px",
+          "family": "\"Inter Variable\""
+        },
+        "input": {
+          "px": 12,
+          "weight": "400",
+          "lineHeight": "18px",
+          "family": "\"Inter Variable\""
+        },
+        "small": {
+          "px": 11,
+          "weight": "550",
+          "lineHeight": "16.5px",
+          "family": "\"Inter Variable\""
+        }
+      },
+      "sticky": [
+        {
+          "cls": "sidebar",
+          "position": "sticky",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 248,
+            "height": 1080,
+            "top": 0,
+            "right": 248,
+            "bottom": 1080,
+            "left": 0
+          }
+        },
+        {
+          "cls": "topbar",
+          "position": "sticky",
+          "rect": {
+            "x": 248,
+            "y": 0,
+            "width": 1672,
+            "height": 64,
+            "top": 0,
+            "right": 1920,
+            "bottom": 64,
+            "left": 248
+          }
+        }
+      ],
+      "headingTop": 98
+    }
+  },
+  {
+    "label": "1920x1080 pos",
+    "metrics": {
+      "inner": 1920,
+      "scroll": 1920,
+      "fonts": {
+        "h1": {
+          "px": 30,
+          "weight": "520",
+          "lineHeight": "34.5px",
+          "family": "\"Space Grotesk Variable\""
+        },
+        "h2": {
+          "px": 15,
+          "weight": "650",
+          "lineHeight": "22.5px",
+          "family": "\"Inter Variable\""
+        },
+        "h3": {
+          "px": 13,
+          "weight": "550",
+          "lineHeight": "19.5px",
+          "family": "\"Space Grotesk Variable\""
+        },
+        "button": {
+          "px": 16,
+          "weight": "400",
+          "lineHeight": "24px",
+          "family": "\"Inter Variable\""
+        },
+        "input": {
+          "px": 13,
+          "weight": "400",
+          "lineHeight": "19.5px",
+          "family": "\"Inter Variable\""
+        },
+        "small": {
+          "px": 11,
+          "weight": "550",
+          "lineHeight": "16.5px",
+          "family": "\"Inter Variable\""
+        }
+      },
+      "sticky": [
+        {
+          "cls": "sidebar",
+          "position": "sticky",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 248,
+            "height": 1080,
+            "top": 0,
+            "right": 248,
+            "bottom": 1080,
+            "left": 0
+          }
+        },
+        {
+          "cls": "topbar",
+          "position": "sticky",
+          "rect": {
+            "x": 248,
+            "y": 0,
+            "width": 1672,
+            "height": 64,
+            "top": 0,
+            "right": 1920,
+            "bottom": 64,
+            "left": 248
+          }
+        }
+      ],
+      "headingTop": 98
+    }
+  }
+]

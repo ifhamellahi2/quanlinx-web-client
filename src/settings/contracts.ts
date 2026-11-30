@@ -130,5 +130,5 @@ export function isTruthySetting(value: SettingValue | undefined): boolean {
 }
 
 export function scopeLabel(scope: SettingScope): string {
-  return scope === "installation" ? "Installation" : scope === "company" ? "Company" : "User";
+  return scope === "installation" ? "Installation-wide" : scope === "company" ? "Company" : "Personal";
 }

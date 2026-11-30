@@ -34,6 +34,14 @@ function relationValue(value: unknown, field: FieldDefinition): string {
   return formatFieldValue(field, value);
 }
 
+function statusTone(value: string) {
+  const text = value.toLowerCase();
+  if (/paid|completed|done|approved|active|confirmed|received|available/.test(text)) return "success";
+  if (/overdue|cancelled|rejected|blocked|failed/.test(text)) return "danger";
+  if (/pending|waiting|review|draft|scheduled|shipped/.test(text)) return "warning";
+  return "neutral";
+}
+
 type MobileRole = "title" | "subtitle" | "reference" | "value" | "status" | "date" | "hidden";
 
 function mobileRoles(model: ModelDefinition): Map<string, MobileRole> {
@@ -448,7 +456,8 @@ function ListTable({
             return (
               <th key={column.field} className={numeric || column.align === "end" ? "is-numeric" : ""} aria-sort={direction === "asc" ? "ascending" : direction === "desc" ? "descending" : "none"}>
                 <button type="button" className="engine-table__sort" disabled={column.sortable === false || field?.sortable === false} onClick={() => onSort(column.field)}>
-                  {column.label ?? field?.label ?? column.field}{direction ? ` ${direction === "asc" ? "↑" : "↓"}` : ""}
+                  {column.label ?? field?.label ?? column.field}
+                  {direction && <span aria-hidden="true"> {direction === "asc" ? "↑" : "↓"}</span>}
                 </button>
               </th>
             );
@@ -466,7 +475,7 @@ function ListTable({
                 const isStatus = field?.type === "status" || field?.name === model.workflow?.field;
                 return (
                   <td key={column.field} data-label={column.label ?? field?.label ?? column.field} data-mobile-role={roles.get(column.field)} className={numeric || column.align === "end" ? "is-numeric" : ""}>
-                    {isStatus ? <span className="engine-status">{cellValue}</span> : cellValue}
+                    {isStatus ? <span className={`engine-status engine-status--${statusTone(cellValue)}`}><i className="engine-status__dot" aria-hidden="true" />{cellValue}</span> : cellValue}
                   </td>
                 );
               })}

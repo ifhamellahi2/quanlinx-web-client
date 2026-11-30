@@ -274,7 +274,7 @@ function ApplicationNav({
 
   return (
     <nav className="side-nav" aria-label="Main navigation">
-      <span className="sidebar__label">APPLICATIONS</span>
+      <span className="sidebar__label">Applications</span>
       {applications.filter((application) => application.enabled).map((application) => {
         const icon = appIcons[application.id] ?? Home01Icon;
         const paths = collectPaths(application.items);
@@ -394,7 +394,7 @@ export function AppShell() {
         <div className="sidebar__top">
           <Link className="brand" to="/" aria-label="QuanLinx home">
             <span className="brand__name">QuanLinx</span>
-            {!sidebarCollapsed && <span className="brand__edition">WEB CLIENT</span>}
+            {!sidebarCollapsed && <span className="brand__edition">Web client</span>}
           </Link>
           <IconButton
             className="sidebar-collapse"
@@ -438,10 +438,12 @@ export function AppShell() {
         <ApplicationNav applications={navigation} collapsed={sidebarCollapsed} pathname={location.pathname} onNavigate={() => undefined} />
 
         <div className="sidebar__utility">
-          <Link className={`side-nav__link ${location.pathname === "/dev/component-lab" ? "is-active" : ""}`} to="/dev/component-lab" title={sidebarCollapsed ? "Component Lab" : undefined}>
-            <Icon icon={LayoutGridIcon} size={18} />
-            {!sidebarCollapsed && <span>Component Lab</span>}
-          </Link>
+          {import.meta.env.DEV && (
+            <Link className={`side-nav__link ${location.pathname === "/dev/component-lab" ? "is-active" : ""}`} to="/dev/component-lab" title={sidebarCollapsed ? "Component Lab" : undefined}>
+              <Icon icon={LayoutGridIcon} size={18} />
+              {!sidebarCollapsed && <span>Component Lab</span>}
+            </Link>
+          )}
           <DropdownMenu.Root>
             <DropdownMenu.Trigger asChild>
               <button className={`user-switch ${sidebarCollapsed ? "user-switch--collapsed" : ""}`} type="button" aria-label="Open profile and settings">
@@ -557,10 +559,8 @@ export function AppShell() {
                     ? <Link key={application.id} to={item.path} onClick={(event) => guardedMobileLink(event, item.path!)}>{application.name}</Link>
                     : null;
                 })}
-                <button type="button" onClick={() => { setMobileMoreOpen(false); showToast(user?.name ?? "Profile", user?.email ?? "Profile details are loading."); }}>Profile details</button>
-                <button type="button" onClick={() => { setMobileMoreOpen(false); showToast("Workspace preferences", `${settings?.locale ?? "en-PK"} · ${settings?.timezone ?? "Asia/Karachi"} · ${settings?.currency ?? "PKR"}`); }}>Workspace preferences</button>
                 <Link to="/settings" onClick={(event) => guardedMobileLink(event, "/settings")}>Settings</Link>
-                <Link to="/dev/component-lab" onClick={(event) => guardedMobileLink(event, "/dev/component-lab")}>Component Lab</Link>
+                {import.meta.env.DEV && <Link to="/dev/component-lab" onClick={(event) => guardedMobileLink(event, "/dev/component-lab")}>Component Lab</Link>}
                 <Link to="/auth/sign-out" onClick={(event) => guardedMobileLink(event, "/auth/sign-out")}>Sign out</Link>
               </div>
             </Popover.Content>

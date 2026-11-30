@@ -13,7 +13,7 @@ import { useQuery } from "@tanstack/react-query";
 import { Add01Icon, ArrowDown01Icon, ArrowUp01Icon, Search01Icon } from "@hugeicons/core-free-icons";
 import { Link, useSearchParams } from "react-router-dom";
 import { useProviders } from "../app/AppProviders";
-import { Badge, Button, EmptyState, IconButton, SelectField, Skeleton } from "../components/ui/Primitives";
+import { Button, EmptyState, IconButton, SelectField, Skeleton } from "../components/ui/Primitives";
 import { Icon } from "../components/ui/Icon";
 import { PageTitle } from "../layouts/AppShell";
 import type { Contact } from "../types/domain";
@@ -70,7 +70,10 @@ export function ContactsPage() {
     {
       accessorKey: "status",
       header: "Status",
-      cell: ({ getValue }) => <Badge tone={contactBadge(getValue<Contact["status"]>())}>{String(getValue())}</Badge>,
+      cell: ({ getValue }) => {
+        const status = getValue<Contact["status"]>();
+        return <span className={`contact-status contact-status--${contactBadge(status)}`}><i className="contact-status__dot" aria-hidden="true" />{String(status)}</span>;
+      },
     },
     {
       accessorKey: "balance",

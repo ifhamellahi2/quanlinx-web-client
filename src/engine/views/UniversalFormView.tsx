@@ -71,6 +71,10 @@ export function UniversalFormView({
   const originalValues = useRef(initialValues(record, model));
   const context = useMemo(() => evaluationContext(role, companyId, model.id), [role, companyId, model.id]);
   const fieldByName = useMemo(() => new Map(model.fields.map((field) => [field.name, field])), [model.fields]);
+  const isWideForm = useMemo(() => {
+    const sections = [...view.sections, ...(view.tabs ?? []).flatMap((tab) => tab.sections)];
+    return sections.some((section) => sectionFields(section, fieldByName).some(({ field }) => field.type === "one2many" || Boolean(field.lineItemFields?.length)));
+  }, [view, fieldByName]);
   const calculatedValues = useMemo(() => {
     const next = { ...values };
     for (const calculation of view.demoCalculations ?? []) {
@@ -333,7 +337,7 @@ export function UniversalFormView({
   const sections = activeTabDefinition?.sections ?? view.sections;
 
   return (
-    <form className="engine-form" aria-label="Record form" noValidate onSubmit={(event) => { event.preventDefault(); void save(); }}>
+    <form className={`engine-form${isWideForm ? " engine-form--wide" : ""}`} aria-label="Record form" noValidate onSubmit={(event) => { event.preventDefault(); void save(); }}>
       {formError && <div className="engine-form-error" role="alert">{formError}</div>}
       <div className="engine-form__actions">
         {mode === "read" ? (

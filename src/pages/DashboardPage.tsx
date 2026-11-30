@@ -8,7 +8,6 @@ import { Badge, Button, Skeleton } from "../components/ui/Primitives";
 import { Icon } from "../components/ui/Icon";
 import { PageTitle } from "../layouts/AppShell";
 import { useWorkspace } from "../features/workspace/WorkspaceProvider";
-import { useAuthSession } from "../features/auth/AuthSessionProvider";
 import { applicationCatalog } from "../applications/catalog";
 import type { DashboardData, DashboardPeriod, DashboardTransaction } from "../types/domain";
 
@@ -38,12 +37,20 @@ function metricDescription(metric: DashboardData["metrics"][number]) {
   return `${sign}${metric.changePercent}% ${metric.comparisonLabel}`;
 }
 
+function trendTone(metric: DashboardData["metrics"][number]) {
+  if (metric.id === "approvals" || metric.changePercent === 0) return "neutral";
+  const lowerIsBetter = ["expenses", "payables", "receivables", "inventory"].includes(metric.id);
+  const favorable = lowerIsBetter ? metric.changePercent < 0 : metric.changePercent > 0;
+  return favorable ? "favorable" : "unfavorable";
+}
+
 function RevenueChart({ data }: { data: DashboardData["revenueSeries"] }) {
   const width = 660;
   const height = 220;
-  const padX = 28;
+  const padX = 58;
   const padY = 24;
   const maxValue = Math.max(...data.map((point) => point.revenue), 1);
+  const tickFormat = new Intl.NumberFormat("en-PK", { notation: "compact", maximumFractionDigits: 1 });
   const points = data.map((point, index) => ({
     ...point,
     x: padX + (index * (width - padX * 2)) / Math.max(data.length - 1, 1),
@@ -55,9 +62,15 @@ function RevenueChart({ data }: { data: DashboardData["revenueSeries"] }) {
   return (
     <div className="revenue-chart">
       <svg viewBox={`0 0 ${width} ${height}`} role="img" aria-label={`Revenue by period. ${summary}.`}>
+        <text x={6} y={12} className="revenue-chart__axis">PKR</text>
         {[0, 1, 2].map((lineIndex) => {
           const y = padY + lineIndex * ((height - padY * 2) / 2);
-          return <line key={lineIndex} x1={padX} x2={width - padX} y1={y} y2={y} className="revenue-chart__gridline" />;
+          return (
+            <g key={lineIndex}>
+              <line x1={padX} x2={width - padX} y1={y} y2={y} className="revenue-chart__gridline" />
+              <text x={6} y={y + 3} className="revenue-chart__tick">{tickFormat.format(maxValue * (1 - lineIndex / 2))}</text>
+            </g>
+          );
         })}
         <polyline points={line} className="revenue-chart__line" />
         {points.map((point) => (
@@ -87,7 +100,6 @@ export function DashboardPage() {
   const providers = useProviders();
   const navigate = useNavigate();
   const { companyId, configuration } = useWorkspace();
-  const { session } = useAuthSession();
   const [period, setPeriod] = useState<DashboardPeriod>("month");
   const [selectedTransaction, setSelectedTransaction] = useState<DashboardTransaction | null>(null);
   const { data: user } = useQuery({ queryKey: ["current-user"], queryFn: () => providers.users.getCurrentUser() });
@@ -163,7 +175,7 @@ export function DashboardPage() {
             <strong className="metric-card__value numeric">
               {metric.id === "orders" ? new Intl.NumberFormat("en-PK").format(metric.value) : formatCurrency(metric.value, true)}
             </strong>
-            <span className={`metric-card__change ${metric.changePercent < 0 ? "is-positive" : ""}`}>
+            <span className={`metric-card__change trend--${trendTone(metric)}`}>
               {metricDescription(metric)}
             </span>
           </Link>
@@ -252,7 +264,7 @@ export function DashboardPage() {
             ))}
             {activities.length === 0 && <p className="dashboard-empty">There are no upcoming activities for your role.</p>}
           </div>
-          <p className="dashboard-footnote">{enabledApps} business applications enabled · {activeWidgets.size} dashboard widgets available · {session ? "Authenticated demo session" : "Demo session"}</p>
+          <p className="dashboard-footnote">{enabledApps} business applications enabled · {activeWidgets.size} dashboard widgets available</p>
         </section>
       </div>
       <Dialog.Root open={Boolean(selectedTransaction)} onOpenChange={(open) => { if (!open) setSelectedTransaction(null); }}>

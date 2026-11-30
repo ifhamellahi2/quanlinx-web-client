@@ -21,7 +21,7 @@ function AuthLayout({
       <section className="auth-introduction" aria-label="QuanLinx">
         <div className="auth-brand">
           <span className="auth-brand__name">QuanLinx</span>
-          <span className="auth-brand__edition">WEB CLIENT</span>
+          <span className="auth-brand__edition">Web client</span>
         </div>
         <div className="auth-introduction__footer">
           <span>Customer-owned workspace</span>

@@ -43,7 +43,7 @@ const rawCatalog: ApplicationMetadata[] = [
   },
   {
     id: "crm", name: "CRM", description: "Lead qualification, opportunities and customer follow-up.", category: "Customer",
-    icon: "target", accent: "sky", publisher: "QuanLinx Core", version: "1.6.0", availableVersion: "1.6.0", initialState: "available",
+    icon: "target", accent: "iris", publisher: "QuanLinx Core", version: "1.6.0", availableVersion: "1.6.0", initialState: "available",
     dependencies: [req("contacts"), opt("sales")], supportedModels: ["crm.lead", "mail.activity"], views: ["list", "form", "kanban", "activity"],
     navigation: [item("crm-opportunities", "Opportunities", "/data/crm.lead"), item("crm-followups", "Follow-ups", "/pending/approvals")],
     settings: settingsFor("crm", [["stages", "Pipeline stages", ["Qualified", "Proposal", "Won"]], ["assignment", "Assignment rules", ["Territory rules", "Round robin", "Owner fallback"]]]),
@@ -53,7 +53,7 @@ const rawCatalog: ApplicationMetadata[] = [
   },
   {
     id: "contacts", name: "Contacts", description: "Customer, supplier and company relationship records.", category: "Data",
-    icon: "contact", accent: "sage", publisher: "QuanLinx Core", version: "1.9.2", availableVersion: "1.9.2", initialState: "installed",
+    icon: "contact", accent: "rose", publisher: "QuanLinx Core", version: "1.9.2", availableVersion: "1.9.2", initialState: "installed",
     dependencies: [], supportedModels: ["res.partner"], views: ["list", "form"],
     navigation: [item("contacts-list", "Contacts", "/contacts")],
     settings: settingsFor("contacts", [["addresses", "Address book", ["Default country", "Address format", "Contact roles"]]]),
@@ -63,7 +63,7 @@ const rawCatalog: ApplicationMetadata[] = [
   },
   {
     id: "inventory", name: "Inventory", description: "Products, stock positions, warehouses and replenishment.", category: "Operations",
-    icon: "warehouse", accent: "amber", publisher: "QuanLinx Core", version: "3.1.0", availableVersion: "3.2.0", initialState: "update-available",
+    icon: "warehouse", accent: "sky", publisher: "QuanLinx Core", version: "3.1.0", availableVersion: "3.2.0", initialState: "update-available",
     dependencies: [], supportedModels: ["product.product", "stock.quant"], views: ["list", "form", "kanban", "graph"],
     navigation: [item("inventory-overview", "Overview", "/pending/inventory"), item("inventory-products", "Products", "/data/product.product")],
     settings: settingsFor("inventory", [["warehouses", "Multiple warehouses", ["Warehouse list", "Default warehouse", "Inter-warehouse routes"]], ["locations", "Storage locations", ["Location structure", "Putaway rules", "Location barcodes"]], ["batch", "Batch tracking", ["Batch numbers", "Expiry dates", "Batch reports"]], ["serial", "Serial numbers", ["Unique serials", "Serial capture", "Traceability"]], ["reordering", "Reordering rules", ["Minimum stock", "Reorder quantity", "Supplier lead time"]]]),
@@ -73,7 +73,7 @@ const rawCatalog: ApplicationMetadata[] = [
   },
   {
     id: "purchase", name: "Purchases", description: "Supplier orders, receipts and procurement approvals.", category: "Operations",
-    icon: "basket", accent: "sky", publisher: "QuanLinx Core", version: "2.0.4", availableVersion: "2.0.4", initialState: "installed",
+    icon: "basket", accent: "amber", publisher: "QuanLinx Core", version: "2.0.4", availableVersion: "2.0.4", initialState: "installed",
     dependencies: [req("contacts"), opt("inventory")], supportedModels: ["purchase.order"], views: ["list", "form", "kanban"],
     navigation: [item("purchase-orders", "Purchase orders", "/pending/purchases"), item("purchase-bills", "Vendor bills", "/pending/bills")],
     settings: settingsFor("purchase", [["terms", "Purchase terms", ["Default payment terms", "Receipt policy", "Supplier notes"]]]),
@@ -104,7 +104,7 @@ const rawCatalog: ApplicationMetadata[] = [
   },
   {
     id: "manufacturing", name: "Manufacturing", description: "Production orders, bills of materials and planning.", category: "Manufacturing",
-    icon: "factory", accent: "amber", publisher: "QuanLinx Core", version: "3.3.0", availableVersion: "3.4.0", initialState: "installed",
+    icon: "factory", accent: "sky", publisher: "QuanLinx Core", version: "3.3.0", availableVersion: "3.4.0", initialState: "installed",
     dependencies: [req("inventory"), opt("purchase")], supportedModels: ["mrp.production"], views: ["list", "form", "kanban"],
     navigation: [item("manufacturing-orders", "Production orders", "/pending/production"), item("manufacturing-bom", "Bill of materials", "/pending/bom")],
     settings: settingsFor("manufacturing", [["work-orders", "Work orders", ["Routing steps", "Work centers", "Time tracking"]], ["bom", "Bills of materials", ["Default BOM", "Component quantities", "Version notes"]], ["planning", "Production planning", ["Lead time", "Capacity view", "Planned orders"]]]),

@@ -31,18 +31,18 @@ colors:
 typography:
   display:
     fontFamily: "Space Grotesk Variable, Space Grotesk, sans-serif"
-    fontSize: "clamp(25px, 2.4vw, 32px)"
+    fontSize: "clamp(26px, 2.2vw, 30px)"
     fontWeight: 520
     lineHeight: 1.15
     letterSpacing: "-.045em"
   headline:
     fontFamily: "Space Grotesk Variable, Space Grotesk, sans-serif"
-    fontSize: "17px"
+    fontSize: "18px"
     fontWeight: 540
     letterSpacing: "-.025em"
   title:
     fontFamily: "Space Grotesk Variable, Space Grotesk, sans-serif"
-    fontSize: "15px"
+    fontSize: "15–16px"
     fontWeight: 550
     letterSpacing: "-.02em"
   body:
@@ -52,7 +52,7 @@ typography:
     lineHeight: 1.55
   label:
     fontFamily: "Inter Variable, Inter, sans-serif"
-    fontSize: "10px"
+    fontSize: "12px"
     fontWeight: 600
 rounded:
   control: "6px"
@@ -96,7 +96,7 @@ components:
     textColor: "{colors.ink}"
     rounded: "5px"
     padding: "0 10px"
-    height: "35px"
+    height: "36px"
   surface:
     backgroundColor: "{colors.paper}"
     textColor: "{colors.ink}"
@@ -162,14 +162,15 @@ The palette pairs warm studio neutrals with quiet, functional accents; the prima
 **Character:** Space Grotesk gives headings a compact, slightly distinctive voice; Inter keeps dense controls and records neutral and highly readable. Use weight and spacing to establish hierarchy rather than oversized type.
 
 ### Hierarchy
-- **Display** (520, 25–32px, 1.15 line-height): Page titles; reduce to the compact end on small screens.
-- **Headline** (540, 17px): Section headings within work surfaces.
-- **Title** (550, 15px): Form section titles and focused dialog headings.
-- **Body** (400, 13px, 1.55 line-height): Explanatory copy and primary interface descriptions.
-- **Label** (600, 10px): Field names, table headings, and compact metadata; maintain contrast when muted.
+- **Display** (520, 26–30px, 1.15 line-height): Page titles; 26px is the compact end on small screens.
+- **Headline** (540, 18px): Section headings within work surfaces.
+- **Title** (550, 15–16px): Card headings, form sections and focused dialog headings.
+- **Body** (400, 13–14px, 1.55 line-height): Explanatory copy and primary interface descriptions.
+- **Label** (600, 12px): Field names, table headings and compact metadata; maintain contrast when muted.
+- **Support** (11–12px): Dense secondary rows and chart ticks; keep numerical values tabular.
 
 ### Named Rules
-**The Quiet Hierarchy Rule.** Reserve Space Grotesk for headings; keep labels and operational content in Inter, with size and weight doing the hierarchy work.
+**The Quiet Hierarchy Rule.** Reserve Space Grotesk for headings; keep labels and operational content in Inter, with size and weight doing the hierarchy work. Prefer sentence-case metadata; avoid all-caps labels that need letter-spacing to read.
 
 ## Layout
 
@@ -245,4 +246,4 @@ Controls use gently rounded corners (6px); paper surfaces use a slightly more op
 
 ## Revision
 
-Phase 11 (v1.0.0-rc.1) aligned these tokens with the implementation: darker muted and accent-ink text, variable font families, visible focus outlines and no resting shadows. See `docs/accessibility-report.md`; formal WCAG 2.2 AA conformance is not claimed.
+Phase 11 (v1.0.0-rc.1) aligned these tokens with the implementation: darker muted and accent-ink text, variable font families, visible focus outlines and no resting shadows. Phase 12 (v1.0.0-rc.2) raised the working type scale, replaced excessive uppercase metadata, added sticky-header scroll offsets and clarified functional accent use. See `docs/phase-12-visual-refinement.md` and `docs/accessibility-report.md`; formal WCAG 2.2 AA conformance is not claimed.
