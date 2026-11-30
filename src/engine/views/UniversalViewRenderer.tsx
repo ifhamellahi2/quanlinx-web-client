@@ -20,6 +20,9 @@ export function UniversalViewRenderer({
   record,
   initialMode,
   notifications,
+  initialFilters,
+  dataRevision,
+  rowActions,
   onOpen,
   onCreate,
   onSaved,
@@ -43,6 +46,9 @@ export function UniversalViewRenderer({
   record?: EngineRecord;
   initialMode?: "read" | "edit" | "create";
   notifications?: AppNotification[];
+  initialFilters?: import("../contracts").FilterGroup;
+  dataRevision?: number;
+  rowActions?: (record: EngineRecord) => Array<{ id: string; label: string; onClick: () => void; disabled?: boolean }>;
   onOpen: (record: EngineRecord) => void;
   onCreate?: () => void;
   onSaved?: (record: EngineRecord) => void;
@@ -65,7 +71,7 @@ export function UniversalViewRenderer({
   switch (renderer.rendererId) {
     case "list":
       return view.type === "list"
-        ? <UniversalListView model={model} view={view} provider={provider} companyId={companyId} role={role} relationOptions={relationOptions} onOpen={onOpen} onCreate={onCreate} onDuplicate={onDuplicate} onBulkAction={onBulkAction} />
+        ? <UniversalListView model={model} view={view} provider={provider} companyId={companyId} role={role} relationOptions={relationOptions} initialFilters={initialFilters} dataRevision={dataRevision} onOpen={onOpen} onCreate={onCreate} onDuplicate={onDuplicate} onBulkAction={onBulkAction} rowActions={rowActions} />
         : <UnsupportedView model={model} view={view} />;
     case "form":
       return view.type === "form"

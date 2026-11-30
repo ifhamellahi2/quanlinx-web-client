@@ -41,10 +41,13 @@ export function UniversalListView({
   companyId,
   role,
   relationOptions,
+  initialFilters,
+  dataRevision = 0,
   onOpen,
   onCreate,
   onDuplicate,
   onBulkAction,
+  rowActions,
 }: {
   model: ModelDefinition;
   view: ListViewDefinition;
@@ -52,16 +55,19 @@ export function UniversalListView({
   companyId?: string;
   role?: string;
   relationOptions?: Record<string, Array<{ value: string; label: string }>>;
+  initialFilters?: FilterGroup;
+  dataRevision?: number;
   onOpen: (record: EngineRecord) => void;
   onCreate?: () => void;
   onDuplicate?: (record: EngineRecord) => void;
   onBulkAction?: (actionId: string, records: EngineRecord[]) => void;
+  rowActions?: (record: EngineRecord) => Array<{ id: string; label: string; onClick: () => void; disabled?: boolean }>;
 }) {
-  const [restoredView] = useState(() => readPersistedListView(model.id));
+  const [restoredView] = useState(() => initialFilters ? undefined : readPersistedListView(model.id));
   const [page, setPage] = useState(1);
   const [pageSize, setPageSize] = useState(view.pageSize ?? 10);
   const [sort, setSort] = useState(restoredView?.sort ?? model.defaultSort);
-  const [filters, setFilters] = useState<FilterGroup | undefined>(restoredView?.filters);
+  const [filters, setFilters] = useState<FilterGroup | undefined>(restoredView?.filters ?? initialFilters);
   const [groupBy, setGroupBy] = useState(restoredView?.groupBy ?? view.groupBy ?? "");
   const [density, setDensity] = useState<Density>("comfortable");
   const [visibleColumns, setVisibleColumns] = useState(() => new Set(
@@ -109,7 +115,12 @@ export function UniversalListView({
       if (active) setLoading(false);
     });
     return () => { active = false; };
-  }, [provider, model.id, query, revision]);
+  }, [provider, model.id, query, revision, dataRevision]);
+
+  useEffect(() => {
+    setFilters(restoredView?.filters ?? initialFilters);
+    setPage(1);
+  }, [initialFilters, restoredView]);
 
   useEffect(() => {
     setSelectedIds(new Set());
@@ -322,6 +333,7 @@ export function UniversalListView({
                     onOpen={onOpen}
                     onPreview={setPreviewRecord}
                     onDuplicate={onDuplicate}
+                    rowActions={rowActions}
                   />
                 </section>
               ))}
@@ -340,6 +352,7 @@ export function UniversalListView({
               onOpen={onOpen}
               onPreview={setPreviewRecord}
               onDuplicate={onDuplicate}
+              rowActions={rowActions}
             />
           )}
           <footer className="engine-pagination" aria-label="List pagination">
@@ -390,6 +403,7 @@ function ListTable({
   onOpen,
   onPreview,
   onDuplicate,
+  rowActions,
 }: {
   model: ModelDefinition;
   columns: ListViewDefinition["columns"];
@@ -403,6 +417,7 @@ function ListTable({
   onOpen: (record: EngineRecord) => void;
   onPreview: (record: EngineRecord) => void;
   onDuplicate?: (record: EngineRecord) => void;
+  rowActions?: (record: EngineRecord) => Array<{ id: string; label: string; onClick: () => void; disabled?: boolean }>;
 }) {
   return (
     <div className="engine-table-scroll">
@@ -442,6 +457,7 @@ function ListTable({
                 <button type="button" className="button button--ghost" onClick={() => onPreview(record)}>Preview</button>
                 <button type="button" className="button button--ghost" onClick={() => onOpen(record)}>Open</button>
                 {model.permissions.canCreate && onDuplicate && <button type="button" className="button button--ghost" onClick={() => onDuplicate(record)}>Duplicate</button>}
+                {rowActions?.(record).map((action) => <button type="button" className="button button--ghost" key={action.id} disabled={action.disabled} onClick={action.onClick}>{action.label}</button>)}
               </td>
             </tr>
           ))}

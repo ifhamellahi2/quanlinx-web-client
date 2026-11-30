@@ -154,8 +154,11 @@ const generalCategories: SettingsCategory[] = [
           number("security.session.expiryMinutes", "Session expiry (minutes)", "Illustrative session duration.", "installation", 60, { validation: { min: 5, max: 1440 } }),
           bool("security.session.loginNotifications", "Login notifications", "Concept only; no email is sent.", "installation", true),
           bool("security.recovery.allowCodes", "Allow recovery codes", "Concept only; demo recovery codes are fixed.", "installation", true),
-          readonly("security.recovery.sessions", "Active session management", "Entry point reserved for Phase 08 administration.", "installation", "Mock entry point · no sessions revoked"),
-        ], { actions: [{ id: "open-sign-in", label: "Open sign-in demonstration", path: "/auth/sign-in" }] }),
+          readonly("security.recovery.sessions", "Active session management", "Review mock sessions in Administration Center. Termination is simulated.", "installation", "Mock entry point · no real sessions revoked"),
+        ], { actions: [
+          { id: "open-sign-in", label: "Open sign-in demonstration", path: "/auth/sign-in" },
+          { id: "open-admin-sessions", label: "Open active sessions", path: "/admin/security/sessions" },
+        ] }),
       ], { requiredRoles: ADMIN_ONLY }),
     ],
   },

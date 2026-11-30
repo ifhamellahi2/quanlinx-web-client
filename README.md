@@ -23,6 +23,7 @@ The development server prints its local URL. Use `npm run build` for a productio
 - **Demonstration models** — sales orders, customers, products, inventory positions, purchase orders, CRM opportunities, invoices, employees, manufacturing orders, activities, and a field/widget catalogue. Values and workflow changes are synthetic and company-aware.
 - **Global search** — Ctrl/Cmd+K command palette for permitted applications, customers, products, documents, transactions, and actions.
 - **Notifications** — categorized mock reminders, approvals, and updates with read/unread and mark-all-read interactions.
+- **Administration Center** — admin-only, metadata-driven users, invitations, companies, organization structure, roles/groups, permission matrix, record-rule concepts, security/sessions and a simulated audit log. All data is browser-local and no real authorization is enforced.
 
 ## Mock authentication
 
@@ -34,7 +35,7 @@ Use `demo@quanlinx.example` or `samira@quanlinx.example` with `SpectrumDemo!24`.
 - Password recovery opens a demonstration reset token at `/auth/reset-password/demo-reset-token`.
 - Invitation setup is available at `/auth/invitation/demo-invite-7b6`.
 
-Mock sessions use browser storage only to demonstrate restoration; no real passwords are persisted. This provider is explicitly simulation-only and can later be replaced by an implementation of the typed authentication contract.
+Mock sessions use browser storage only to demonstrate restoration; no real passwords are persisted. Sign in as `samira@quanlinx.example` for the admin-only Administration Center at `/admin/users`. This provider is explicitly simulation-only and can later be replaced by an implementation of the typed authentication contract.
 
 All demonstration records are synthetic, use `.example` email domains, and are labeled in the interface.
 
@@ -47,6 +48,7 @@ The three company configurations are demonstration presets: wholesale distributi
 - `src/layouts/` and `src/pages/` — responsive shell, business dashboard, Component Lab, Application Center and demonstration routes.
 - `src/applications/` — validated application metadata, dependency resolution, persisted mock lifecycle state, shared catalog UI, and the single application catalog provider.
 - `src/settings/` — validated settings metadata, structured dependencies, scope-isolated versioned mock persistence, the settings provider, and the shared metadata-driven Settings Center renderer.
+- `src/administration/` — validated administration metadata, versioned browser-local snapshot, effective-permission/record-rule logic, admin provider, Universal Engine adapter, and admin-only list/matrix/security screens.
 - `src/providers/contracts.ts` — typed contracts for authentication, sessions, users, companies, applications, nested navigation, workspace configurations, dashboard data, search, models, fields, records, views, actions, settings, settings center, permissions, notifications, and contacts.
 - `src/providers/mock/` — in-memory demo provider. No live Odoo provider is included in this phase.
 - `src/features/auth/` — authentication session state, restoration, challenge state, and sign-out handling.
@@ -59,6 +61,6 @@ The three company configurations are demonstration presets: wholesale distributi
 - `src/engine/filters/`, `src/engine/conditions.ts`, and `src/engine/format.ts` — structured filters/conditions and consistent PKR numeric formatting.
 - `src/types/` — provider and domain metadata types.
 
-Phase 04 documentation, validation results, and screenshot index are in `docs/phase-04.md`; desktop and mobile captures are in `screenshots/phase-04-review-20261130/`. Phase 05's field/widget library is documented in `docs/phase-05.md` with captures in `screenshots/phase-05-review-20261130/`. Phase 06's Application Center is documented in `docs/phase-06.md` with captures in `screenshots/phase-06-review-20261130/`. Phase 07's Settings Center is documented in `docs/phase-07.md` with captures in `screenshots/phase-07-review-20261130/`.
+Phase 04 documentation, validation results, and screenshot index are in `docs/phase-04.md`; desktop and mobile captures are in `screenshots/phase-04-review-20261130/`. Phase 05's field/widget library is documented in `docs/phase-05.md` with captures in `screenshots/phase-05-review-20261130/`. Phase 06's Application Center is documented in `docs/phase-06.md` with captures in `screenshots/phase-06-review-20261130/`. Phase 07's Settings Center is documented in `docs/phase-07.md` with captures in `screenshots/phase-07-review-20261130/`. Phase 08's Administration Center is documented in `docs/phase-08.md` with captures in `screenshots/phase-08-review-20261130/`.
 
 Odoo remains the future authority for business rules, permissions, validation, aggregation, and workflow execution. The mock view engine does not call Odoo endpoints or claim backend compatibility. The current directory did not contain the described pilot repository, its logo, or the Spectrum guidelines PDF, so none were imported or altered.

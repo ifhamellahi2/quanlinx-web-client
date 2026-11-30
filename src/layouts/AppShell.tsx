@@ -34,7 +34,7 @@ const appIcons: Record<string, IconSvgElement> = {
   ...applicationNavIcons,
 };
 
-const categoryOrder = ["Applications", "Customers", "Products", "Documents", "Transactions", "Actions", "Settings"];
+const categoryOrder = ["Applications", "Customers", "Products", "Documents", "Transactions", "Actions", "Administration", "Settings"];
 
 function isActivePath(pathname: string, path?: string) {
   return Boolean(path && (pathname === path || (path !== "/" && pathname.startsWith(`${path}/`))));
@@ -288,7 +288,7 @@ export function AppShell() {
   const queryClient = useQueryClient();
   const navigate = useNavigate();
   const location = useLocation();
-  const { companyId, activeCompany, configuration, companies, configurations, setCompanyId } = useWorkspace();
+  const { companyId, activeCompany, configuration, companies, configurations, allowedCompanyIds, setCompanyId } = useWorkspace();
   const { dirty, guard } = useSettingsDraft();
   const [searchOpen, setSearchOpen] = useState(false);
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
@@ -377,12 +377,13 @@ export function AppShell() {
           <DropdownMenu.Portal>
             <DropdownMenu.Content className="menu-content" align="start" side="bottom" sideOffset={6}>
               <DropdownMenu.Label className="menu-content__heading">Switch company</DropdownMenu.Label>
-              {companies.map((company) => {
+              {companies.filter((company) => allowedCompanyIds.includes(company.id) || company.id === companyId).map((company) => {
                 const configName = configurations.find((item) => item.companyId === company.id)?.businessType ?? "";
                 return (
                   <DropdownMenu.Item
                     className="menu-item"
                     key={company.id}
+                    disabled={!allowedCompanyIds.includes(company.id)}
                     onSelect={() => guard(() => setCompanyId(company.id))}
                   >
                     <span><strong>{company.name}</strong><small>{company.location}{configName ? ` · ${configName}` : ""}</small></span>

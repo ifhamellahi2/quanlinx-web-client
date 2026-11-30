@@ -5,7 +5,7 @@ import { useQuery } from "@tanstack/react-query";
 import { useProviders, useToast } from "../app/AppProviders";
 import { useWorkspace } from "../features/workspace/WorkspaceProvider";
 import { formatFieldValue } from "./format";
-import type { EngineRecord, ModelDefinition, ViewDefinition } from "./contracts";
+import type { EngineRecord, FilterGroup, ModelDefinition, ViewDefinition } from "./contracts";
 import { useEngineProvider } from "./EngineProvider";
 import { createModelActionRegistry, executeBulkAction } from "./actions";
 import { ViewSwitcher } from "./views/ViewSwitcher";
@@ -18,18 +18,44 @@ function isRecordState<T>(state: LoadState<T>): state is { status: "ready"; valu
   return state.status === "ready";
 }
 
-function modelPath(modelId: string) {
-  return `/data/${encodeURIComponent(modelId)}`;
-}
+type RowAction = { id: string; label: string; onClick: () => void | Promise<void>; disabled?: boolean };
 
-export function EngineModelPage({ create = false }: { create?: boolean }) {
-  const { modelId = "", recordId } = useParams();
+export function EngineModelPage({
+  create = false,
+  basePath = "/data",
+  modelId: modelIdProp,
+  companyIdOverride,
+  initialFilters,
+  rowActions,
+  title,
+  description,
+  banner,
+  hideViewSwitcher = false,
+}: {
+  create?: boolean;
+  basePath?: string;
+  modelId?: string;
+  companyIdOverride?: string;
+  initialFilters?: FilterGroup;
+  rowActions?: (record: EngineRecord) => RowAction[];
+  title?: string;
+  description?: string;
+  banner?: string;
+  hideViewSwitcher?: boolean;
+}) {
+  const { modelId: routeModelId = "", recordId } = useParams();
+  const modelId = modelIdProp ?? routeModelId;
   const location = useLocation();
   const navigate = useNavigate();
   const [searchParams, setSearchParams] = useSearchParams();
   const engine = useEngineProvider();
   const providers = useProviders();
-  const { companyId, configuration } = useWorkspace();
+  const workspace = useWorkspace();
+  const companyId = companyIdOverride ?? workspace.companyId;
+  const configuration = workspace.configuration;
+  function modelPath(id: string) {
+    return `${basePath}/${encodeURIComponent(id)}`;
+  }
   const { showToast } = useToast();
   const { data: currentUser } = useQuery({ queryKey: ["current-user"], queryFn: () => providers.users.getCurrentUser() });
   const role = currentUser?.role ?? "Workspace member";
@@ -151,11 +177,21 @@ export function EngineModelPage({ create = false }: { create?: boolean }) {
   }
 
   function openRelated(relatedModel: string, id: string | number) {
-    navigate(`/data/${encodeURIComponent(relatedModel)}/${encodeURIComponent(String(id))}?view=${encodeURIComponent(`${relatedModel}-form`)}`);
+    navigate(`${basePath}/${encodeURIComponent(relatedModel)}/${encodeURIComponent(String(id))}?view=${encodeURIComponent(`${relatedModel}-form`)}`);
   }
 
   function createRelated(relatedModel: string) {
-    navigate(`/data/${encodeURIComponent(relatedModel)}/new?view=${encodeURIComponent(`${relatedModel}-form`)}&from=${encodeURIComponent(`${location.pathname}${location.search}`)}`);
+    navigate(`${basePath}/${encodeURIComponent(relatedModel)}/new?view=${encodeURIComponent(`${relatedModel}-form`)}&from=${encodeURIComponent(`${location.pathname}${location.search}`)}`);
+  }
+
+  async function runRowAction(action: RowAction) {
+    setMutationError("");
+    try {
+      await action.onClick();
+      refreshRecords();
+    } catch (error) {
+      setMutationError(error instanceof Error ? error.message : "The action could not be completed.");
+    }
   }
 
   function cancelForm() {
@@ -256,29 +292,32 @@ export function EngineModelPage({ create = false }: { create?: boolean }) {
     <div className="page engine-model-page">
       <header className="page-title">
         <div>
-          <h1>{isNewRecord ? `New ${model.label.toLowerCase()}` : model.label}</h1>
-          <p>{model.description ?? `Metadata-driven ${model.label.toLowerCase()} records for ${configuration?.name ?? "this demo company"}. Demonstration data only.`}</p>
+          <h1>{title ?? (isNewRecord ? `New ${model.label.toLowerCase()}` : model.label)}</h1>
+          <p>{description ?? model.description ?? `Metadata-driven ${model.label.toLowerCase()} records for ${configuration?.name ?? "this demo company"}. Demonstration data only.`}</p>
         </div>
       </header>
       <div className="demo-banner">
         <span className="demo-banner__dot" />
-        <p><strong>Mock view engine.</strong> Records, permissions, workflow changes and aggregation are demonstration-only.</p>
+        <p><strong>Mock view engine.</strong> {banner ?? "Records, permissions, workflow changes and aggregation are demonstration-only."}</p>
         <span>{configuration?.businessType ?? "Mock environment"}</span>
       </div>
-      {!isNewRecord && !recordId && <ViewSwitcher views={model.views} permissions={model.permissions} activeViewId={view.id} onSelect={setView} />}
+      {!isNewRecord && !recordId && !hideViewSwitcher && <ViewSwitcher views={model.views} permissions={model.permissions} activeViewId={view.id} onSelect={setView} />}
       {mutationError && <div className="engine-form-error" role="alert">{mutationError}</div>}
       {view.type === "form" && recordId && !recordState ? (
         <div className="engine-state engine-state--loading" role="status" aria-label="Loading record"><span /><span /><span /></div>
       ) : (
         <div id="engine-view-content">
         <UniversalViewRenderer
-          key={`${model.id}-${view.id}`}
+          key={`${model.id}-${view.id}-${searchParams.get("tab") ?? ""}`}
           model={model}
           view={view}
           provider={engine}
           companyId={companyId}
           role={role}
           relationOptions={relationOptions}
+          initialFilters={initialFilters}
+          dataRevision={refreshVersion}
+          rowActions={rowActions ? (record) => rowActions(record).map((action) => ({ ...action, onClick: () => void runRowAction(action) })) : undefined}
           records={records}
           record={currentRecord}
           initialMode={isNewRecord ? "create" : "read"}

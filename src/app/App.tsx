@@ -1,6 +1,9 @@
-import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
+import { BrowserRouter, Navigate, Outlet, Route, Routes } from "react-router-dom";
 import { lazy, Suspense } from "react";
-import { AppProviders } from "./AppProviders";
+import { useQuery } from "@tanstack/react-query";
+import { AppProviders, useProviders } from "./AppProviders";
+import { ADMIN_ROLES } from "../administration/contracts";
+import { AdministrationEngineProvider } from "../administration/AdministrationEngineProvider";
 import { AppShell } from "../layouts/AppShell";
 import { Skeleton } from "../components/ui/Primitives";
 import { AuthSessionProvider, useAuthSession } from "../features/auth/AuthSessionProvider";
@@ -21,6 +24,9 @@ const ApplicationDetailPage = lazy(() => import("../pages/ApplicationDetailPage"
 const ApplicationConfigurePage = lazy(() => import("../pages/ApplicationConfigurePage").then((module) => ({ default: module.ApplicationConfigurePage })));
 const PendingFeaturePage = lazy(() => import("../pages/PendingFeaturePage").then((module) => ({ default: module.PendingFeaturePage })));
 const SettingsCenterPage = lazy(() => import("../settings/SettingsCenterPage").then((module) => ({ default: module.SettingsCenterPage })));
+const AdministrationPage = lazy(() => import("../administration/AdministrationPage").then((module) => ({ default: module.AdministrationPage })));
+const PermissionMatrixPage = lazy(() => import("../administration/PermissionMatrixPage").then((module) => ({ default: module.PermissionMatrixPage })));
+const SecurityPage = lazy(() => import("../administration/SecurityPage").then((module) => ({ default: module.SecurityPage })));
 
 function ProtectedRoute({ children }: { children: ReactNode }) {
   const { status } = useAuthSession();
@@ -29,6 +35,22 @@ function ProtectedRoute({ children }: { children: ReactNode }) {
   }
   if (status === "expired") return <Navigate to="/auth/session-expired" replace />;
   if (status !== "authenticated") return <Navigate to="/auth/sign-in" replace />;
+  return children;
+}
+
+function AdminRoute({ children }: { children: ReactNode }) {
+  const providers = useProviders();
+  const { status } = useAuthSession();
+  const { data: user, isPending } = useQuery({
+    queryKey: ["current-user"],
+    queryFn: () => providers.users.getCurrentUser(),
+    enabled: status === "authenticated",
+  });
+  if (status === "loading" || (status === "authenticated" && isPending)) {
+    return <div className="route-loading" aria-label="Checking administration access"><Skeleton className="route-loading__title" /><Skeleton className="route-loading__body" /></div>;
+  }
+  if (status !== "authenticated") return <Navigate to="/auth/sign-in" replace />;
+  if (user?.role !== ADMIN_ROLES.admin) return <Navigate to="/not-found" replace />;
   return children;
 }
 
@@ -63,6 +85,16 @@ export function App() {
                 <Route path="apps" element={<ApplicationCenterPage />} />
                 <Route path="apps/:applicationId" element={<ApplicationDetailPage />} />
                 <Route path="apps/:applicationId/configure" element={<ApplicationConfigurePage />} />
+                <Route path="admin" element={<AdminRoute><AdministrationEngineProvider><Outlet /></AdministrationEngineProvider></AdminRoute>}>
+                  <Route index element={<Navigate to="/admin/users" replace />} />
+                  <Route path="permissions" element={<PermissionMatrixPage />} />
+                  <Route path="security" element={<SecurityPage />} />
+                  <Route path="security/sessions" element={<AdministrationPage section="sessions" />} />
+                  <Route path="security/sessions/:recordId" element={<AdministrationPage section="sessions" />} />
+                  <Route path=":section" element={<AdministrationPage />} />
+                  <Route path=":section/new" element={<AdministrationPage />} />
+                  <Route path=":section/:recordId" element={<AdministrationPage />} />
+                </Route>
                 <Route path="settings" element={<SettingsCenterPage />} />
                 <Route path="settings/:categoryId" element={<SettingsCenterPage />} />
                 <Route path="pending/:feature" element={<PendingFeaturePage />} />

@@ -1,4 +1,8 @@
 import type { AuthSession, QuanLinxProviders, RestoreSessionResult } from "../contracts";
+import { ADMIN_ROLES } from "../../administration/contracts";
+import { administrationCatalog } from "../../administration/metadata";
+import { administrationProvider } from "../../administration/provider";
+import { getAdministrationSnapshot } from "../../administration/state";
 import { applicationCatalog } from "../../applications/catalog";
 import { applicationProvider } from "../../applications/provider";
 import { getConfiguredApplicationIds, toApplicationCatalogEntry } from "../../applications/state";
@@ -122,6 +126,10 @@ function createNavigation(companyId: string, role: string): NavigationApplicatio
   return [
     { id: "dashboard", name: "Dashboard", installed: true, enabled: true, items: [{ id: "dashboard-home", label: "Overview", path: "/", enabled: true }] },
     ...applications,
+    ...(role === ADMIN_ROLES.admin ? [{
+      id: "administration", name: "Administration", installed: true, enabled: true,
+      items: administrationCatalog.navigation.map((item) => ({ id: item.id, label: item.label, path: item.path, enabled: true })),
+    }] : []),
     { id: "app-center", name: "Application Center", installed: true, enabled: true, items: [{ id: "app-center-home", label: "Manage applications", path: "/apps", enabled: true }] },
     {
       id: "settings", name: "Settings", installed: true, enabled: true,
@@ -265,9 +273,11 @@ export function createMockProvider(): QuanLinxProviders {
 
   function createSession(userId: string, databaseId: string): AuthSession {
     const now = Date.now();
+    const user = adminUserFor(userId);
+    const textileAllowed = Boolean(user?.companyIds.includes("company-3"));
     return {
       userId,
-      companyId: databaseId === "textile-demo" ? "company-3" : "company-1",
+      companyId: databaseId === "textile-demo" && textileAllowed ? "company-3" : user?.defaultCompanyId ?? "company-1",
       databaseId,
       issuedAt: now,
       expiresAt: now + 8 * 60 * 60 * 1000,
@@ -297,6 +307,25 @@ export function createMockProvider(): QuanLinxProviders {
       && typeof session.databaseId === "string"
       && typeof session.issuedAt === "number"
       && typeof session.expiresAt === "number";
+  }
+
+  function adminUserFor(userId: string) {
+    return getAdministrationSnapshot().users.find((user) => user.id === userId);
+  }
+
+  function adminUserByEmail(email: string) {
+    const normalized = email.trim().toLowerCase();
+    return getAdministrationSnapshot().users.find((user) => user.email.toLowerCase() === normalized);
+  }
+
+  function canUseCompany(companyId: string): boolean {
+    if (!currentSession) return true;
+    const user = adminUserFor(currentSession.userId);
+    return Boolean(user && user.status === "active" && user.companyIds.includes(companyId));
+  }
+
+  function toUserProfile(user: { id: string; name: string; email: string; role: string }): UserProfile {
+    return { id: user.id, name: user.name, email: user.email, role: user.role };
   }
 
   return {
@@ -350,16 +379,21 @@ export function createMockProvider(): QuanLinxProviders {
         }
 
         const invitedMatch = invitedUser?.profile.email === normalizedUsername ? invitedUser : null;
-        const matchedUserId = Object.entries(users).find(([, user]) => user.email === normalizedUsername)?.[0]
-          ?? invitedMatch?.profile.id;
+        const adminMatch = adminUserByEmail(normalizedUsername);
+        const matchedUserId = invitedMatch?.profile.id
+          ?? adminMatch?.id
+          ?? Object.entries(users).find(([, user]) => user.email === normalizedUsername)?.[0];
         const expectedPassword = invitedMatch
           ? invitedMatch.password
-          : matchedUserId ? passwords[matchedUserId] : undefined;
+          : matchedUserId ? passwords[matchedUserId] ?? DEMO_AUTH.password : undefined;
         if (!matchedUserId || !expectedPassword || password !== expectedPassword) {
           throw new Error("The username or password is incorrect. Check your details and try again.");
         }
         if (matchedUserId === invitedUser?.profile.id && !invitedUser.activated) {
           throw new Error("This invitation has not been activated yet. Finish account activation before signing in.");
+        }
+        if (adminMatch && adminMatch.status !== "active") {
+          throw new Error("This demonstration account is not active. Ask an administrator to reactivate it.");
         }
 
         if (matchedUserId === "user-samira") {
@@ -408,32 +442,19 @@ export function createMockProvider(): QuanLinxProviders {
         recoveryRequested = false;
       },
       async getInvitation(token) {
-        if (token !== DEMO_AUTH.invitationToken) throw new Error("This invitation link is invalid or has expired.");
-        return {
-          token,
-          email: "amina@mehran.example",
-          companyName: "Mehran Trading Demo",
-        };
+        const invitation = await administrationProvider.getInvitation(token);
+        const company = await administrationProvider.getCompany(invitation.companyId);
+        return { token, email: invitation.email, companyName: company.name };
       },
       async acceptInvitation(token, name, password) {
-        await this.getInvitation(token);
         if (name.trim().length < 2) throw new Error("Enter your full name to continue.");
         if (password.length < 12) throw new Error("Choose a password with at least 12 characters.");
-        invitedUser = {
-          profile: {
-            id: "user-invited",
-            name: name.trim(),
-            email: "amina@mehran.example",
-            role: "Workspace member",
-          },
-          password,
-          activated: false,
-        };
+        const accepted = await administrationProvider.acceptInvitation(token, name);
+        invitedUser = { profile: toUserProfile(accepted), password, activated: false };
       },
       async activateAccount(token) {
-        if (token !== DEMO_AUTH.invitationToken || !invitedUser) {
-          throw new Error("Complete the invitation profile before activating this account.");
-        }
+        const activated = await administrationProvider.activateInvitation(token);
+        if (!invitedUser) invitedUser = { profile: toUserProfile(activated), password: DEMO_AUTH.password, activated: false };
         invitedUser.activated = true;
       },
       async signOut() { clearStoredSession(); },
@@ -448,16 +469,24 @@ export function createMockProvider(): QuanLinxProviders {
     users: {
       async getCurrentUser() {
         if (currentSession?.userId === invitedUser?.profile.id && invitedUser) return invitedUser.profile;
+        const adminUser = adminUserFor(currentSession?.userId ?? "user-demo");
+        if (adminUser) return toUserProfile(adminUser);
         return users[currentSession?.userId ?? "user-demo"];
       },
     },
     companies: {
-      async listCompanies() { return companies; },
+      async listCompanies() {
+        const current = getAdministrationSnapshot().companies
+          .filter((company) => company.status === "active")
+          .map((company) => ({ id: company.id, name: company.name, location: company.location, currency: company.currency }));
+        return current.length ? current : companies;
+      },
     },
     applications: applicationProvider,
     menus: {
       async listMenus(companyId = "company-1"): Promise<MenuItem[]> {
-        return createNavigation(companyId, "Workspace member").flatMap((application) =>
+        const menuRole = adminUserFor(currentSession?.userId ?? "")?.role ?? "Workspace member";
+        return createNavigation(companyId, menuRole).flatMap((application) =>
           application.items.flatMap((item) => item.children
             ? item.children.map((child) => ({ id: child.id, label: child.label, path: child.path ?? "", applicationId: application.id }))
             : [{ id: item.id, label: item.label, path: item.path ?? "", applicationId: application.id }]),
@@ -466,6 +495,7 @@ export function createMockProvider(): QuanLinxProviders {
     },
     navigation: {
       async getForCompany(companyId, role): Promise<NavigationApplication[]> {
+        if (!canUseCompany(companyId)) return [];
         return createNavigation(companyId, role).map((application) => ({
           ...application,
           items: application.items.map((item) => ({
@@ -487,6 +517,7 @@ export function createMockProvider(): QuanLinxProviders {
     },
     dashboard: {
       async getDashboard(companyId, period) {
+        if (!canUseCompany(companyId)) throw new Error("This company is not in your allowed companies.");
         return getDashboardData(companyId, period);
       },
     },
@@ -494,6 +525,7 @@ export function createMockProvider(): QuanLinxProviders {
       async search(query, companyId, role) {
         const normalized = query.trim().toLowerCase();
         if (!normalized) return [];
+        if (!canUseCompany(companyId)) return [];
         const enabledApplicationIds = getConfiguredApplicationIds(companyId);
         const navigation = createNavigation(companyId, role);
         const catalog = await applicationProvider.listApplications(companyId, role);
@@ -515,6 +547,16 @@ export function createMockProvider(): QuanLinxProviders {
               { id: `app-detail-${application.id}`, title: application.name, detail: `Application · ${application.category}`, category: "Applications" as const, path: `/apps/${application.id}` },
               { id: `app-config-${application.id}`, title: `Configure ${application.name}`, detail: "Application settings", category: "Actions" as const, path: `/apps/${application.id}/configure` },
             ])
+            .filter((result) => matching(`${result.title} ${result.detail}`)),
+          ...(role === ADMIN_ROLES.admin
+            ? administrationCatalog.navigation.map((item) => ({
+              id: item.id,
+              title: item.label,
+              detail: `Administration · ${item.description}`,
+              category: "Administration" as const,
+              path: item.path,
+            }))
+            : [])
             .filter((result) => matching(`${result.title} ${result.detail}`)),
           ...engineModels
             .map((model) => ({ id: `model-${model.id}`, title: model.label, detail: "Record list", category: "Applications" as const, path: `/data/${model.id}` }))
@@ -629,9 +671,21 @@ export function createMockProvider(): QuanLinxProviders {
       },
     },
     settingsCenter: settingsProvider,
+    administration: administrationProvider,
     permissions: {
-      async getPermissions(): Promise<ModelPermissions> {
-        return { read: true, create: true, update: true, delete: false };
+      async getPermissions(model = "res.partner"): Promise<ModelPermissions> {
+        const userId = currentSession?.userId ?? "user-demo";
+        const companyId = currentSession?.companyId ?? "company-1";
+        const permissions = await administrationProvider.getEffectivePermissions(companyId, userId);
+        const allows = (id: string) => permissions.some((permission) => permission.permissionId === id && permission.allowed);
+        const byModel: Record<string, ModelPermissions> = {
+          "res.partner": { read: allows("model.contact.read"), create: allows("model.contact.create"), update: allows("model.contact.write"), delete: allows("model.contact.delete") },
+          "sale.order": { read: allows("model.sale.read"), create: allows("model.sale.create"), update: allows("model.sale.confirm"), delete: false },
+          "purchase.order": { read: allows("model.purchase.read"), create: allows("model.purchase.approve"), update: allows("model.purchase.approve"), delete: false },
+          "stock.move": { read: allows("model.stock.read"), create: allows("model.stock.write"), update: allows("model.stock.write"), delete: false },
+          "hr.employee": { read: allows("model.hr.read"), create: false, update: false, delete: false },
+        };
+        return byModel[model] ?? { read: true, create: true, update: true, delete: false };
       },
     },
     notifications: {

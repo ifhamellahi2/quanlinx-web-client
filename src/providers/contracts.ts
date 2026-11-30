@@ -1,3 +1,4 @@
+import type { AdministrationProvider } from "../administration/contracts";
 import type { ApplicationCatalogProvider } from "../applications/contracts";
 import type { SettingsCatalogProvider } from "../settings/contracts";
 import type {
@@ -102,7 +103,7 @@ export interface DashboardProvider {
   getDashboard(companyId: string, period: DashboardPeriod): Promise<DashboardData>;
 }
 
-export type SearchCategory = "Applications" | "Customers" | "Products" | "Documents" | "Transactions" | "Actions" | "Settings";
+export type SearchCategory = "Applications" | "Customers" | "Products" | "Documents" | "Transactions" | "Administration" | "Actions" | "Settings";
 
 export interface SearchResult {
   id: string;
@@ -180,6 +181,7 @@ export interface QuanLinxProviders {
   actions: ActionProvider;
   settings: SettingsProvider;
   settingsCenter: SettingsCatalogProvider;
+  administration: AdministrationProvider;
   permissions: PermissionProvider;
   notifications: NotificationProvider;
 }
