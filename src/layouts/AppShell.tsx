@@ -44,6 +44,49 @@ function collectPaths(items: NavigationItem[]): string[] {
   return items.flatMap((item) => [item.path, ...(item.children ? collectPaths(item.children) : [])].filter((path): path is string => Boolean(path)));
 }
 
+export interface MobilePrimaryItem {
+  id: string;
+  label: string;
+  path: string;
+}
+
+const mobilePrimaryLabels: Record<string, string> = { dashboard: "Overview", "app-center": "Apps" };
+const mobilePrimaryCandidates = ["dashboard", "sales", "inventory", "contacts", "app-center"];
+const mobilePrimaryDefaults: MobilePrimaryItem[] = [
+  { id: "dashboard", label: "Overview", path: "/" },
+  { id: "contacts", label: "Contacts", path: "/contacts" },
+  { id: "app-center", label: "Apps", path: "/apps" },
+];
+
+function firstEnabledPath(items: NavigationItem[]): string | undefined {
+  for (const item of items) {
+    if (!item.enabled) continue;
+    if (item.path) return item.path;
+    const childPath = item.children ? firstEnabledPath(item.children) : undefined;
+    if (childPath) return childPath;
+  }
+}
+
+export function resolveMobilePrimaryItems(navigation: NavigationApplication[]): MobilePrimaryItem[] {
+  const available = new Map(navigation
+    .filter((application) => application.installed && application.enabled)
+    .map((application) => [application.id, application] as const));
+  const items: MobilePrimaryItem[] = [];
+  function add(id: string) {
+    if (items.length === 3 || items.some((item) => item.id === id)) return;
+    const application = available.get(id);
+    const path = application ? firstEnabledPath(application.items) : undefined;
+    if (!path) return;
+    items.push({ id, label: mobilePrimaryLabels[id] ?? application?.name ?? id, path });
+  }
+  mobilePrimaryCandidates.forEach(add);
+  available.forEach((_application, id) => { if (!mobilePrimaryCandidates.includes(id)) add(id); });
+  mobilePrimaryDefaults.forEach((item) => {
+    if (items.length < 3 && !items.some((existing) => existing.id === item.id || existing.path === item.path)) items.push(item);
+  });
+  return items.slice(0, 3);
+}
+
 function NavigationTree({
   items,
   pathname,
@@ -342,11 +385,7 @@ export function AppShell() {
     );
   }
 
-  const mobilePrimaryApps = [
-    { id: "dashboard", label: "Overview", path: "/" },
-    { id: "contacts", label: "Contacts", path: "/contacts" },
-    { id: "app-center", label: "Apps", path: "/apps" },
-  ];
+  const mobilePrimaryItems = useMemo(() => resolveMobilePrimaryItems(navigation), [navigation]);
 
   return (
     <div className={`app-shell ${sidebarCollapsed ? "app-shell--collapsed" : ""}`}>
@@ -486,14 +525,14 @@ export function AppShell() {
       </div>
 
       <nav className="mobile-bottom-nav" aria-label="Primary navigation">
-        {mobilePrimaryApps.map((item) => (
+        {mobilePrimaryItems.map((item) => (
           <NavLink className={({ isActive }) => `mobile-bottom-nav__link ${isActive ? "is-active" : ""}`} key={item.id} to={item.path} end={item.path === "/"}>
             <Icon icon={appIcons[item.id] ?? Home01Icon} size={20} /><span>{item.label}</span>
           </NavLink>
         ))}
         <Popover.Root open={mobileMoreOpen} onOpenChange={setMobileMoreOpen}>
           <Popover.Trigger asChild>
-            <button className={`mobile-bottom-nav__link ${mobileMoreOpen ? "is-active" : ""}`} type="button" aria-expanded={mobileMoreOpen}>
+            <button className={`mobile-bottom-nav__link ${mobileMoreOpen ? "is-active" : ""}`} type="button" aria-expanded={mobileMoreOpen} aria-label="More workspace options">
               <Icon icon={MoreHorizontalIcon} size={20} /><span>More</span>
             </button>
           </Popover.Trigger>
@@ -504,7 +543,7 @@ export function AppShell() {
                 <Popover.Close aria-label="Close workspace menu">×</Popover.Close>
               </div>
               <div className="mobile-workspace-menu__companies">
-                {companies.map((company) => (
+                {companies.filter((company) => allowedCompanyIds.includes(company.id) || company.id === companyId).map((company) => (
                   <button type="button" key={company.id} aria-pressed={company.id === companyId} onClick={() => guard(() => setCompanyId(company.id))}>
                     <span>{company.name}</span>{company.id === companyId && <Badge tone="sage">Current</Badge>}
                   </button>
@@ -517,6 +556,8 @@ export function AppShell() {
                     ? <Link key={application.id} to={item.path} onClick={(event) => guardedMobileLink(event, item.path!)}>{application.name}</Link>
                     : null;
                 })}
+                <button type="button" onClick={() => { setMobileMoreOpen(false); showToast(user?.name ?? "Profile", user?.email ?? "Profile details are loading."); }}>Profile details</button>
+                <button type="button" onClick={() => { setMobileMoreOpen(false); showToast("Workspace preferences", `${settings?.locale ?? "en-PK"} · ${settings?.timezone ?? "Asia/Karachi"} · ${settings?.currency ?? "PKR"}`); }}>Workspace preferences</button>
                 <Link to="/settings" onClick={(event) => guardedMobileLink(event, "/settings")}>Settings</Link>
                 <Link to="/dev/component-lab" onClick={(event) => guardedMobileLink(event, "/dev/component-lab")}>Component Lab</Link>
                 <Link to="/auth/sign-out" onClick={(event) => guardedMobileLink(event, "/auth/sign-out")}>Sign out</Link>

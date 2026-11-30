@@ -50,10 +50,11 @@ function RevenueChart({ data }: { data: DashboardData["revenueSeries"] }) {
     y: height - padY - (point.revenue / maxValue) * (height - padY * 2),
   }));
   const line = points.map((point) => `${point.x},${point.y}`).join(" ");
+  const summary = points.map((point) => `${point.label}: ${formatCurrency(point.revenue)}`).join("; ");
 
   return (
     <div className="revenue-chart">
-      <svg viewBox={`0 0 ${width} ${height}`} role="img" aria-label="Revenue by period. Hover or focus a point to read its value.">
+      <svg viewBox={`0 0 ${width} ${height}`} role="img" aria-label={`Revenue by period. ${summary}.`}>
         {[0, 1, 2].map((lineIndex) => {
           const y = padY + lineIndex * ((height - padY * 2) / 2);
           return <line key={lineIndex} x1={padX} x2={width - padX} y1={y} y2={y} className="revenue-chart__gridline" />;

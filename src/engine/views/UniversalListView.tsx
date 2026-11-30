@@ -34,6 +34,22 @@ function relationValue(value: unknown, field: FieldDefinition): string {
   return formatFieldValue(field, value);
 }
 
+type MobileRole = "title" | "subtitle" | "reference" | "value" | "status" | "date" | "hidden";
+
+function mobileRoles(model: ModelDefinition): Map<string, MobileRole> {
+  const meta = model.mobileList;
+  if (!meta) return new Map();
+  const roles = new Map<string, MobileRole>();
+  for (const field of meta.hiddenFields ?? []) roles.set(field, "hidden");
+  for (const [role, field] of [
+    ["title", meta.titleField], ["subtitle", meta.subtitleField], ["reference", meta.referenceField],
+    ["value", meta.valueField], ["status", meta.statusField], ["date", meta.dateField],
+  ] as Array<[MobileRole, string | undefined]>) {
+    if (field && !roles.has(field)) roles.set(field, role);
+  }
+  return roles;
+}
+
 export function UniversalListView({
   model,
   view,
@@ -419,6 +435,7 @@ function ListTable({
   onDuplicate?: (record: EngineRecord) => void;
   rowActions?: (record: EngineRecord) => Array<{ id: string; label: string; onClick: () => void; disabled?: boolean }>;
 }) {
+  const roles = mobileRoles(model);
   return (
     <div className="engine-table-scroll">
       <table className="engine-table">
@@ -448,7 +465,7 @@ function ListTable({
                 const cellValue = field ? formatFieldValue(field, record.values[field.name]) : "—";
                 const isStatus = field?.type === "status" || field?.name === model.workflow?.field;
                 return (
-                  <td key={column.field} data-label={column.label ?? field?.label ?? column.field} className={numeric || column.align === "end" ? "is-numeric" : ""}>
+                  <td key={column.field} data-label={column.label ?? field?.label ?? column.field} data-mobile-role={roles.get(column.field)} className={numeric || column.align === "end" ? "is-numeric" : ""}>
                     {isStatus ? <span className="engine-status">{cellValue}</span> : cellValue}
                   </td>
                 );

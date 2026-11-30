@@ -62,6 +62,7 @@ function makeModel({
   actions,
   demoCalculations,
   rolePermissions,
+  mobileList,
 }: {
   id: string;
   label: string;
@@ -75,6 +76,7 @@ function makeModel({
   actions?: ModelDefinition["actions"];
   demoCalculations?: Array<{ sourceField: string; sumField: string; targetField: string; operation: "sum-line-values" }>;
   rolePermissions?: ModelDefinition["rolePermissions"];
+  mobileList?: ModelDefinition["mobileList"];
 }): ModelDefinition {
   return parseModelDefinition({
     id,
@@ -97,6 +99,7 @@ function makeModel({
     workflow: workflowField ? { field: workflowField, stages: workflowStages ?? stages } : undefined,
     actions,
     defaultSort: { field: recordLabelField, direction: "asc" },
+    mobileList,
   });
 }
 
@@ -121,6 +124,7 @@ const apps = rawApplications.map(parseApplicationDefinition);
 const models: ModelDefinition[] = [
   makeModel({
     id: "sale.order", label: "Sales order", applicationId: "sales", workflowField: "status",
+    mobileList: { titleField: "name", subtitleField: "customer", valueField: "amount_total", statusField: "status", dateField: "order_date", hiddenFields: ["owner"] },
     workflowStages: [{ id: "draft", label: "Draft" }, { id: "sent", label: "Sent", tone: "iris" }, { id: "confirmed", label: "Confirmed", tone: "sky" }, { id: "delivered", label: "Delivered", tone: "sage", terminal: true }, { id: "cancelled", label: "Cancelled", tone: "rose", terminal: true }],
     fields: [
       f("name", "Order", "char", { required: true, readonly: true, generated: true }),
@@ -155,6 +159,7 @@ const models: ModelDefinition[] = [
   }),
   makeModel({
     id: "res.partner", label: "Customer", applicationId: "contacts",
+    mobileList: { titleField: "name", subtitleField: "email", referenceField: "phone", valueField: "balance", statusField: "status" },
     fields: [
       f("name", "Customer", "char", { required: true, searchable: true }),
       f("email", "Email", "email"),
@@ -188,6 +193,7 @@ const models: ModelDefinition[] = [
   }),
   makeModel({
     id: "stock.quant", label: "Inventory position", applicationId: "inventory",
+    mobileList: { titleField: "name", subtitleField: "product", referenceField: "warehouse", valueField: "on_hand", statusField: "status" },
     fields: [
       f("name", "Stock position", "char", { required: true, readonly: true, generated: true }),
       product(),
@@ -278,6 +284,7 @@ const models: ModelDefinition[] = [
   }),
   makeModel({
     id: "mrp.production", label: "Manufacturing order", applicationId: "manufacturing", workflowField: "status",
+    mobileList: { titleField: "name", subtitleField: "product", valueField: "quantity", statusField: "status", dateField: "planned_start", hiddenFields: ["progress"] },
     workflowStages: [{ id: "draft", label: "Draft" }, { id: "ready", label: "Ready", tone: "sky" }, { id: "in_progress", label: "In progress", tone: "amber" }, { id: "done", label: "Done", tone: "sage", terminal: true }],
     fields: [
       f("name", "Manufacturing order", "char", { required: true, readonly: true, generated: true }),

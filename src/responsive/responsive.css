@@ -1,0 +1,75 @@
+/* Phase 10A — shared responsive conventions, imported after index.css. */
+
+:root {
+  --workspace-padding: 16px;
+  --touch-target: 44px;
+  --safe-area-top: env(safe-area-inset-top, 0px);
+  --safe-area-right: env(safe-area-inset-right, 0px);
+  --safe-area-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-area-left: env(safe-area-inset-left, 0px);
+}
+
+html, body, #root, .workspace, .main-content, .page { max-width: 100%; min-width: 0; }
+.main-content { padding-right: var(--workspace-padding); padding-left: var(--workspace-padding); }
+img, svg, table { max-width: 100%; }
+.contained-scroll { max-width: 100%; overflow-x: auto; overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch; }
+.mobile-only { display: none; }
+.desktop-only { display: revert; }
+.responsive-stack { display: flex; flex-direction: column; gap: var(--space-3); }
+button, a, input, textarea, select, summary { -webkit-tap-highlight-color: transparent; }
+
+@media (min-width: 640px) {
+  :root { --workspace-padding: 24px; }
+  .responsive-stack { align-items: center; flex-direction: row; }
+}
+
+@media (max-width: 639px) {
+  .mobile-only { display: block; }
+  .desktop-only { display: none; }
+  .contained-scroll { padding-bottom: 4px; }
+}
+
+@media (max-width: 820px) {
+  .mobile-bottom-nav { padding-right: calc(8px + var(--safe-area-right)); padding-left: calc(8px + var(--safe-area-left)); }
+  .toast-region { bottom: calc(76px + var(--safe-area-bottom)); }
+}
+
+@media (max-width: 600px) {
+  .toast-region { right: calc(8px + var(--safe-area-right)); left: calc(8px + var(--safe-area-left)); }
+  .command-trigger, .notification-trigger { min-width: var(--touch-target); min-height: var(--touch-target); }
+}
+
+@media (min-width: 320px) and (max-width: 374px) {
+  .auth-panel { padding-right: 16px; padding-left: 16px; }
+  .topbar__crumb strong { max-width: 116px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .metric-card__value { font-size: 16px; }
+}
+
+@media (min-width: 375px) and (max-width: 479px) {
+  .metric-card__value { font-size: 17px; }
+}
+
+@media (min-width: 480px) and (max-width: 639px) {
+  .auth-panel { padding: 24px 24px calc(24px + var(--safe-area-bottom)); }
+  .metric-card { min-height: 96px; }
+}
+
+@media (min-width: 640px) and (max-width: 1023px) {
+  .dashboard-content-grid { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .dashboard-content-grid { grid-template-columns: minmax(0, 1.3fr) minmax(260px, .8fr); }
+}
+
+@media (min-width: 1280px) and (max-width: 1535px) {
+  .main-content { width: 100%; max-width: 1440px; margin-right: auto; margin-left: auto; }
+}
+
+@media (min-width: 1536px) {
+  .main-content { width: 100%; max-width: 1680px; margin-right: auto; margin-left: auto; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dialog-content, .transaction-dialog, .select-content, .menu-content, .toast { animation: none; }
+}

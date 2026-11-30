@@ -18,7 +18,7 @@
 .admin-panel__controls { display: flex; gap: var(--space-3); flex-wrap: wrap; }
 .admin-panel__filters { display: flex; align-items: end; gap: var(--space-3); }
 .admin-panel__actions { display: flex; gap: var(--space-2); flex-wrap: wrap; }
-.admin-table-scroll { overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius-control); }
+.admin-table-scroll { min-width: 0; overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius-control); }
 .admin-table { width: 100%; border-collapse: collapse; font-size: 11px; }
 .admin-table th, .admin-table td { padding: 9px 10px; text-align: left; border-bottom: 1px solid var(--border); vertical-align: top; }
 .admin-table thead th { background: var(--sidebar); color: var(--muted); font-size: 9px; letter-spacing: .06em; text-transform: uppercase; }
@@ -28,7 +28,7 @@
 .admin-permission-chips { display: flex; gap: 6px; flex-wrap: wrap; max-height: 220px; overflow-y: auto; }
 .admin-permission-chips p { color: var(--muted); font-size: 11px; }
 .admin-security-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1px; background: var(--border); border: 1px solid var(--border); border-radius: var(--radius-control); overflow: hidden; }
-.admin-security-grid > div { background: var(--paper); padding: 12px; display: grid; gap: 7px; min-height: 72px; }
+.admin-security-grid > div { min-width: 0; overflow-wrap: anywhere; background: var(--paper); padding: 12px; display: grid; gap: 7px; min-height: 72px; }
 .admin-security-grid span { color: var(--muted); font-size: 10px; }
 .admin-security-grid strong { font-size: 11px; font-weight: 600; }
 
@@ -37,8 +37,22 @@
 }
 @media (max-width: 640px) {
   .administration-intro a { margin-left: 0; }
+  .admin-panel { min-width: 0; padding: 12px; }
   .admin-tabs__button { min-height: 44px; }
-  .admin-panel__header select, .admin-panel__filters select, .admin-panel__controls select, .admin-table select { min-height: 44px; min-width: 140px; }
+  .admin-panel__header, .admin-panel__filters { align-items: stretch; flex-direction: column; }
+  .admin-panel__header > div, .admin-panel__controls { width: 100%; min-width: 0; }
+  .admin-panel__header select, .admin-panel__filters select, .admin-panel__controls select, .admin-table select { min-height: 44px; min-width: 0; width: 100%; }
+  .admin-panel__actions { width: 100%; }
+  .admin-panel__actions .button { flex: 1 1 140px; min-height: 44px; white-space: normal; text-align: center; }
   .admin-security-grid { grid-template-columns: 1fr; }
   .admin-table { min-width: 640px; }
+  .admin-table--permissions { min-width: 0; }
+  .admin-table--permissions thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .admin-table--permissions, .admin-table--permissions tbody, .admin-table--permissions tr, .admin-table--permissions th, .admin-table--permissions td { display: block; width: 100%; }
+  .admin-table--permissions tbody tr { display: grid; gap: 8px; padding: 10px; border: 1px solid var(--border); border-radius: var(--radius-control); }
+  .admin-table--permissions tbody th, .admin-table--permissions tbody td { min-width: 0; padding: 0; border: 0; }
+  .admin-table--permissions tbody td { display: grid; gap: 4px; }
+  .admin-table--permissions tbody td::before { content: attr(data-label); color: var(--muted); font-size: 9px; font-weight: 650; letter-spacing: .06em; text-transform: uppercase; }
+  .admin-table--permissions tbody td select { min-height: 44px; }
+  .admin-permission-chips { max-height: none; }
 }

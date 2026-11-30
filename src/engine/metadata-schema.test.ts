@@ -21,6 +21,16 @@ describe("metadata contracts", () => {
     })).toThrow(/unknown field/i);
   });
 
+  it("accepts optional mobile presentation metadata and rejects unknown field references", () => {
+    const parsed = parseModelDefinition({
+      ...model,
+      mobileList: { titleField: "name", hiddenFields: ["name"], action: "preview" },
+    });
+    expect(parsed.mobileList).toEqual({ titleField: "name", hiddenFields: ["name"], action: "preview" });
+    expect(() => parseModelDefinition({ ...model, mobileList: { titleField: "missing" } })).toThrow(/mobile list metadata references unknown field/i);
+    expect(() => parseModelDefinition({ ...model, mobileList: { onClick: "alert(1)" } })).toThrow();
+  });
+
   it("rejects executable or unknown metadata instead of evaluating it", () => {
     expect(() => parseViewDefinition({ id: "unsafe", type: "list", label: "Unsafe", columns: [{ field: "name" }], onClick: "window.alert(1)" })).toThrow();
     expect(() => parseModelDefinition({ ...model, fields: [{ ...model.fields[0], visibleWhen: "window.location" }] })).toThrow();

@@ -232,6 +232,17 @@ export function parseSavedViewDefinition(value: unknown): SavedViewDefinition {
   return savedViewDefinitionSchema.parse(value);
 }
 
+const mobileListSchema = z.object({
+  titleField: z.string().min(1).optional(),
+  subtitleField: z.string().min(1).optional(),
+  referenceField: z.string().min(1).optional(),
+  valueField: z.string().min(1).optional(),
+  statusField: z.string().min(1).optional(),
+  dateField: z.string().min(1).optional(),
+  hiddenFields: z.array(z.string().min(1)).optional(),
+  action: z.string().min(1).optional(),
+}).strict().optional();
+
 export const modelDefinitionSchema = z.object({
   id: z.string().min(1),
   label: z.string().min(1),
@@ -277,6 +288,7 @@ export const modelDefinitionSchema = z.object({
     confirmation: z.string().optional(),
   }).strict()).optional(),
   defaultSort: z.object({ field: z.string().min(1), direction: z.enum(["asc", "desc"]) }).strict().optional(),
+  mobileList: mobileListSchema,
 }).strict();
 
 export function parseApplicationDefinition(value: unknown): ApplicationDefinition {
@@ -365,6 +377,16 @@ export function parseModelDefinition(value: unknown): ModelDefinition {
   for (const action of parsed.actions ?? []) collectConditionFields(action.condition, fieldNames, issues, `Action '${action.id}'`);
   if (parsed.defaultSort && !fieldNames.has(parsed.defaultSort.field)) issues.push(`Unknown default sort field: ${parsed.defaultSort.field}`);
   if (parsed.workflow && !fieldNames.has(parsed.workflow.field)) issues.push(`Unknown workflow field: ${parsed.workflow.field}`);
+  if (parsed.mobileList) {
+    const mobile = parsed.mobileList;
+    const referenced = [
+      mobile.titleField, mobile.subtitleField, mobile.referenceField,
+      mobile.valueField, mobile.statusField, mobile.dateField, ...(mobile.hiddenFields ?? []),
+    ].filter((field): field is string => Boolean(field));
+    for (const name of referenced) {
+      if (!fieldNames.has(name)) issues.push(`Mobile list metadata references unknown field '${name}'.`);
+    }
+  }
 
   if (issues.length) {
     throw new z.ZodError(issues.map((message) => ({

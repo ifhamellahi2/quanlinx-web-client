@@ -7,17 +7,22 @@ import "../widgets";
 type Props = FieldRendererProps & { lineItemFields?: LineItemFieldDefinition[] };
 
 function TextControl({ field, value, disabled, onChange }: Props) {
+  const isEmail = field.type === "email";
+  const isPhone = field.type === "phone";
   const shared = {
     id: field.name,
     name: field.name,
     placeholder: field.placeholder,
     disabled,
     value: String(value ?? ""),
+    autoComplete: isEmail ? "email" : isPhone ? "tel" : "off",
+    spellCheck: false,
+    enterKeyHint: "done" as const,
     onChange: (event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => onChange?.(event.target.value),
   };
   return field.type === "text"
     ? <textarea {...shared} rows={4} />
-    : <input {...shared} type={field.type === "email" ? "email" : field.type === "phone" ? "tel" : "text"} />;
+    : <input {...shared} type={isEmail ? "email" : isPhone ? "tel" : "text"} inputMode={isEmail ? "email" : isPhone ? "tel" : "text"} />;
 }
 
 function NumberControl({ field, value, disabled, onChange }: Props) {
@@ -30,6 +35,10 @@ function NumberControl({ field, value, disabled, onChange }: Props) {
       value={value === null || value === undefined ? "" : String(value)}
       disabled={disabled}
       placeholder={field.placeholder}
+      inputMode={field.type === "integer" ? "numeric" : "decimal"}
+      autoComplete="off"
+      spellCheck={false}
+      enterKeyHint="done"
       onChange={(event) => onChange?.(event.target.value === "" ? "" : Number(event.target.value))}
     />
   );
@@ -124,6 +133,10 @@ function LineItemControl({ field, value, options = [], lineItemFields = [], disa
       step={column.type === "integer" ? "1" : "any"}
       disabled={disabled}
       value={String(current ?? "")}
+      inputMode={column.type === "char" ? "text" : column.type === "integer" ? "numeric" : "decimal"}
+      autoComplete="off"
+      spellCheck={false}
+      enterKeyHint="done"
       onChange={(event) => updateLine(index, column.name, column.type === "char" ? event.target.value : event.target.value === "" ? "" : Number(event.target.value))}
     />;
   }

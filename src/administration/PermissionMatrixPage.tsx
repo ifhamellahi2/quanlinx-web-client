@@ -79,16 +79,16 @@ export function PermissionMatrixPage() {
           <Badge tone="iris">{visible.length} permissions</Badge>
         </div>
         <div className="admin-table-scroll">
-          <table className="admin-table">
+          <table className="admin-table admin-table--permissions">
             <thead><tr><th scope="col">Permission</th><th scope="col">Type</th><th scope="col">Effective</th><th scope="col">Source</th><th scope="col">Direct grant</th></tr></thead>
             <tbody>
               {visible.map((permission) => (
                 <tr key={permission.permissionId}>
                   <th scope="row"><strong>{permission.label}</strong><small>{permission.detail}</small></th>
-                  <td>{permission.kind.replace("_", " ")}</td>
-                  <td><Badge tone={permission.allowed ? "success" : "neutral"}>{permission.allowed ? "Allowed" : "Not allowed"}</Badge></td>
-                  <td>{sourceLabel(permission)}</td>
-                  <td>
+                  <td data-label="Type">{permission.kind.replace("_", " ")}</td>
+                  <td data-label="Effective"><Badge tone={permission.allowed ? "success" : "neutral"}>{permission.allowed ? "Allowed" : "Not allowed"}</Badge></td>
+                  <td data-label="Source">{sourceLabel(permission)}</td>
+                  <td data-label="Direct grant">
                     <select
                       aria-label={`Grant ${permission.label}`}
                       value={permission.source === "direct" ? permission.allowed ? "allow" : "deny" : "inherit"}

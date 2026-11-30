@@ -338,6 +338,18 @@ export type ViewDefinition =
   | ActivityViewDefinition
   | UnsupportedViewDefinition;
 
+/** Optional presentation hints for rendering list records as mobile cards. */
+export interface MobileListMetadata {
+  titleField?: string;
+  subtitleField?: string;
+  referenceField?: string;
+  valueField?: string;
+  statusField?: string;
+  dateField?: string;
+  hiddenFields?: string[];
+  action?: string;
+}
+
 export interface ModelDefinition {
   id: string;
   label: string;
@@ -354,6 +366,7 @@ export interface ModelDefinition {
   };
   actions?: BusinessActionDefinition[];
   defaultSort?: SortDefinition;
+  mobileList?: MobileListMetadata;
 }
 
 export interface EngineRecord {

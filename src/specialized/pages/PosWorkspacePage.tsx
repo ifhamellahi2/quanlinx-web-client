@@ -103,7 +103,7 @@ export function PosWorkspacePage({ definition }: SpecializedPageProps) {
     <SpecializedPageFrame definition={definition} actions={<Badge tone={activeSessions.length ? "success" : "warning"}>{activeSessions.length ? "Session open" : "No open session"}</Badge>}>
       <div className="specialized-grid">
         <div className="specialized-stack">
-          <Surface>
+          <Surface className="pos-session">
             <div className="specialized-toolbar">
               <div>
                 <h2 className="specialized-section-title">Register session</h2>
@@ -125,7 +125,7 @@ export function PosWorkspacePage({ definition }: SpecializedPageProps) {
             </div>
           </Surface>
 
-          <Surface>
+          <Surface className="pos-products">
             <h2 className="specialized-section-title">Products</h2>
             <TextInput label="Search by name or SKU" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Cotton, GRN-WHT-020..." />
             {products.isPending ? <p className="specialized-subtle">Loading mock products…</p> : products.data?.length ? (
@@ -140,7 +140,7 @@ export function PosWorkspacePage({ definition }: SpecializedPageProps) {
             ) : <EmptyState title="No products found" description="Try a different name, SKU or category." />}
           </Surface>
 
-          <Surface>
+          <Surface className="pos-held">
             <h2 className="specialized-section-title">Held orders</h2>
             {heldOrders.length ? heldOrders.map((order) => (
               <div className="specialized-toolbar" key={order.id}>
@@ -152,10 +152,10 @@ export function PosWorkspacePage({ definition }: SpecializedPageProps) {
         </div>
 
         <div className="specialized-stack">
-          <Surface>
+          <Surface className="pos-order">
             <h2 className="specialized-section-title">Current order</h2>
             {cart.length ? (
-              <table className="specialized-cart">
+              <div className="table-scroll"><table className="specialized-cart">
                 <thead><tr><th>Product</th><th>Qty</th><th>Price</th><th>Disc.</th><th>Tax %</th></tr></thead>
                 <tbody>
                   {cart.map((line) => (
@@ -168,7 +168,7 @@ export function PosWorkspacePage({ definition }: SpecializedPageProps) {
                     </tr>
                   ))}
                 </tbody>
-              </table>
+              </table></div>
             ) : <EmptyState title="Cart is empty" description="Select a product to begin a mock sale." />}
             <div className="specialized-field-list">
               <SelectField label="Customer" value={customerId} onValueChange={setCustomerId} options={(customers.data ?? []).map((customer) => ({ value: customer.id, label: customer.name }))} placeholder="Walk-in customer" />
@@ -193,7 +193,7 @@ export function PosWorkspacePage({ definition }: SpecializedPageProps) {
             </div>
           </Surface>
 
-          <Surface>
+          <Surface className="pos-returns">
             <h2 className="specialized-section-title">Returns</h2>
             <p className="specialized-subtle">Only completed mock orders can be returned. No inventory movement is posted.</p>
             <SelectField label="Completed order" value={returnOrderId} onValueChange={(value) => { setReturnOrderId(value); setReturnProductId(""); }} options={completedOrders.map((order) => ({ value: order.id, label: `${order.reference} · ${order.customerName}` }))} placeholder="Select order" />

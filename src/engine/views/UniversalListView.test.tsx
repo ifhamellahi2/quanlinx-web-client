@@ -121,6 +121,27 @@ describe("UniversalListView", () => {
     expect(screen.getByText("0 selected")).toBeInTheDocument();
   });
 
+  it("exposes mobile presentation roles on the same table cells for CSS card layout", async () => {
+    const mobileModel: ModelDefinition = {
+      ...model,
+      mobileList: { titleField: "name", statusField: "status", valueField: "amount", hiddenFields: ["status"] },
+    };
+    render(
+      <MemoryRouter>
+        <UniversalListView
+          model={mobileModel}
+          view={view}
+          provider={{ list: async (_modelId, query) => ({ records: records.slice(0, 1), page: query.page, pageSize: query.pageSize, total: 1 }) }}
+          onOpen={vi.fn()}
+        />
+      </MemoryRouter>,
+    );
+    await screen.findByText("SO-1001");
+    expect(screen.getByText("SO-1001").closest("td")).toHaveAttribute("data-mobile-role", "title");
+    expect(screen.getByText("PKR 125,000").closest("td")).toHaveAttribute("data-mobile-role", "value");
+    expect(document.querySelector('td[data-mobile-role="hidden"]')).toHaveTextContent("Confirmed");
+  });
+
   it("restores a persisted list view on mount", async () => {
     window.sessionStorage.setItem("quanlinx.current-list-view.sale.order", JSON.stringify({
       id: "restored", name: "Restored", sort: { field: "amount", direction: "desc" },

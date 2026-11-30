@@ -9,7 +9,7 @@ npm install
 npm run dev
 ```
 
-The development server prints its local URL. Use `npm run build` for a production build, `npm run typecheck` for strict TypeScript checks, and `npm test` for component tests.
+The development server prints its local URL. Use `npm run build` for a production build, `npm run typecheck` for strict TypeScript checks, and `npm test` for component tests. With a production preview running on port 4173, `npm run smoke:responsive` checks nine viewport sizes for page-level overflow and browser errors.
 
 ## Explore
 
@@ -21,6 +21,7 @@ The development server prints its local URL. Use `npm run build` for a productio
 - **Application Center** — browse a metadata-driven catalog of 26 illustrative applications, filter by status/category, inspect details, review dependencies, and simulate install/update/uninstall flows. Installing or removing an application updates navigation, dashboard widgets, global search, and configuration access; nothing is really installed.
 - **Universal View Engine** — open metadata-driven model workspaces from each application's Records menu. Shared renderers support List, Form, Kanban, Calendar, Graph, Pivot, and Activity views.
 - **Demonstration models** — sales orders, customers, products, inventory positions, purchase orders, CRM opportunities, invoices, employees, manufacturing orders, activities, and a field/widget catalogue. Values and workflow changes are synthetic and company-aware.
+- **Responsive workspace** — one shared shell across 320 px phones and 1920 px desktops: adaptive bottom navigation, safe-area-aware mobile menus and toasts, card-style metadata lists, contained wide-table scrolling, and 44 px primary touch targets.
 - **Global search** — Ctrl/Cmd+K command palette for permitted applications, customers, products, documents, transactions, specialized workspaces, and actions.
 - **Notifications** — categorized mock reminders, approvals, and updates with read/unread and mark-all-read interactions.
 - **Administration Center** — admin-only, metadata-driven users, invitations, companies, organization structure, roles/groups, permission matrix, record-rule concepts, security/sessions and a simulated audit log. All data is browser-local and no real authorization is enforced.
@@ -45,6 +46,7 @@ The three company configurations are demonstration presets: wholesale distributi
 ## Architecture
 
 - `src/spectrum/` — centralized CSS tokens and typed references to them.
+- `src/responsive/` — shared responsive spacing, touch and safe-area conventions imported after the main stylesheet.
 - `src/components/ui/` — accessible primitives and interaction patterns.
 - `src/layouts/` and `src/pages/` — responsive shell, business dashboard, Component Lab, Application Center and demonstration routes.
 - `src/applications/` — validated application metadata, dependency resolution, persisted mock lifecycle state, shared catalog UI, and the single application catalog provider.
@@ -63,6 +65,6 @@ The three company configurations are demonstration presets: wholesale distributi
 - `src/engine/filters/`, `src/engine/conditions.ts`, and `src/engine/format.ts` — structured filters/conditions and consistent PKR numeric formatting.
 - `src/types/` — provider and domain metadata types.
 
-Phase 04 documentation, validation results, and screenshot index are in `docs/phase-04.md`; desktop and mobile captures are in `screenshots/phase-04-review-20261130/`. Phase 05's field/widget library is documented in `docs/phase-05.md` with captures in `screenshots/phase-05-review-20261130/`. Phase 06's Application Center is documented in `docs/phase-06.md` with captures in `screenshots/phase-06-review-20261130/`. Phase 07's Settings Center is documented in `docs/phase-07.md` with captures in `screenshots/phase-07-review-20261130/`. Phase 08's Administration Center is documented in `docs/phase-08.md` with captures in `screenshots/phase-08-review-20261130/`. Phase 09's specialized interfaces are documented in `docs/phase-09.md` with captures in `screenshots/phase-09-review-20261130/`.
+Phase 04 documentation, validation results, and screenshot index are in `docs/phase-04.md`; desktop and mobile captures are in `screenshots/phase-04-review-20261130/`. Phase 05's field/widget library is documented in `docs/phase-05.md` with captures in `screenshots/phase-05-review-20261130/`. Phase 06's Application Center is documented in `docs/phase-06.md` with captures in `screenshots/phase-06-review-20261130/`. Phase 07's Settings Center is documented in `docs/phase-07.md` with captures in `screenshots/phase-07-review-20261130/`. Phase 08's Administration Center is documented in `docs/phase-08.md` with captures in `screenshots/phase-08-review-20261130/`. Phase 09's specialized interfaces are documented in `docs/phase-09.md` with captures in `screenshots/phase-09-review-20261130/`. Phase 10's mobile/tablet experience is documented in `docs/phase-10.md` with captures in `screenshots/phase-10-review-20261130/` and a nine-viewport smoke check in `scripts/responsive-smoke.mjs`.
 
 Odoo remains the future authority for business rules, permissions, validation, aggregation, and workflow execution. The mock view engine does not call Odoo endpoints or claim backend compatibility. The current directory did not contain the described pilot repository, its logo, or the Spectrum guidelines PDF, so none were imported or altered.

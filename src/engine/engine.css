@@ -104,7 +104,7 @@
 .engine-status--danger { color: var(--danger); background: #F5E6E8; }
 .engine-status--success { color: var(--success); background: #E5EEE5; }
 .engine-kanban { min-width: 0; }
-.engine-kanban__columns { display: flex; align-items: flex-start; gap: 10px; overflow-x: auto; padding: 2px 0 10px; }
+.engine-kanban__columns { display: flex; align-items: flex-start; gap: 10px; overflow-x: auto; contain: paint; padding: 2px 0 10px; }
 .engine-kanban__column { flex: 0 0 258px; min-width: 258px; min-height: 285px; border: 1px solid var(--border); border-radius: 7px; background: rgba(255,254,250,.55); }
 .engine-kanban__column > header { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 5px 8px; padding: 11px 12px; border-bottom: 1px solid var(--border); }
 .engine-kanban__column > header h2 { margin: 0; font-size: 12px; font-weight: 650; }
@@ -281,6 +281,7 @@
   .engine-pagination { flex-wrap: wrap; justify-content: center; }
   .engine-view-toolbar { flex-direction: column; }
   .engine-calendar__tools { justify-content: flex-start; }
+  .engine-column-menu__panel { left: 0; right: auto; width: min(220px, calc(100vw - 32px)); min-width: 0; }
 }
 @media (max-width: 600px) {
   .engine-filter-builder__controls { align-items: stretch; }
@@ -291,7 +292,7 @@
   .demo-banner > span:last-child { display: none; }
   .engine-filter-range { flex: 1 1 100%; }
   .engine-filter-range label { min-width: 120px; }
-  .engine-table-scroll { overflow: visible; border: 0; background: transparent; }
+  .engine-table-scroll { max-width: 100%; overflow: visible; border: 0; background: transparent; }
   .engine-table { display: block; min-width: 0; }
   .engine-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); }
   .engine-table tbody { display: grid; gap: 9px; }
@@ -299,6 +300,14 @@
   .engine-table td { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; min-height: 0; padding: 6px 0; border-bottom: 1px solid #EFEDE7; text-align: right; overflow-wrap: anywhere; }
   .engine-table td::before { content: attr(data-label); color: var(--muted); font-size: 10px; font-weight: 600; text-align: left; }
   .engine-table td.is-numeric { text-align: right; }
+  .engine-table td[data-mobile-role="title"] { order: -5; justify-content: flex-start; border-bottom-color: var(--border); font-family: "Space Grotesk", sans-serif; font-size: 15px; font-weight: 650; }
+  .engine-table td[data-mobile-role="title"]::before { display: none; }
+  .engine-table td[data-mobile-role="subtitle"] { order: -4; color: #5D5C55; }
+  .engine-table td[data-mobile-role="reference"] { order: -3; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .engine-table td[data-mobile-role="value"] { order: -2; font-weight: 650; }
+  .engine-table td[data-mobile-role="date"] { color: var(--muted); }
+  .engine-table td[data-mobile-role="status"] { justify-content: flex-start; }
+  .engine-table td[data-mobile-role="hidden"] { display: none; }
   .engine-table__selection { justify-content: flex-start !important; }
   .engine-table__selection::before { content: "Select record"; }
   .engine-table__actions { justify-content: flex-end; flex-wrap: wrap; border-bottom: 0 !important; }
@@ -314,4 +323,13 @@
   .engine-activity-row { grid-template-columns: 10px minmax(0,1fr); }
   .engine-activity-row__actions, .engine-activity-row__reschedule { grid-column: 2; justify-content: flex-start; }
   .engine-activity-row__actions .button, .engine-line-items > .button { min-height: 40px; }
+  .engine-line-items__scroll, .engine-graph__chart-scroll, .engine-pivot__scroll,
+  .engine-kanban__columns, .engine-calendar-grid { max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .engine-graph__svg text { font-size: 12px; }
+  .engine-graph__legend li { font-size: 12px; }
+  .engine-list .button, .engine-form .button, .engine-kanban .button, .engine-calendar .button,
+  .engine-activity .button, .engine-pivot .button, .engine-graph .button,
+  .engine-column-menu summary, .engine-form-tabs [role="tab"], .engine-view-switcher [role="tab"],
+  .engine-calendar__modes button, .engine-list select, .engine-form select, .engine-pivot__tools select,
+  .engine-calendar__tools select, .engine-kanban-card__stage select { min-height: 44px; }
 }

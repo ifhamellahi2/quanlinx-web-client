@@ -304,7 +304,7 @@ export function UniversalFormView({
         ))}
         {advanced.length > 0 && (
           <details className="engine-form-advanced" open={section.defaultCollapsed === false}>
-            <summary>Advanced details</summary>
+            <summary aria-label={`Advanced details for ${section.label}`}>Advanced details</summary>
             {section.groups.filter((group) => group.advanced || advanced.some((entry) => entry.group.id === group.id)).map((group) => (
               <div className="engine-form-grid" style={{ "--engine-columns": group.columns ?? 2 } as React.CSSProperties} key={group.id}>
                 {advanced.filter((entry) => entry.group.id === group.id).map(({ field }) => fieldView({ field }))}
@@ -333,7 +333,7 @@ export function UniversalFormView({
   const sections = activeTabDefinition?.sections ?? view.sections;
 
   return (
-    <form className="engine-form" noValidate onSubmit={(event) => { event.preventDefault(); void save(); }}>
+    <form className="engine-form" aria-label="Record form" noValidate onSubmit={(event) => { event.preventDefault(); void save(); }}>
       {formError && <div className="engine-form-error" role="alert">{formError}</div>}
       <div className="engine-form__actions">
         {mode === "read" ? (

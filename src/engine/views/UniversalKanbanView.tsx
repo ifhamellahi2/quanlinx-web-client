@@ -107,7 +107,7 @@ export function UniversalKanbanView({
                       {canMove && (
                         <label className="engine-kanban-card__stage">
                           <span className="sr-only">Move {String(record.values[model.recordLabelField] ?? record.id)} to stage</span>
-                          <select value={recordValue(record, view.groupBy)} onChange={(event) => moveRecord(record, event.target.value)}>
+                          <select aria-label={`Move ${String(record.values[model.recordLabelField] ?? record.id)} to stage`} value={recordValue(record, view.groupBy)} onChange={(event) => moveRecord(record, event.target.value)}>
                             {stages.filter((stage) => !stage.terminal || stage.id === recordValue(record, view.groupBy)).map((stage) => <option value={stage.id} key={stage.id}>{stage.label}</option>)}
                           </select>
                         </label>
