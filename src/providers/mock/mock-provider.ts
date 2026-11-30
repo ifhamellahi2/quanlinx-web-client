@@ -10,6 +10,9 @@ import { workspaceConfigurations } from "../../applications/workspace-seed";
 import { mockEngineProvider } from "../../engine/mock-provider";
 import { settingsProvider } from "../../settings/provider";
 import { settingsCatalog, defaultSettingValues } from "../../settings/metadata";
+import { specializedProvider } from "../../specialized/provider";
+import { specializedWorkspaceProvider } from "../../specialized/workspace-provider";
+import { visibleSpecializedInterfaces } from "../../specialized/navigation";
 import { companyKey, installationKey, readStoredSettingValues } from "../../settings/state";
 import type {
   ActionDefinition,
@@ -126,6 +129,12 @@ function createNavigation(companyId: string, role: string): NavigationApplicatio
   return [
     { id: "dashboard", name: "Dashboard", installed: true, enabled: true, items: [{ id: "dashboard-home", label: "Overview", path: "/", enabled: true }] },
     ...applications,
+    ...(() => {
+      const items = visibleSpecializedInterfaces(companyId).map((definition) => ({
+        id: `specialized-${definition.id}`, label: definition.label, path: definition.route, enabled: true,
+      }));
+      return items.length ? [{ id: "specialized", name: "Specialized workspaces", installed: true, enabled: true, items }] : [];
+    })(),
     ...(role === ADMIN_ROLES.admin ? [{
       id: "administration", name: "Administration", installed: true, enabled: true,
       items: administrationCatalog.navigation.map((item) => ({ id: item.id, label: item.label, path: item.path, enabled: true })),
@@ -561,6 +570,15 @@ export function createMockProvider(): QuanLinxProviders {
           ...engineModels
             .map((model) => ({ id: `model-${model.id}`, title: model.label, detail: "Record list", category: "Applications" as const, path: `/data/${model.id}` }))
             .filter((result) => matching(`${result.title} ${result.detail}`)),
+          ...visibleSpecializedInterfaces(companyId)
+            .map((definition) => ({
+              id: `specialized-${definition.id}`,
+              title: definition.label,
+              detail: `${definition.group} · ${definition.description}`,
+              category: "Specialized" as const,
+              path: definition.route,
+            }))
+            .filter((result) => matching(`${result.title} ${result.detail}`)),
           ...demoContacts
             .filter((contact) => {
               const inCompany = companyId === "company-1"
@@ -672,6 +690,8 @@ export function createMockProvider(): QuanLinxProviders {
     },
     settingsCenter: settingsProvider,
     administration: administrationProvider,
+    specialized: specializedProvider,
+    specializedWorkspace: specializedWorkspaceProvider,
     permissions: {
       async getPermissions(model = "res.partner"): Promise<ModelPermissions> {
         const userId = currentSession?.userId ?? "user-demo";

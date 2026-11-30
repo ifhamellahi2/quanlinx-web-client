@@ -34,7 +34,7 @@ const appIcons: Record<string, IconSvgElement> = {
   ...applicationNavIcons,
 };
 
-const categoryOrder = ["Applications", "Customers", "Products", "Documents", "Transactions", "Actions", "Administration", "Settings"];
+const categoryOrder = ["Applications", "Customers", "Products", "Documents", "Transactions", "Specialized", "Actions", "Administration", "Settings"];
 
 function isActivePath(pathname: string, path?: string) {
   return Boolean(path && (pathname === path || (path !== "/" && pathname.startsWith(`${path}/`))));

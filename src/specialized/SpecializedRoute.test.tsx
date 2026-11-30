@@ -1,0 +1,47 @@
+import { beforeEach, describe, expect, it } from "vitest";
+import { render, screen } from "@testing-library/react";
+import { MemoryRouter, Route, Routes } from "react-router-dom";
+import { AppProviders, queryClient } from "../app/AppProviders";
+import { resetAdministrationState } from "../administration/state";
+import { resetApplicationState } from "../applications/state";
+import { resetSettingsState } from "../settings/provider";
+import { resetSpecializedState } from "./state";
+import { SpecializedRouteFromLocation } from "./SpecializedRoute";
+
+function renderRoute(path: string) {
+  return render(
+    <AppProviders>
+      <MemoryRouter initialEntries={[path]}>
+        <Routes><Route path="work/*" element={<SpecializedRouteFromLocation />} /></Routes>
+      </MemoryRouter>
+    </AppProviders>,
+  );
+}
+
+beforeEach(() => {
+  queryClient.clear();
+  resetAdministrationState();
+  resetApplicationState();
+  resetSettingsState();
+  resetSpecializedState();
+});
+
+describe("specialized lazy routes", () => {
+  it("loads an available workspace from the registry", async () => {
+    renderRoute("/work/pos");
+    expect(await screen.findAllByText(/Point of Sale/)).not.toHaveLength(0);
+    expect(await screen.findByText(/Simulated workspace/)).toBeTruthy();
+    expect(await screen.findByRole("button", { name: "Open session" })).toBeTruthy();
+  });
+
+  it("shows a reason when a required feature is disabled", async () => {
+    renderRoute("/work/barcode");
+    expect(await screen.findByText("Interface unavailable")).toBeTruthy();
+    expect(await screen.findByText(/inventory.barcode.enabled/)).toBeTruthy();
+  });
+
+  it("handles an unregistered route without crashing", async () => {
+    renderRoute("/work/does-not-exist");
+    expect(await screen.findByText("Unknown interface")).toBeTruthy();
+  });
+});

@@ -12,6 +12,7 @@ import { EngineProvider } from "../engine/EngineProvider";
 import { EngineModelPage } from "../engine/EngineModelPage";
 import { SettingsDraftProvider } from "../settings/SettingsDraftContext";
 import type { ReactNode } from "react";
+import { SpecializedRouteFromLocation } from "../specialized/SpecializedRoute";
 
 const ComponentLabPage = lazy(() => import("../pages/ComponentLabPage").then((module) => ({ default: module.ComponentLabPage })));
 const ContactFormPage = lazy(() => import("../pages/ContactFormPage").then((module) => ({ default: module.ContactFormPage })));
@@ -97,6 +98,7 @@ export function App() {
                 </Route>
                 <Route path="settings" element={<SettingsCenterPage />} />
                 <Route path="settings/:categoryId" element={<SettingsCenterPage />} />
+                <Route path="work/*" element={<SpecializedRouteFromLocation />} />
                 <Route path="pending/:feature" element={<PendingFeaturePage />} />
                 <Route path="not-found" element={<NotFoundPage />} />
                 <Route path="*" element={<Navigate to="/not-found" replace />} />
