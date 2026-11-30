@@ -43,6 +43,6 @@ Desktop and mobile captures are in `screenshots/phase-06-review-20261130/`:
 
 - All lifecycle operations, versions, compatibility checks, permissions, and settings are mock metadata; no module is downloaded, enabled, or installed on a real system.
 - Custom/third-party applications are supported by adding validated metadata entries; there is no in-app custom-app creation form in this phase.
-- Detailed configuration previews exist only for Sales, Inventory, Accounting, and Manufacturing; other applications keep the reusable Configure route and metadata contract without a settings specimen until Phase 07.
+- The Phase 06 configuration previews described above were replaced in Phase 07 by the shared metadata-driven Settings Center; the reusable Configure route and metadata contract remain.
 - Installation and state persistence use browser `localStorage` only; clearing browser data resets the demonstration state.
 - No Odoo integration, backend service, database provisioning, SaaS infrastructure, real module installation, or Settings Center was added.

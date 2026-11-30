@@ -7,6 +7,7 @@ import { AuthSessionProvider, useAuthSession } from "../features/auth/AuthSessio
 import { WorkspaceProvider } from "../features/workspace/WorkspaceProvider";
 import { EngineProvider } from "../engine/EngineProvider";
 import { EngineModelPage } from "../engine/EngineModelPage";
+import { SettingsDraftProvider } from "../settings/SettingsDraftContext";
 import type { ReactNode } from "react";
 
 const ComponentLabPage = lazy(() => import("../pages/ComponentLabPage").then((module) => ({ default: module.ComponentLabPage })));
@@ -19,6 +20,7 @@ const ApplicationCenterPage = lazy(() => import("../pages/ApplicationCenterPage"
 const ApplicationDetailPage = lazy(() => import("../pages/ApplicationDetailPage").then((module) => ({ default: module.ApplicationDetailPage })));
 const ApplicationConfigurePage = lazy(() => import("../pages/ApplicationConfigurePage").then((module) => ({ default: module.ApplicationConfigurePage })));
 const PendingFeaturePage = lazy(() => import("../pages/PendingFeaturePage").then((module) => ({ default: module.PendingFeaturePage })));
+const SettingsCenterPage = lazy(() => import("../settings/SettingsCenterPage").then((module) => ({ default: module.SettingsCenterPage })));
 
 function ProtectedRoute({ children }: { children: ReactNode }) {
   const { status } = useAuthSession();
@@ -43,7 +45,9 @@ export function App() {
                 element={
                   <ProtectedRoute>
                     <WorkspaceProvider>
-                      <AppShell />
+                      <SettingsDraftProvider>
+                        <AppShell />
+                      </SettingsDraftProvider>
                     </WorkspaceProvider>
                   </ProtectedRoute>
                 }
@@ -59,7 +63,8 @@ export function App() {
                 <Route path="apps" element={<ApplicationCenterPage />} />
                 <Route path="apps/:applicationId" element={<ApplicationDetailPage />} />
                 <Route path="apps/:applicationId/configure" element={<ApplicationConfigurePage />} />
-                <Route path="settings" element={<PendingFeaturePage />} />
+                <Route path="settings" element={<SettingsCenterPage />} />
+                <Route path="settings/:categoryId" element={<SettingsCenterPage />} />
                 <Route path="pending/:feature" element={<PendingFeaturePage />} />
                 <Route path="not-found" element={<NotFoundPage />} />
                 <Route path="*" element={<Navigate to="/not-found" replace />} />

@@ -4,6 +4,9 @@ import { applicationProvider } from "../../applications/provider";
 import { getConfiguredApplicationIds, toApplicationCatalogEntry } from "../../applications/state";
 import { workspaceConfigurations } from "../../applications/workspace-seed";
 import { mockEngineProvider } from "../../engine/mock-provider";
+import { settingsProvider } from "../../settings/provider";
+import { settingsCatalog, defaultSettingValues } from "../../settings/metadata";
+import { companyKey, installationKey, readStoredSettingValues } from "../../settings/state";
 import type {
   ActionDefinition,
   AppNotification,
@@ -120,11 +123,26 @@ function createNavigation(companyId: string, role: string): NavigationApplicatio
     { id: "dashboard", name: "Dashboard", installed: true, enabled: true, items: [{ id: "dashboard-home", label: "Overview", path: "/", enabled: true }] },
     ...applications,
     { id: "app-center", name: "Application Center", installed: true, enabled: true, items: [{ id: "app-center-home", label: "Manage applications", path: "/apps", enabled: true }] },
-    { id: "settings", name: "Settings", installed: true, enabled: true, items: [{ id: "settings-home", label: "Workspace settings", path: "/settings", enabled: true }] },
+    {
+      id: "settings", name: "Settings", installed: true, enabled: true,
+      items: [{
+        id: "settings-home", label: "Settings Center", path: "/settings", enabled: true,
+        children: settingsCatalog
+          .filter((category) => !category.applicationId && (!category.requiredRoles?.length || category.requiredRoles.includes(role)))
+          .map((category) => ({ id: `settings-${category.id}`, label: category.label, path: `/settings/${category.id}`, enabled: true })),
+      }],
+    },
   ];
 }
 
 function getDashboardData(companyId: string, period: DashboardPeriod): DashboardData {
+  const defaults = defaultSettingValues();
+  const stored = readStoredSettingValues();
+  function settingFlag(id: string, scope: "company" | "installation", applicationId: string): boolean {
+    const key = scope === "company" ? companyKey(companyId, applicationId, id) : installationKey(applicationId, id);
+    const value = Object.prototype.hasOwnProperty.call(stored, key) ? stored[key] : defaults[id];
+    return value === true;
+  }
   const isRetail = companyId === "company-2";
   const isManufacturing = companyId === "company-3";
   const factor = period === "week" ? 0.26 : period === "quarter" ? 2.85 : 1;
@@ -186,7 +204,22 @@ function getDashboardData(companyId: string, period: DashboardPeriod): Dashboard
       { id: "payables", label: "Outstanding payables", value: outstandingPayables, changePercent: 2.3, comparisonLabel: "vs previous period", path: "/pending/bills" },
       { id: "inventory", label: "Inventory alerts", value: isRetail ? 3 : isManufacturing ? 8 : 5, changePercent: -2.0, comparisonLabel: "below reorder point", path: "/pending/inventory" },
       { id: "approvals", label: "Pending approvals", value: 1, changePercent: 0, comparisonLabel: "needs your review", path: "/pending/approvals" },
-    ],
+    ]
+      .filter((metric) => settingFlag("company.dashboard.revenueWidget", "company", "shared") || !["revenue", "profit", "receivables"].includes(metric.id))
+      .filter((metric) => settingFlag("company.dashboard.inventoryAlerts", "company", "shared") || metric.id !== "inventory")
+      .filter((metric) => settingFlag("company.dashboard.activityWidget", "company", "shared") || metric.id !== "approvals")
+      .concat(settingFlag("inventory.warehouses.multiple", "company", "inventory")
+        ? [{ id: "warehouses", label: "Active warehouses", value: 3, changePercent: 0, comparisonLabel: "enabled in settings", path: "/data/stock.quant" }]
+        : [])
+      .concat(settingFlag("inventory.tracking.batches", "company", "inventory")
+        ? [{ id: "batches", label: "Batch-tracked products", value: 12, changePercent: 0, comparisonLabel: "enabled in settings", path: "/data/stock.quant" }]
+        : [])
+      .concat(settingFlag("manufacturing.workOrders.enabled", "company", "manufacturing")
+        ? [{ id: "work-orders", label: "Open work orders", value: 4, changePercent: 0, comparisonLabel: "enabled in settings", path: "/data/mrp.production" }]
+        : [])
+      .concat(settingFlag("sales.discounts.enabled", "company", "sales")
+        ? [{ id: "discounts", label: "Discounted orders", value: 2, changePercent: 0, comparisonLabel: "enabled in settings", path: "/data/sale.order" }]
+        : []),
     revenueSeries: salesSeries.map((amount, index) => ({ label: labels[index], revenue: amount })),
     salesCategories: categories.map((name, index) => ({
       name,
@@ -511,6 +544,17 @@ export function createMockProvider(): QuanLinxProviders {
           ...getDashboardData(companyId, "month").transactions
             .filter((transaction) => matching(`${transaction.reference} ${transaction.description} ${transaction.party}`))
             .map((transaction) => ({ id: transaction.id, title: transaction.reference, detail: `${transaction.description} · PKR ${transaction.amount}`, category: "Transactions" as const, path: transaction.path })),
+          ...settingsCatalog
+            .filter((category) => !category.applicationId || enabledApplicationIds.includes(category.applicationId))
+            .filter((category) => !category.requiredRoles?.length || category.requiredRoles.includes(role))
+            .map((category) => ({
+              id: `settings-${category.id}`,
+              title: category.label,
+              detail: category.applicationId ? "Application settings" : "Settings category",
+              category: "Settings" as const,
+              path: `/settings/${category.id}`,
+            }))
+            .filter((result) => matching(`${result.title} ${result.detail}`)),
           ...[
             { id: "action-create-contact", title: "Create contact", detail: "Available action", path: "/contacts/new" },
             { id: "action-settings", title: "Workspace settings", detail: "Available action", path: "/settings" },
@@ -575,9 +619,16 @@ export function createMockProvider(): QuanLinxProviders {
     },
     settings: {
       async getSettings(): Promise<AppSettings> {
-        return { locale: "en-PK", timezone: "Asia/Karachi", dateFormat: "dd MMM yyyy", currency: "PKR" };
+        const values = await settingsProvider.getValues({ companyId: "company-1", userId: "user-demo", role: "Workspace member" });
+        return {
+          locale: String(values["general.regional.language"] ?? "en"),
+          timezone: String(values["general.regional.timezone"] ?? "Asia/Karachi"),
+          dateFormat: String(values["general.regional.dateFormat"] ?? "dd MMM yyyy"),
+          currency: "PKR",
+        };
       },
     },
+    settingsCenter: settingsProvider,
     permissions: {
       async getPermissions(): Promise<ModelPermissions> {
         return { read: true, create: true, update: true, delete: false };

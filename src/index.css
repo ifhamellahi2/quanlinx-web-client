@@ -1158,3 +1158,69 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
   .widget-lab__heading { flex-direction: column; align-items: flex-start; gap: 3px; }
   .widget-lab__heading span { text-align: left; }
 }
+
+/* Phase 07 — Settings Center */
+.settings-skeleton { min-height: 240px; }
+.settings-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.settings-actions__simulate { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); font-size: 10px; white-space: nowrap; }
+.settings-layout { display: grid; grid-template-columns: 208px minmax(0, 1fr); gap: 16px; align-items: start; }
+.settings-nav { display: flex; flex-direction: column; gap: 3px; padding: 10px 8px; border: 1px solid var(--border); border-radius: var(--radius-surface); background: var(--sidebar); position: sticky; top: 14px; }
+.settings-nav__title { margin: 2px 6px 6px; color: var(--muted); font-size: 10px; font-weight: 650; letter-spacing: .08em; text-transform: uppercase; }
+.settings-nav__link { display: flex; align-items: center; justify-content: space-between; gap: 6px; min-width: 0; min-height: 36px; padding: 7px 9px; border-radius: var(--radius-control); color: var(--ink); font-size: 11px; font-weight: 560; text-decoration: none; }
+.settings-nav__link:hover { background: var(--paper); }
+.settings-nav__link.is-active { background: var(--paper); box-shadow: 0 1px 3px rgba(41, 41, 35, .08); color: var(--action); }
+.settings-nav__link .badge { flex: none; font-size: 9px; padding: 1px 5px; }
+.settings-content { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.settings-back { align-self: flex-start; color: var(--muted); font-size: 11px; text-decoration: none; }
+.settings-back:hover { color: var(--ink); text-decoration: underline; }
+.settings-context { display: flex; flex-wrap: wrap; gap: 6px 16px; padding: 9px 12px; border: 1px solid var(--border); border-radius: var(--radius-control); background: var(--paper); color: var(--muted); font-size: 10px; }
+.settings-context strong { color: var(--ink); font-weight: 600; }
+.settings-issues { padding: 11px 13px; border: 1px solid var(--amber); border-radius: var(--radius-control); background: var(--amber-soft); color: var(--warning); font-size: 11px; }
+.settings-issues strong { display: block; margin-bottom: 4px; }
+.settings-issues ul { margin: 0; padding-left: 18px; }
+.settings-section { padding: 16px; border: 1px solid var(--border); border-radius: var(--radius-surface); background: var(--paper); }
+.settings-section__header { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; padding-bottom: 11px; border-bottom: 1px solid var(--border); }
+.settings-section__header h2 { margin: 0; font-family: var(--font-display); font-size: 14px; font-weight: 650; }
+.settings-section__header p { margin: 4px 0 0; color: var(--muted); font-size: 10px; line-height: 1.5; }
+.settings-group { padding-top: 13px; }
+.settings-group > h3, .settings-group--advanced > summary { margin: 0 0 3px; font-size: 11px; font-weight: 650; }
+.settings-group--advanced > summary { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; cursor: pointer; min-height: 28px; }
+.settings-group--advanced > summary span { color: var(--muted); font-size: 9px; font-weight: 500; }
+.settings-group__description { margin: 0 0 9px; color: var(--muted); font-size: 10px; line-height: 1.5; }
+.settings-group__fields { display: flex; flex-direction: column; gap: 2px; }
+.settings-group__actions { display: flex; flex-wrap: wrap; gap: 8px; padding-top: 9px; }
+.setting-field { display: grid; grid-template-columns: minmax(0, 1fr) minmax(180px, 320px); gap: 4px 18px; padding: 11px 0; border-top: 1px solid var(--border); }
+.setting-field:first-child { border-top: 0; }
+.settings-group__fields > .setting-field:first-child { border-top: 0; }
+.setting-field__header { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; min-width: 0; }
+.setting-field__label { color: var(--ink); font-size: 11px; font-weight: 620; }
+.setting-field__required { color: var(--danger); }
+.setting-field__meta { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 5px; }
+.setting-field__meta .badge { font-size: 9px; padding: 1px 6px; }
+.setting-field__description { grid-column: 1; margin: 0; color: var(--muted); font-size: 10px; line-height: 1.5; }
+.setting-field__control { grid-column: 2; grid-row: 1 / span 3; align-self: center; min-width: 0; }
+.setting-field__control input:not([type="checkbox"]):not([type="radio"]):not([type="file"]), .setting-field__control textarea, .setting-field__control select { width: 100%; max-width: 100%; min-height: 34px; padding: 6px 9px; border: 1px solid var(--border); border-radius: var(--radius-control); background: var(--canvas); color: var(--ink); font-family: var(--font-interface); font-size: 11px; }
+.setting-field__control textarea { min-height: 70px; resize: vertical; }
+.setting-field__control input[aria-invalid="true"], .setting-field__control select[aria-invalid="true"] { border-color: var(--danger); }
+.setting-field__readonly { display: inline-block; padding: 7px 9px; border-radius: var(--radius-control); background: var(--canvas); color: var(--muted); font-size: 10px; }
+.setting-field__help, .setting-field__warning, .setting-field__dependency { grid-column: 1 / -1; margin: 2px 0 0; font-size: 10px; line-height: 1.5; }
+.setting-field__help, .setting-field__dependency { color: var(--muted); }
+.setting-field__warning { color: var(--warning); }
+.settings-footer { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; padding-bottom: 8px; }
+.settings-footer .muted { font-size: 10px; }
+
+@media (max-width: 960px) {
+  .settings-layout { grid-template-columns: minmax(0, 1fr); }
+  .settings-nav { position: static; flex-direction: row; flex-wrap: wrap; gap: 6px; }
+  .settings-nav__title { width: 100%; margin: 0 0 2px; }
+  .settings-nav__link { flex: 0 1 auto; min-height: 44px; }
+}
+@media (max-width: 600px) {
+  .settings-actions .button { min-height: 44px; }
+  .settings-actions__simulate { min-height: 44px; }
+  .setting-field { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+  .setting-field__control { grid-column: 1; grid-row: auto; }
+  .setting-field__control input:not([type="checkbox"]):not([type="radio"]):not([type="file"]), .setting-field__control textarea, .setting-field__control select { min-height: 44px; }
+  .setting-field__header .button { min-height: 44px; }
+  .settings-section { padding: 13px 12px; }
+}

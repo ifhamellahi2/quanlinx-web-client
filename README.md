@@ -46,7 +46,8 @@ The three company configurations are demonstration presets: wholesale distributi
 - `src/components/ui/` — accessible primitives and interaction patterns.
 - `src/layouts/` and `src/pages/` — responsive shell, business dashboard, Component Lab, Application Center and demonstration routes.
 - `src/applications/` — validated application metadata, dependency resolution, persisted mock lifecycle state, shared catalog UI, and the single application catalog provider.
-- `src/providers/contracts.ts` — typed contracts for authentication, sessions, users, companies, applications, nested navigation, workspace configurations, dashboard data, search, models, fields, records, views, actions, settings, permissions, notifications, and contacts.
+- `src/settings/` — validated settings metadata, structured dependencies, scope-isolated versioned mock persistence, the settings provider, and the shared metadata-driven Settings Center renderer.
+- `src/providers/contracts.ts` — typed contracts for authentication, sessions, users, companies, applications, nested navigation, workspace configurations, dashboard data, search, models, fields, records, views, actions, settings, settings center, permissions, notifications, and contacts.
 - `src/providers/mock/` — in-memory demo provider. No live Odoo provider is included in this phase.
 - `src/features/auth/` — authentication session state, restoration, challenge state, and sign-out handling.
 - `src/features/workspace/` — current company and demonstration configuration context.
@@ -58,6 +59,6 @@ The three company configurations are demonstration presets: wholesale distributi
 - `src/engine/filters/`, `src/engine/conditions.ts`, and `src/engine/format.ts` — structured filters/conditions and consistent PKR numeric formatting.
 - `src/types/` — provider and domain metadata types.
 
-Phase 04 documentation, validation results, and screenshot index are in `docs/phase-04.md`; desktop and mobile captures are in `screenshots/phase-04-review-20261130/`. Phase 05's field/widget library is documented in `docs/phase-05.md` with captures in `screenshots/phase-05-review-20261130/`. Phase 06's Application Center is documented in `docs/phase-06.md` with captures in `screenshots/phase-06-review-20261130/`.
+Phase 04 documentation, validation results, and screenshot index are in `docs/phase-04.md`; desktop and mobile captures are in `screenshots/phase-04-review-20261130/`. Phase 05's field/widget library is documented in `docs/phase-05.md` with captures in `screenshots/phase-05-review-20261130/`. Phase 06's Application Center is documented in `docs/phase-06.md` with captures in `screenshots/phase-06-review-20261130/`. Phase 07's Settings Center is documented in `docs/phase-07.md` with captures in `screenshots/phase-07-review-20261130/`.
 
 Odoo remains the future authority for business rules, permissions, validation, aggregation, and workflow execution. The mock view engine does not call Odoo endpoints or claim backend compatibility. The current directory did not contain the described pilot repository, its logo, or the Spectrum guidelines PDF, so none were imported or altered.

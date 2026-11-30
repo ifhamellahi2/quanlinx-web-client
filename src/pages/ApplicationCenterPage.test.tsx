@@ -106,24 +106,25 @@ describe("Application detail and configuration", () => {
     expect(screen.getByRole("button", { name: /Update to 2.4.0/ })).toBeInTheDocument();
   });
 
-  it("shows a configuration preview for installed applications", async () => {
+  it("shows metadata-driven configuration for installed applications", async () => {
     renderApp("/apps/sales/configure");
-    expect(await screen.findByRole("heading", { name: "Configure Sales" })).toBeInTheDocument();
+    expect(await screen.findByRole("heading", { name: "Sales configuration" })).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: "Quotations" })).toBeInTheDocument();
-    expect(screen.getByRole("heading", { name: "Discounts" })).toBeInTheDocument();
-    expect(screen.getByText("Preview only")).toBeInTheDocument();
+    expect(screen.getByText("Quotation validity")).toBeInTheDocument();
+    expect(screen.getByText("Allow discounts")).toBeInTheDocument();
+    expect(screen.queryByText(/Detailed settings previews are planned/)).not.toBeInTheDocument();
   });
 
-  it("blocks configuration preview for unavailable applications", async () => {
+  it("blocks configuration for uninstalled applications", async () => {
     renderApp("/apps/crm/configure");
     expect(await screen.findByText("Application not installed")).toBeInTheDocument();
+    expect(screen.queryByText("Require purchase approvals")).not.toBeInTheDocument();
   });
 
-  it("keeps configuration access without a detailed preview for other installed applications", async () => {
+  it("renders settings for other installed applications without a preview notice", async () => {
     renderApp("/apps/purchase/configure");
-    expect(await screen.findByRole("heading", { name: "Configure Purchases" })).toBeInTheDocument();
-    expect(screen.getByText("Configuration access")).toBeInTheDocument();
-    expect(screen.getByText(/Detailed settings previews are planned/)).toBeInTheDocument();
-    expect(screen.queryByRole("heading", { name: "Purchase terms" })).not.toBeInTheDocument();
+    expect(await screen.findByRole("heading", { name: "Purchases configuration" })).toBeInTheDocument();
+    expect(screen.getByText("Require purchase approvals")).toBeInTheDocument();
+    expect(screen.queryByText(/Detailed settings previews are planned/)).not.toBeInTheDocument();
   });
 });

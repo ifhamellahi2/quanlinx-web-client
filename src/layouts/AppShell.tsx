@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState, type ReactNode, type KeyboardEvent as ReactKeyboardEvent } from "react";
+import { useEffect, useMemo, useState, type ReactNode, type KeyboardEvent as ReactKeyboardEvent, type MouseEvent as ReactMouseEvent } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import * as Dialog from "@radix-ui/react-dialog";
 import * as DropdownMenu from "@radix-ui/react-dropdown-menu";
@@ -24,6 +24,7 @@ import type { SearchResult } from "../providers/contracts";
 import type { NavigationApplication, NavigationItem } from "../types/domain";
 import { useWorkspace } from "../features/workspace/WorkspaceProvider";
 import { applicationNavIcons } from "../applications/icons";
+import { useSettingsDraft } from "../settings/SettingsDraftContext";
 
 const appIcons: Record<string, IconSvgElement> = {
   dashboard: Home01Icon,
@@ -33,7 +34,7 @@ const appIcons: Record<string, IconSvgElement> = {
   ...applicationNavIcons,
 };
 
-const categoryOrder = ["Applications", "Customers", "Products", "Documents", "Transactions", "Actions"];
+const categoryOrder = ["Applications", "Customers", "Products", "Documents", "Transactions", "Actions", "Settings"];
 
 function isActivePath(pathname: string, path?: string) {
   return Boolean(path && (pathname === path || (path !== "/" && pathname.startsWith(`${path}/`))));
@@ -288,11 +289,19 @@ export function AppShell() {
   const navigate = useNavigate();
   const location = useLocation();
   const { companyId, activeCompany, configuration, companies, configurations, setCompanyId } = useWorkspace();
+  const { dirty, guard } = useSettingsDraft();
   const [searchOpen, setSearchOpen] = useState(false);
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
   const [mobileMoreOpen, setMobileMoreOpen] = useState(false);
   const { data: user } = useQuery({ queryKey: ["current-user"], queryFn: () => providers.users.getCurrentUser() });
   const { data: settings } = useQuery({ queryKey: ["settings"], queryFn: () => providers.settings.getSettings() });
+
+  function guardedMobileLink(event: ReactMouseEvent<HTMLAnchorElement>, path: string) {
+    setMobileMoreOpen(false);
+    if (!dirty) return;
+    event.preventDefault();
+    guard(() => navigate(path));
+  }
   const { data: navigation = [] } = useQuery({
     queryKey: ["navigation", companyId, user?.role],
     queryFn: () => providers.navigation.getForCompany(companyId, user?.role ?? ""),
@@ -309,7 +318,8 @@ export function AppShell() {
     if (location.pathname.startsWith("/contacts/")) return "Contact details";
     if (location.pathname.startsWith("/contacts")) return "Contacts";
     if (location.pathname === "/apps") return "Application Center";
-    if (location.pathname === "/settings") return "Workspace settings";
+    if (location.pathname.startsWith("/settings")) return "Settings Center";
+    if (location.pathname.endsWith("/configure")) return "Application configuration";
     const leaf = navigation.flatMap((application) => application.items.flatMap((item) => [item, ...(item.children ?? [])]))
       .find((item) => item.path === location.pathname);
     return leaf?.label ?? "Workspace";
@@ -373,7 +383,7 @@ export function AppShell() {
                   <DropdownMenu.Item
                     className="menu-item"
                     key={company.id}
-                    onSelect={() => setCompanyId(company.id)}
+                    onSelect={() => guard(() => setCompanyId(company.id))}
                   >
                     <span><strong>{company.name}</strong><small>{company.location}{configName ? ` · ${configName}` : ""}</small></span>
                     {company.id === companyId && <span className="menu-item__check">Current</span>}
@@ -404,10 +414,10 @@ export function AppShell() {
                 <DropdownMenu.Label className="menu-content__heading">Profile & workspace</DropdownMenu.Label>
                 <DropdownMenu.Item className="menu-item" onSelect={() => showToast(user?.name ?? "Profile", user?.email ?? "Profile details are loading.")}>Profile details</DropdownMenu.Item>
                 <DropdownMenu.Item className="menu-item" onSelect={() => showToast("Workspace preferences", `${settings?.locale ?? "en-PK"} · ${settings?.timezone ?? "Asia/Karachi"} · ${settings?.currency ?? "PKR"}`)}>Workspace preferences</DropdownMenu.Item>
-                <DropdownMenu.Item className="menu-item" onSelect={() => navigate("/settings")}>Settings</DropdownMenu.Item>
-                <DropdownMenu.Item className="menu-item" onSelect={() => navigate("/apps")}>Application Center</DropdownMenu.Item>
+                <DropdownMenu.Item className="menu-item" onSelect={() => guard(() => navigate("/settings"))}>Settings</DropdownMenu.Item>
+                <DropdownMenu.Item className="menu-item" onSelect={() => guard(() => navigate("/apps"))}>Application Center</DropdownMenu.Item>
                 <DropdownMenu.Separator className="menu-separator" />
-                <DropdownMenu.Item className="menu-item" onSelect={() => navigate("/auth/sign-out")}>Sign out</DropdownMenu.Item>
+                <DropdownMenu.Item className="menu-item" onSelect={() => guard(() => navigate("/auth/sign-out"))}>Sign out</DropdownMenu.Item>
               </DropdownMenu.Content>
             </DropdownMenu.Portal>
           </DropdownMenu.Root>
@@ -494,7 +504,7 @@ export function AppShell() {
               </div>
               <div className="mobile-workspace-menu__companies">
                 {companies.map((company) => (
-                  <button type="button" key={company.id} aria-pressed={company.id === companyId} onClick={() => setCompanyId(company.id)}>
+                  <button type="button" key={company.id} aria-pressed={company.id === companyId} onClick={() => guard(() => setCompanyId(company.id))}>
                     <span>{company.name}</span>{company.id === companyId && <Badge tone="sage">Current</Badge>}
                   </button>
                 ))}
@@ -503,11 +513,12 @@ export function AppShell() {
                 {navigation.filter((application) => !["dashboard", "contacts", "app-center"].includes(application.id) && application.enabled).map((application) => {
                   const item = application.items.flatMap((navItem) => navItem.children ?? [navItem]).find((navItem) => navItem.enabled && navItem.path);
                   return item?.path
-                    ? <Link key={application.id} to={item.path} onClick={() => setMobileMoreOpen(false)}>{application.name}</Link>
+                    ? <Link key={application.id} to={item.path} onClick={(event) => guardedMobileLink(event, item.path!)}>{application.name}</Link>
                     : null;
                 })}
-                <Link to="/dev/component-lab" onClick={() => setMobileMoreOpen(false)}>Component Lab</Link>
-                <Link to="/auth/sign-out" onClick={() => setMobileMoreOpen(false)}>Sign out</Link>
+                <Link to="/settings" onClick={(event) => guardedMobileLink(event, "/settings")}>Settings</Link>
+                <Link to="/dev/component-lab" onClick={(event) => guardedMobileLink(event, "/dev/component-lab")}>Component Lab</Link>
+                <Link to="/auth/sign-out" onClick={(event) => guardedMobileLink(event, "/auth/sign-out")}>Sign out</Link>
               </div>
             </Popover.Content>
           </Popover.Portal>
