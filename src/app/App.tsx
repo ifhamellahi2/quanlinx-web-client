@@ -13,6 +13,7 @@ import type { ReactNode } from "react";
 import { SpecializedRouteFromLocation } from "../specialized/SpecializedRoute";
 
 const ComponentLabPage = lazy(() => import("../pages/ComponentLabPage").then((module) => ({ default: module.ComponentLabPage })));
+const SpectrumV2Page = lazy(() => import("../pages/SpectrumV2Page").then((module) => ({ default: module.SpectrumV2Page })));
 const ContactFormPage = lazy(() => import("../pages/ContactFormPage").then((module) => ({ default: module.ContactFormPage })));
 const ContactsPage = lazy(() => import("../pages/ContactsPage").then((module) => ({ default: module.ContactsPage })));
 const NotFoundPage = lazy(() => import("../pages/NotFoundPage").then((module) => ({ default: module.NotFoundPage })));
@@ -64,6 +65,7 @@ export function App() {
           <Suspense fallback={<div className="route-loading" aria-label="Loading page"><Skeleton className="route-loading__title" /><Skeleton className="route-loading__body" /></div>}>
             <Routes>
               <Route path="/auth/*" element={<AuthPage />} />
+              <Route path="/dev/spectrum-v2" element={<ProtectedRoute><SpectrumV2Page /></ProtectedRoute>} />
               <Route
                 element={
                   <ProtectedRoute>

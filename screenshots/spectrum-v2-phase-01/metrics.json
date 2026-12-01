@@ -1,0 +1,952 @@
+[
+  {
+    "label": "1440x900-foundations",
+    "file": "E:\\quanlinx-code\\New folder\\screenshots\\spectrum-v2-phase-01\\1440x900-foundations.png",
+    "metrics": {
+      "viewport": {
+        "innerWidth": 1440,
+        "innerHeight": 900,
+        "devicePixelRatio": 1
+      },
+      "fonts": {
+        "inter": true,
+        "spaceGrotesk": true
+      },
+      "computed": {
+        "h1": {
+          "fontFamily": "\"Space Grotesk Variable\", \"Space Grotesk\", sans-serif",
+          "fontSize": "28px",
+          "lineHeight": "36px"
+        },
+        "body": {
+          "fontFamily": "\"Inter Variable\", Inter, sans-serif",
+          "fontSize": "14px",
+          "lineHeight": "20px"
+        },
+        "button": null,
+        "input": null,
+        "tableCell": null
+      },
+      "dimensions": {
+        "header": {
+          "width": 1440,
+          "height": 56
+        },
+        "search": {
+          "width": 200,
+          "height": 34
+        },
+        "sidebarExpanded": null,
+        "sidebarCollapsed": null,
+        "navRow": null,
+        "button": null,
+        "input": null,
+        "tableComfortable": null,
+        "tableCompact": null,
+        "workspacePaddingLeft": "24px"
+      },
+      "contrast": {
+        "bodyOnCanvas": 13.2,
+        "secondaryOnPaper": 4.52,
+        "primaryButton": null,
+        "successStatus": null,
+        "dangerStatus": null
+      },
+      "horizontalOverflow": 0,
+      "clipped": []
+    }
+  },
+  {
+    "label": "1440x900-components",
+    "file": "E:\\quanlinx-code\\New folder\\screenshots\\spectrum-v2-phase-01\\1440x900-components.png",
+    "metrics": {
+      "viewport": {
+        "innerWidth": 1440,
+        "innerHeight": 900,
+        "devicePixelRatio": 1
+      },
+      "fonts": {
+        "inter": true,
+        "spaceGrotesk": true
+      },
+      "computed": {
+        "h1": {
+          "fontFamily": "\"Space Grotesk Variable\", \"Space Grotesk\", sans-serif",
+          "fontSize": "28px",
+          "lineHeight": "36px"
+        },
+        "body": {
+          "fontFamily": "\"Inter Variable\", Inter, sans-serif",
+          "fontSize": "14px",
+          "lineHeight": "20px"
+        },
+        "button": {
+          "fontFamily": "\"Inter Variable\", Inter, sans-serif",
+          "fontSize": "13px",
+          "lineHeight": "18px"
+        },
+        "input": {
+          "fontFamily": "\"Inter Variable\", Inter, sans-serif",
+          "fontSize": "13px",
+          "lineHeight": "18px"
+        },
+        "tableCell": {
+          "fontFamily": "\"Inter Variable\", Inter, sans-serif",
+          "fontSize": "13px",
+          "lineHeight": "18px"
+        }
+      },
+      "dimensions": {
+        "header": {
+          "width": 1440,
+          "height": 56
+        },
+        "search": {
+          "width": 200,
+          "height": 34
+        },
+        "sidebarExpanded": null,
+        "sidebarCollapsed": null,
+        "navRow": null,
+        "button": {
+          "width": 114,
+          "height": 36
+        },
+        "input": {
+          "width": 671,
+          "height": 38
+        },
+        "tableComfortable": {
+          "width": 671,
+          "height": 56
+        },
+        "tableCompact": {
+          "width": 671,
+          "height": 40
+        },
+        "workspacePaddingLeft": "24px"
+      },
+      "contrast": {
+        "bodyOnCanvas": 13.2,
+        "secondaryOnPaper": 4.52,
+        "primaryButton": 12.42,
+        "successStatus": 4.51,
+        "dangerStatus": 4.8
+      },
+      "horizontalOverflow": 0,
+      "clipped": []
+    }
+  },
+  {
+    "label": "1440x900-shell",
+    "file": "E:\\quanlinx-code\\New folder\\screenshots\\spectrum-v2-phase-01\\1440x900-shell.png",
+    "metrics": {
+      "viewport": {
+        "innerWidth": 1440,
+        "innerHeight": 900,
+        "devicePixelRatio": 1
+      },
+      "fonts": {
+        "inter": true,
+        "spaceGrotesk": true
+      },
+      "computed": {
+        "h1": {
+          "fontFamily": "\"Space Grotesk Variable\", \"Space Grotesk\", sans-serif",
+          "fontSize": "28px",
+          "lineHeight": "36px"
+        },
+        "body": {
+          "fontFamily": "\"Inter Variable\", Inter, sans-serif",
+          "fontSize": "14px",
+          "lineHeight": "20px"
+        },
+        "button": null,
+        "input": null,
+        "tableCell": null
+      },
+      "dimensions": {
+        "header": {
+          "width": 1440,
+          "height": 56
+        },
+        "search": {
+          "width": 200,
+          "height": 34
+        },
+        "sidebarExpanded": {
+          "width": 240,
+          "height": 420
+        },
+        "sidebarCollapsed": {
+          "width": 64,
+          "height": 420
+        },
+        "navRow": {
+          "width": 223,
+          "height": 36
+        },
+        "button": null,
+        "input": null,
+        "tableComfortable": null,
+        "tableCompact": null,
+        "workspacePaddingLeft": "24px"
+      },
+      "contrast": {
+        "bodyOnCanvas": 13.2,
+        "secondaryOnPaper": 4.52,
+        "primaryButton": null,
+        "successStatus": null,
+        "dangerStatus": null
+      },
+      "horizontalOverflow": 0,
+      "clipped": []
+    }
+  },
+  {
+    "label": "1440x900-settings",
+    "file": "E:\\quanlinx-code\\New folder\\screenshots\\spectrum-v2-phase-01\\1440x900-settings.png",
+    "metrics": {
+      "viewport": {
+        "innerWidth": 1440,
+        "innerHeight": 900,
+        "devicePixelRatio": 1
+      },
+      "fonts": {
+        "inter": true,
+        "spaceGrotesk": true
+      },
+      "computed": {
+        "h1": {
+          "fontFamily": "\"Space Grotesk Variable\", \"Space Grotesk\", sans-serif",
+          "fontSize": "28px",
+          "lineHeight": "36px"
+        },
+        "body": {
+          "fontFamily": "\"Inter Variable\", Inter, sans-serif",
+          "fontSize": "14px",
+          "lineHeight": "20px"
+        },
+        "button": null,
+        "input": {
+          "fontFamily": "\"Inter Variable\", Inter, sans-serif",
+          "fontSize": "13px",
+          "lineHeight": "18px"
+        },
+        "tableCell": null
+      },
+      "dimensions": {
+        "header": {
+          "width": 1440,
+          "height": 56
+        },
+        "search": {
+          "width": 200,
+          "height": 34
+        },
+        "sidebarExpanded": null,
+        "sidebarCollapsed": null,
+        "navRow": null,
+        "button": null,
+        "input": {
+          "width": 197,
+          "height": 38
+        },
+        "tableComfortable": null,
+        "tableCompact": null,
+        "workspacePaddingLeft": "24px"
+      },
+      "contrast": {
+        "bodyOnCanvas": 13.2,
+        "secondaryOnPaper": 4.52,
+        "primaryButton": null,
+        "successStatus": null,
+        "dangerStatus": null
+      },
+      "horizontalOverflow": 0,
+      "clipped": []
+    }
+  },
+  {
+    "label": "1440x900-access",
+    "file": "E:\\quanlinx-code\\New folder\\screenshots\\spectrum-v2-phase-01\\1440x900-access.png",
+    "metrics": {
+      "viewport": {
+        "innerWidth": 1440,
+        "innerHeight": 900,
+        "devicePixelRatio": 1
+      },
+      "fonts": {
+        "inter": true,
+        "spaceGrotesk": true
+      },
+      "computed": {
+        "h1": {
+          "fontFamily": "\"Space Grotesk Variable\", \"Space Grotesk\", sans-serif",
+          "fontSize": "28px",
+          "lineHeight": "36px"
+        },
+        "body": {
+          "fontFamily": "\"Inter Variable\", Inter, sans-serif",
+          "fontSize": "14px",
+          "lineHeight": "20px"
+        },
+        "button": null,
+        "input": null,
+        "tableCell": {
+          "fontFamily": "\"Inter Variable\", Inter, sans-serif",
+          "fontSize": "13px",
+          "lineHeight": "18px"
+        }
+      },
+      "dimensions": {
+        "header": {
+          "width": 1440,
+          "height": 56
+        },
+        "search": {
+          "width": 200,
+          "height": 34
+        },
+        "sidebarExpanded": null,
+        "sidebarCollapsed": null,
+        "navRow": null,
+        "button": null,
+        "input": null,
+        "tableComfortable": null,
+        "tableCompact": {
+          "width": 1358,
+          "height": 40
+        },
+        "workspacePaddingLeft": "24px"
+      },
+      "contrast": {
+        "bodyOnCanvas": 13.2,
+        "secondaryOnPaper": 4.52,
+        "primaryButton": null,
+        "successStatus": null,
+        "dangerStatus": null
+      },
+      "horizontalOverflow": 0,
+      "clipped": []
+    }
+  },
+  {
+    "label": "1280x800-foundations",
+    "file": "E:\\quanlinx-code\\New folder\\screenshots\\spectrum-v2-phase-01\\1280x800-foundations.png",
+    "metrics": {
+      "viewport": {
+        "innerWidth": 1280,
+        "innerHeight": 800,
+        "devicePixelRatio": 1
+      },
+      "fonts": {
+        "inter": true,
+        "spaceGrotesk": true
+      },
+      "computed": {
+        "h1": {
+          "fontFamily": "\"Space Grotesk Variable\", \"Space Grotesk\", sans-serif",
+          "fontSize": "28px",
+          "lineHeight": "36px"
+        },
+        "body": {
+          "fontFamily": "\"Inter Variable\", Inter, sans-serif",
+          "fontSize": "14px",
+          "lineHeight": "20px"
+        },
+        "button": null,
+        "input": null,
+        "tableCell": null
+      },
+      "dimensions": {
+        "header": {
+          "width": 1280,
+          "height": 56
+        },
+        "search": {
+          "width": 200,
+          "height": 34
+        },
+        "sidebarExpanded": null,
+        "sidebarCollapsed": null,
+        "navRow": null,
+        "button": null,
+        "input": null,
+        "tableComfortable": null,
+        "tableCompact": null,
+        "workspacePaddingLeft": "24px"
+      },
+      "contrast": {
+        "bodyOnCanvas": 13.2,
+        "secondaryOnPaper": 4.52,
+        "primaryButton": null,
+        "successStatus": null,
+        "dangerStatus": null
+      },
+      "horizontalOverflow": 0,
+      "clipped": []
+    }
+  },
+  {
+    "label": "1280x800-components",
+    "file": "E:\\quanlinx-code\\New folder\\screenshots\\spectrum-v2-phase-01\\1280x800-components.png",
+    "metrics": {
+      "viewport": {
+        "innerWidth": 1280,
+        "innerHeight": 800,
+        "devicePixelRatio": 1
+      },
+      "fonts": {
+        "inter": true,
+        "spaceGrotesk": true
+      },
+      "computed": {
+        "h1": {
+          "fontFamily": "\"Space Grotesk Variable\", \"Space Grotesk\", sans-serif",
+          "fontSize": "28px",
+          "lineHeight": "36px"
+        },
+        "body": {
+          "fontFamily": "\"Inter Variable\", Inter, sans-serif",
+          "fontSize": "14px",
+          "lineHeight": "20px"
+        },
+        "button": {
+          "fontFamily": "\"Inter Variable\", Inter, sans-serif",
+          "fontSize": "13px",
+          "lineHeight": "18px"
+        },
+        "input": {
+          "fontFamily": "\"Inter Variable\", Inter, sans-serif",
+          "fontSize": "13px",
+          "lineHeight": "18px"
+        },
+        "tableCell": {
+          "fontFamily": "\"Inter Variable\", Inter, sans-serif",
+          "fontSize": "13px",
+          "lineHeight": "18px"
+        }
+      },
+      "dimensions": {
+        "header": {
+          "width": 1280,
+          "height": 56
+        },
+        "search": {
+          "width": 200,
+          "height": 34
+        },
+        "sidebarExpanded": null,
+        "sidebarCollapsed": null,
+        "navRow": null,
+        "button": {
+          "width": 114,
+          "height": 36
+        },
+        "input": {
+          "width": 591,
+          "height": 38
+        },
+        "tableComfortable": {
+          "width": 591,
+          "height": 56
+        },
+        "tableCompact": {
+          "width": 591,
+          "height": 40
+        },
+        "workspacePaddingLeft": "24px"
+      },
+      "contrast": {
+        "bodyOnCanvas": 13.2,
+        "secondaryOnPaper": 4.52,
+        "primaryButton": 12.42,
+        "successStatus": 4.51,
+        "dangerStatus": 4.8
+      },
+      "horizontalOverflow": 0,
+      "clipped": []
+    }
+  },
+  {
+    "label": "768x1024-foundations",
+    "file": "E:\\quanlinx-code\\New folder\\screenshots\\spectrum-v2-phase-01\\768x1024-foundations.png",
+    "metrics": {
+      "viewport": {
+        "innerWidth": 768,
+        "innerHeight": 1024,
+        "devicePixelRatio": 1
+      },
+      "fonts": {
+        "inter": true,
+        "spaceGrotesk": true
+      },
+      "computed": {
+        "h1": {
+          "fontFamily": "\"Space Grotesk Variable\", \"Space Grotesk\", sans-serif",
+          "fontSize": "28px",
+          "lineHeight": "36px"
+        },
+        "body": {
+          "fontFamily": "\"Inter Variable\", Inter, sans-serif",
+          "fontSize": "14px",
+          "lineHeight": "20px"
+        },
+        "button": null,
+        "input": null,
+        "tableCell": null
+      },
+      "dimensions": {
+        "header": {
+          "width": 768,
+          "height": 56
+        },
+        "search": {
+          "width": 200,
+          "height": 34
+        },
+        "sidebarExpanded": null,
+        "sidebarCollapsed": null,
+        "navRow": null,
+        "button": null,
+        "input": null,
+        "tableComfortable": null,
+        "tableCompact": null,
+        "workspacePaddingLeft": "24px"
+      },
+      "contrast": {
+        "bodyOnCanvas": 13.2,
+        "secondaryOnPaper": 4.52,
+        "primaryButton": null,
+        "successStatus": null,
+        "dangerStatus": null
+      },
+      "horizontalOverflow": 0,
+      "clipped": []
+    }
+  },
+  {
+    "label": "768x1024-components",
+    "file": "E:\\quanlinx-code\\New folder\\screenshots\\spectrum-v2-phase-01\\768x1024-components.png",
+    "metrics": {
+      "viewport": {
+        "innerWidth": 768,
+        "innerHeight": 1024,
+        "devicePixelRatio": 1
+      },
+      "fonts": {
+        "inter": true,
+        "spaceGrotesk": true
+      },
+      "computed": {
+        "h1": {
+          "fontFamily": "\"Space Grotesk Variable\", \"Space Grotesk\", sans-serif",
+          "fontSize": "28px",
+          "lineHeight": "36px"
+        },
+        "body": {
+          "fontFamily": "\"Inter Variable\", Inter, sans-serif",
+          "fontSize": "14px",
+          "lineHeight": "20px"
+        },
+        "button": {
+          "fontFamily": "\"Inter Variable\", Inter, sans-serif",
+          "fontSize": "13px",
+          "lineHeight": "18px"
+        },
+        "input": {
+          "fontFamily": "\"Inter Variable\", Inter, sans-serif",
+          "fontSize": "13px",
+          "lineHeight": "18px"
+        },
+        "tableCell": {
+          "fontFamily": "\"Inter Variable\", Inter, sans-serif",
+          "fontSize": "13px",
+          "lineHeight": "18px"
+        }
+      },
+      "dimensions": {
+        "header": {
+          "width": 768,
+          "height": 56
+        },
+        "search": {
+          "width": 200,
+          "height": 34
+        },
+        "sidebarExpanded": null,
+        "sidebarCollapsed": null,
+        "navRow": null,
+        "button": {
+          "width": 114,
+          "height": 36
+        },
+        "input": {
+          "width": 335,
+          "height": 38
+        },
+        "tableComfortable": {
+          "width": 520,
+          "height": 56
+        },
+        "tableCompact": {
+          "width": 520,
+          "height": 40
+        },
+        "workspacePaddingLeft": "24px"
+      },
+      "contrast": {
+        "bodyOnCanvas": 13.2,
+        "secondaryOnPaper": 4.52,
+        "primaryButton": 12.42,
+        "successStatus": 4.51,
+        "dangerStatus": 4.8
+      },
+      "horizontalOverflow": 0,
+      "clipped": []
+    }
+  },
+  {
+    "label": "390x844-foundations",
+    "file": "E:\\quanlinx-code\\New folder\\screenshots\\spectrum-v2-phase-01\\390x844-foundations.png",
+    "metrics": {
+      "viewport": {
+        "innerWidth": 390,
+        "innerHeight": 844,
+        "devicePixelRatio": 1
+      },
+      "fonts": {
+        "inter": true,
+        "spaceGrotesk": true
+      },
+      "computed": {
+        "h1": {
+          "fontFamily": "\"Space Grotesk Variable\", \"Space Grotesk\", sans-serif",
+          "fontSize": "24px",
+          "lineHeight": "32px"
+        },
+        "body": {
+          "fontFamily": "\"Inter Variable\", Inter, sans-serif",
+          "fontSize": "14px",
+          "lineHeight": "20px"
+        },
+        "button": null,
+        "input": null,
+        "tableCell": null
+      },
+      "dimensions": {
+        "header": {
+          "width": 390,
+          "height": 56
+        },
+        "search": {
+          "width": 44,
+          "height": 44
+        },
+        "sidebarExpanded": null,
+        "sidebarCollapsed": null,
+        "navRow": null,
+        "button": null,
+        "input": null,
+        "tableComfortable": null,
+        "tableCompact": null,
+        "workspacePaddingLeft": "16px"
+      },
+      "contrast": {
+        "bodyOnCanvas": 13.2,
+        "secondaryOnPaper": 4.52,
+        "primaryButton": null,
+        "successStatus": null,
+        "dangerStatus": null
+      },
+      "horizontalOverflow": 0,
+      "clipped": []
+    }
+  },
+  {
+    "label": "390x844-components",
+    "file": "E:\\quanlinx-code\\New folder\\screenshots\\spectrum-v2-phase-01\\390x844-components.png",
+    "metrics": {
+      "viewport": {
+        "innerWidth": 390,
+        "innerHeight": 844,
+        "devicePixelRatio": 1
+      },
+      "fonts": {
+        "inter": true,
+        "spaceGrotesk": true
+      },
+      "computed": {
+        "h1": {
+          "fontFamily": "\"Space Grotesk Variable\", \"Space Grotesk\", sans-serif",
+          "fontSize": "24px",
+          "lineHeight": "32px"
+        },
+        "body": {
+          "fontFamily": "\"Inter Variable\", Inter, sans-serif",
+          "fontSize": "14px",
+          "lineHeight": "20px"
+        },
+        "button": {
+          "fontFamily": "\"Inter Variable\", Inter, sans-serif",
+          "fontSize": "13px",
+          "lineHeight": "18px"
+        },
+        "input": {
+          "fontFamily": "\"Inter Variable\", Inter, sans-serif",
+          "fontSize": "13px",
+          "lineHeight": "18px"
+        },
+        "tableCell": {
+          "fontFamily": "\"Inter Variable\", Inter, sans-serif",
+          "fontSize": "13px",
+          "lineHeight": "18px"
+        }
+      },
+      "dimensions": {
+        "header": {
+          "width": 390,
+          "height": 56
+        },
+        "search": {
+          "width": 44,
+          "height": 44
+        },
+        "sidebarExpanded": null,
+        "sidebarCollapsed": null,
+        "navRow": null,
+        "button": {
+          "width": 114,
+          "height": 44
+        },
+        "input": {
+          "width": 332,
+          "height": 44
+        },
+        "tableComfortable": {
+          "width": 520,
+          "height": 56
+        },
+        "tableCompact": {
+          "width": 520,
+          "height": 40
+        },
+        "workspacePaddingLeft": "16px"
+      },
+      "contrast": {
+        "bodyOnCanvas": 13.2,
+        "secondaryOnPaper": 4.52,
+        "primaryButton": 12.42,
+        "successStatus": 4.51,
+        "dangerStatus": 4.8
+      },
+      "horizontalOverflow": 0,
+      "clipped": []
+    }
+  },
+  {
+    "label": "390x844-shell",
+    "file": "E:\\quanlinx-code\\New folder\\screenshots\\spectrum-v2-phase-01\\390x844-shell.png",
+    "metrics": {
+      "viewport": {
+        "innerWidth": 390,
+        "innerHeight": 844,
+        "devicePixelRatio": 1
+      },
+      "fonts": {
+        "inter": true,
+        "spaceGrotesk": true
+      },
+      "computed": {
+        "h1": {
+          "fontFamily": "\"Space Grotesk Variable\", \"Space Grotesk\", sans-serif",
+          "fontSize": "24px",
+          "lineHeight": "32px"
+        },
+        "body": {
+          "fontFamily": "\"Inter Variable\", Inter, sans-serif",
+          "fontSize": "14px",
+          "lineHeight": "20px"
+        },
+        "button": null,
+        "input": null,
+        "tableCell": null
+      },
+      "dimensions": {
+        "header": {
+          "width": 390,
+          "height": 56
+        },
+        "search": {
+          "width": 44,
+          "height": 44
+        },
+        "sidebarExpanded": {
+          "width": 330,
+          "height": 436
+        },
+        "sidebarCollapsed": {
+          "width": 330,
+          "height": 363
+        },
+        "navRow": {
+          "width": 314,
+          "height": 44
+        },
+        "button": null,
+        "input": null,
+        "tableComfortable": null,
+        "tableCompact": null,
+        "workspacePaddingLeft": "16px"
+      },
+      "contrast": {
+        "bodyOnCanvas": 13.2,
+        "secondaryOnPaper": 4.52,
+        "primaryButton": null,
+        "successStatus": null,
+        "dangerStatus": null
+      },
+      "horizontalOverflow": 0,
+      "clipped": []
+    }
+  },
+  {
+    "label": "320x640-foundations",
+    "file": "E:\\quanlinx-code\\New folder\\screenshots\\spectrum-v2-phase-01\\320x640-foundations.png",
+    "metrics": {
+      "viewport": {
+        "innerWidth": 320,
+        "innerHeight": 640,
+        "devicePixelRatio": 1
+      },
+      "fonts": {
+        "inter": true,
+        "spaceGrotesk": true
+      },
+      "computed": {
+        "h1": {
+          "fontFamily": "\"Space Grotesk Variable\", \"Space Grotesk\", sans-serif",
+          "fontSize": "24px",
+          "lineHeight": "32px"
+        },
+        "body": {
+          "fontFamily": "\"Inter Variable\", Inter, sans-serif",
+          "fontSize": "14px",
+          "lineHeight": "20px"
+        },
+        "button": null,
+        "input": null,
+        "tableCell": null
+      },
+      "dimensions": {
+        "header": {
+          "width": 320,
+          "height": 56
+        },
+        "search": {
+          "width": 44,
+          "height": 44
+        },
+        "sidebarExpanded": null,
+        "sidebarCollapsed": null,
+        "navRow": null,
+        "button": null,
+        "input": null,
+        "tableComfortable": null,
+        "tableCompact": null,
+        "workspacePaddingLeft": "16px"
+      },
+      "contrast": {
+        "bodyOnCanvas": 13.2,
+        "secondaryOnPaper": 4.52,
+        "primaryButton": null,
+        "successStatus": null,
+        "dangerStatus": null
+      },
+      "horizontalOverflow": 0,
+      "clipped": []
+    }
+  },
+  {
+    "label": "320x640-components",
+    "file": "E:\\quanlinx-code\\New folder\\screenshots\\spectrum-v2-phase-01\\320x640-components.png",
+    "metrics": {
+      "viewport": {
+        "innerWidth": 320,
+        "innerHeight": 640,
+        "devicePixelRatio": 1
+      },
+      "fonts": {
+        "inter": true,
+        "spaceGrotesk": true
+      },
+      "computed": {
+        "h1": {
+          "fontFamily": "\"Space Grotesk Variable\", \"Space Grotesk\", sans-serif",
+          "fontSize": "24px",
+          "lineHeight": "32px"
+        },
+        "body": {
+          "fontFamily": "\"Inter Variable\", Inter, sans-serif",
+          "fontSize": "14px",
+          "lineHeight": "20px"
+        },
+        "button": {
+          "fontFamily": "\"Inter Variable\", Inter, sans-serif",
+          "fontSize": "13px",
+          "lineHeight": "18px"
+        },
+        "input": {
+          "fontFamily": "\"Inter Variable\", Inter, sans-serif",
+          "fontSize": "13px",
+          "lineHeight": "18px"
+        },
+        "tableCell": {
+          "fontFamily": "\"Inter Variable\", Inter, sans-serif",
+          "fontSize": "13px",
+          "lineHeight": "18px"
+        }
+      },
+      "dimensions": {
+        "header": {
+          "width": 320,
+          "height": 56
+        },
+        "search": {
+          "width": 44,
+          "height": 44
+        },
+        "sidebarExpanded": null,
+        "sidebarCollapsed": null,
+        "navRow": null,
+        "button": {
+          "width": 114,
+          "height": 44
+        },
+        "input": {
+          "width": 262,
+          "height": 44
+        },
+        "tableComfortable": {
+          "width": 520,
+          "height": 56
+        },
+        "tableCompact": {
+          "width": 520,
+          "height": 40
+        },
+        "workspacePaddingLeft": "16px"
+      },
+      "contrast": {
+        "bodyOnCanvas": 13.2,
+        "secondaryOnPaper": 4.52,
+        "primaryButton": 12.42,
+        "successStatus": 4.51,
+        "dangerStatus": 4.8
+      },
+      "horizontalOverflow": 0,
+      "clipped": []
+    }
+  }
+]

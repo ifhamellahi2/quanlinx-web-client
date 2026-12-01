@@ -181,6 +181,7 @@ export function ComponentLabPage() {
         actions={
           <>
             <Badge tone="sage">DEMO DATA</Badge>
+            <Link className="button button--secondary" to="/dev/spectrum-v2">Spectrum V2 review</Link>
             <Link className="button button--primary" to="/contacts/new">
               <Icon icon={Add01Icon} size={16} /> Create contact
             </Link>
