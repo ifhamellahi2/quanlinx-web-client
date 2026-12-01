@@ -1,0 +1,1482 @@
+[
+  {
+    "label": "1440x900-sign-in",
+    "file": "E:\\quanlinx-code\\New folder\\screenshots\\spectrum-v2-phase-02-auth\\1440x900-sign-in.png",
+    "metrics": {
+      "viewport": {
+        "innerWidth": 1440,
+        "innerHeight": 900,
+        "devicePixelRatio": 1
+      },
+      "fonts": {
+        "inter": true,
+        "spaceGrotesk": true
+      },
+      "computed": {
+        "h1": {
+          "fontFamily": "\"Space Grotesk Variable\", \"Space Grotesk\", sans-serif",
+          "fontSize": "28px",
+          "lineHeight": "36px"
+        },
+        "body": {
+          "fontFamily": "\"Inter Variable\", Inter, sans-serif",
+          "fontSize": "14px",
+          "lineHeight": "20px"
+        },
+        "input": {
+          "fontFamily": "\"Inter Variable\", Inter, sans-serif",
+          "fontSize": "14px",
+          "lineHeight": "20px"
+        }
+      },
+      "dimensions": {
+        "card": {
+          "width": 456,
+          "height": 741
+        },
+        "input": {
+          "width": 390,
+          "height": 40
+        },
+        "button": {
+          "width": 390,
+          "height": 40
+        },
+        "cardPaddingLeft": "32px",
+        "mainPaddingLeft": "24px"
+      },
+      "contrast": {
+        "headingOnPaper": 14.49,
+        "secondaryOnPaper": 4.52,
+        "linkOnPaper": 5.11,
+        "primaryButton": 12.42,
+        "dangerButton": null
+      },
+      "horizontalOverflow": 0,
+      "clipped": []
+    }
+  },
+  {
+    "label": "1440x900-create-account",
+    "file": "E:\\quanlinx-code\\New folder\\screenshots\\spectrum-v2-phase-02-auth\\1440x900-create-account.png",
+    "metrics": {
+      "viewport": {
+        "innerWidth": 1440,
+        "innerHeight": 900,
+        "devicePixelRatio": 1
+      },
+      "fonts": {
+        "inter": true,
+        "spaceGrotesk": true
+      },
+      "computed": {
+        "h1": {
+          "fontFamily": "\"Space Grotesk Variable\", \"Space Grotesk\", sans-serif",
+          "fontSize": "28px",
+          "lineHeight": "36px"
+        },
+        "body": {
+          "fontFamily": "\"Inter Variable\", Inter, sans-serif",
+          "fontSize": "14px",
+          "lineHeight": "20px"
+        },
+        "input": {
+          "fontFamily": "\"Inter Variable\", Inter, sans-serif",
+          "fontSize": "14px",
+          "lineHeight": "20px"
+        }
+      },
+      "dimensions": {
+        "card": {
+          "width": 456,
+          "height": 589
+        },
+        "input": {
+          "width": 390,
+          "height": 40
+        },
+        "button": {
+          "width": 390,
+          "height": 40
+        },
+        "cardPaddingLeft": "32px",
+        "mainPaddingLeft": "24px"
+      },
+      "contrast": {
+        "headingOnPaper": 14.49,
+        "secondaryOnPaper": 4.52,
+        "linkOnPaper": 5.11,
+        "primaryButton": 12.42,
+        "dangerButton": null
+      },
+      "horizontalOverflow": 0,
+      "clipped": []
+    }
+  },
+  {
+    "label": "1440x900-create-account-pending",
+    "file": "E:\\quanlinx-code\\New folder\\screenshots\\spectrum-v2-phase-02-auth\\1440x900-create-account-pending.png",
+    "metrics": {
+      "viewport": {
+        "innerWidth": 1440,
+        "innerHeight": 900,
+        "devicePixelRatio": 1
+      },
+      "fonts": {
+        "inter": true,
+        "spaceGrotesk": true
+      },
+      "computed": {
+        "h1": {
+          "fontFamily": "\"Space Grotesk Variable\", \"Space Grotesk\", sans-serif",
+          "fontSize": "28px",
+          "lineHeight": "36px"
+        },
+        "body": {
+          "fontFamily": "\"Inter Variable\", Inter, sans-serif",
+          "fontSize": "14px",
+          "lineHeight": "20px"
+        },
+        "input": null
+      },
+      "dimensions": {
+        "card": {
+          "width": 456,
+          "height": 445
+        },
+        "input": null,
+        "button": {
+          "width": 340,
+          "height": 40
+        },
+        "cardPaddingLeft": "32px",
+        "mainPaddingLeft": "24px"
+      },
+      "contrast": {
+        "headingOnPaper": 14.49,
+        "secondaryOnPaper": 4.52,
+        "linkOnPaper": 5.11,
+        "primaryButton": null,
+        "dangerButton": null
+      },
+      "horizontalOverflow": 0,
+      "clipped": []
+    }
+  },
+  {
+    "label": "1440x900-forgot-password",
+    "file": "E:\\quanlinx-code\\New folder\\screenshots\\spectrum-v2-phase-02-auth\\1440x900-forgot-password.png",
+    "metrics": {
+      "viewport": {
+        "innerWidth": 1440,
+        "innerHeight": 900,
+        "devicePixelRatio": 1
+      },
+      "fonts": {
+        "inter": true,
+        "spaceGrotesk": true
+      },
+      "computed": {
+        "h1": {
+          "fontFamily": "\"Space Grotesk Variable\", \"Space Grotesk\", sans-serif",
+          "fontSize": "28px",
+          "lineHeight": "36px"
+        },
+        "body": {
+          "fontFamily": "\"Inter Variable\", Inter, sans-serif",
+          "fontSize": "14px",
+          "lineHeight": "20px"
+        },
+        "input": {
+          "fontFamily": "\"Inter Variable\", Inter, sans-serif",
+          "fontSize": "14px",
+          "lineHeight": "20px"
+        }
+      },
+      "dimensions": {
+        "card": {
+          "width": 456,
+          "height": 369
+        },
+        "input": {
+          "width": 390,
+          "height": 40
+        },
+        "button": {
+          "width": 390,
+          "height": 40
+        },
+        "cardPaddingLeft": "32px",
+        "mainPaddingLeft": "24px"
+      },
+      "contrast": {
+        "headingOnPaper": 14.49,
+        "secondaryOnPaper": 4.52,
+        "linkOnPaper": 5.11,
+        "primaryButton": 12.42,
+        "dangerButton": null
+      },
+      "horizontalOverflow": 0,
+      "clipped": []
+    }
+  },
+  {
+    "label": "1440x900-recovery-confirmation",
+    "file": "E:\\quanlinx-code\\New folder\\screenshots\\spectrum-v2-phase-02-auth\\1440x900-recovery-confirmation.png",
+    "metrics": {
+      "viewport": {
+        "innerWidth": 1440,
+        "innerHeight": 900,
+        "devicePixelRatio": 1
+      },
+      "fonts": {
+        "inter": true,
+        "spaceGrotesk": true
+      },
+      "computed": {
+        "h1": {
+          "fontFamily": "\"Space Grotesk Variable\", \"Space Grotesk\", sans-serif",
+          "fontSize": "28px",
+          "lineHeight": "36px"
+        },
+        "body": {
+          "fontFamily": "\"Inter Variable\", Inter, sans-serif",
+          "fontSize": "14px",
+          "lineHeight": "20px"
+        },
+        "input": null
+      },
+      "dimensions": {
+        "card": {
+          "width": 456,
+          "height": 445
+        },
+        "input": null,
+        "button": {
+          "width": 340,
+          "height": 40
+        },
+        "cardPaddingLeft": "32px",
+        "mainPaddingLeft": "24px"
+      },
+      "contrast": {
+        "headingOnPaper": 14.49,
+        "secondaryOnPaper": 4.52,
+        "linkOnPaper": 5.11,
+        "primaryButton": null,
+        "dangerButton": null
+      },
+      "horizontalOverflow": 0,
+      "clipped": []
+    }
+  },
+  {
+    "label": "1440x900-reset-confirmation",
+    "file": "E:\\quanlinx-code\\New folder\\screenshots\\spectrum-v2-phase-02-auth\\1440x900-reset-confirmation.png",
+    "metrics": {
+      "viewport": {
+        "innerWidth": 1440,
+        "innerHeight": 900,
+        "devicePixelRatio": 1
+      },
+      "fonts": {
+        "inter": true,
+        "spaceGrotesk": true
+      },
+      "computed": {
+        "h1": {
+          "fontFamily": "\"Space Grotesk Variable\", \"Space Grotesk\", sans-serif",
+          "fontSize": "28px",
+          "lineHeight": "36px"
+        },
+        "body": {
+          "fontFamily": "\"Inter Variable\", Inter, sans-serif",
+          "fontSize": "14px",
+          "lineHeight": "20px"
+        },
+        "input": null
+      },
+      "dimensions": {
+        "card": {
+          "width": 456,
+          "height": 373
+        },
+        "input": null,
+        "button": {
+          "width": 390,
+          "height": 40
+        },
+        "cardPaddingLeft": "32px",
+        "mainPaddingLeft": "24px"
+      },
+      "contrast": {
+        "headingOnPaper": 14.49,
+        "secondaryOnPaper": 4.52,
+        "linkOnPaper": null,
+        "primaryButton": 12.42,
+        "dangerButton": null
+      },
+      "horizontalOverflow": 0,
+      "clipped": []
+    }
+  },
+  {
+    "label": "1440x900-reset-password",
+    "file": "E:\\quanlinx-code\\New folder\\screenshots\\spectrum-v2-phase-02-auth\\1440x900-reset-password.png",
+    "metrics": {
+      "viewport": {
+        "innerWidth": 1440,
+        "innerHeight": 900,
+        "devicePixelRatio": 1
+      },
+      "fonts": {
+        "inter": true,
+        "spaceGrotesk": true
+      },
+      "computed": {
+        "h1": {
+          "fontFamily": "\"Space Grotesk Variable\", \"Space Grotesk\", sans-serif",
+          "fontSize": "28px",
+          "lineHeight": "36px"
+        },
+        "body": {
+          "fontFamily": "\"Inter Variable\", Inter, sans-serif",
+          "fontSize": "14px",
+          "lineHeight": "20px"
+        },
+        "input": {
+          "fontFamily": "\"Inter Variable\", Inter, sans-serif",
+          "fontSize": "14px",
+          "lineHeight": "20px"
+        }
+      },
+      "dimensions": {
+        "card": {
+          "width": 456,
+          "height": 475
+        },
+        "input": {
+          "width": 390,
+          "height": 40
+        },
+        "button": {
+          "width": 390,
+          "height": 40
+        },
+        "cardPaddingLeft": "32px",
+        "mainPaddingLeft": "24px"
+      },
+      "contrast": {
+        "headingOnPaper": 14.49,
+        "secondaryOnPaper": 4.52,
+        "linkOnPaper": 5.11,
+        "primaryButton": 12.42,
+        "dangerButton": null
+      },
+      "horizontalOverflow": 0,
+      "clipped": []
+    }
+  },
+  {
+    "label": "1440x900-session-expired",
+    "file": "E:\\quanlinx-code\\New folder\\screenshots\\spectrum-v2-phase-02-auth\\1440x900-session-expired.png",
+    "metrics": {
+      "viewport": {
+        "innerWidth": 1440,
+        "innerHeight": 900,
+        "devicePixelRatio": 1
+      },
+      "fonts": {
+        "inter": true,
+        "spaceGrotesk": true
+      },
+      "computed": {
+        "h1": {
+          "fontFamily": "\"Space Grotesk Variable\", \"Space Grotesk\", sans-serif",
+          "fontSize": "28px",
+          "lineHeight": "36px"
+        },
+        "body": {
+          "fontFamily": "\"Inter Variable\", Inter, sans-serif",
+          "fontSize": "14px",
+          "lineHeight": "20px"
+        },
+        "input": null
+      },
+      "dimensions": {
+        "card": {
+          "width": 456,
+          "height": 393
+        },
+        "input": null,
+        "button": {
+          "width": 390,
+          "height": 40
+        },
+        "cardPaddingLeft": "32px",
+        "mainPaddingLeft": "24px"
+      },
+      "contrast": {
+        "headingOnPaper": 14.49,
+        "secondaryOnPaper": 4.52,
+        "linkOnPaper": null,
+        "primaryButton": 12.42,
+        "dangerButton": null
+      },
+      "horizontalOverflow": 0,
+      "clipped": []
+    }
+  },
+  {
+    "label": "1440x900-access-denied",
+    "file": "E:\\quanlinx-code\\New folder\\screenshots\\spectrum-v2-phase-02-auth\\1440x900-access-denied.png",
+    "metrics": {
+      "viewport": {
+        "innerWidth": 1440,
+        "innerHeight": 900,
+        "devicePixelRatio": 1
+      },
+      "fonts": {
+        "inter": true,
+        "spaceGrotesk": true
+      },
+      "computed": {
+        "h1": {
+          "fontFamily": "\"Space Grotesk Variable\", \"Space Grotesk\", sans-serif",
+          "fontSize": "28px",
+          "lineHeight": "36px"
+        },
+        "body": {
+          "fontFamily": "\"Inter Variable\", Inter, sans-serif",
+          "fontSize": "14px",
+          "lineHeight": "20px"
+        },
+        "input": null
+      },
+      "dimensions": {
+        "card": {
+          "width": 456,
+          "height": 409
+        },
+        "input": null,
+        "button": null,
+        "cardPaddingLeft": "32px",
+        "mainPaddingLeft": "24px"
+      },
+      "contrast": {
+        "headingOnPaper": 14.49,
+        "secondaryOnPaper": 4.52,
+        "linkOnPaper": 5.11,
+        "primaryButton": null,
+        "dangerButton": null
+      },
+      "horizontalOverflow": 0,
+      "clipped": []
+    }
+  },
+  {
+    "label": "1440x900-sign-out",
+    "file": "E:\\quanlinx-code\\New folder\\screenshots\\spectrum-v2-phase-02-auth\\1440x900-sign-out.png",
+    "metrics": {
+      "viewport": {
+        "innerWidth": 1440,
+        "innerHeight": 900,
+        "devicePixelRatio": 1
+      },
+      "fonts": {
+        "inter": true,
+        "spaceGrotesk": true
+      },
+      "computed": {
+        "h1": {
+          "fontFamily": "\"Space Grotesk Variable\", \"Space Grotesk\", sans-serif",
+          "fontSize": "28px",
+          "lineHeight": "36px"
+        },
+        "body": {
+          "fontFamily": "\"Inter Variable\", Inter, sans-serif",
+          "fontSize": "14px",
+          "lineHeight": "20px"
+        },
+        "input": null
+      },
+      "dimensions": {
+        "card": {
+          "width": 456,
+          "height": 343
+        },
+        "input": null,
+        "button": {
+          "width": 390,
+          "height": 40
+        },
+        "cardPaddingLeft": "32px",
+        "mainPaddingLeft": "24px"
+      },
+      "contrast": {
+        "headingOnPaper": 14.49,
+        "secondaryOnPaper": 4.52,
+        "linkOnPaper": 5.11,
+        "primaryButton": null,
+        "dangerButton": 5.75
+      },
+      "horizontalOverflow": 0,
+      "clipped": []
+    }
+  },
+  {
+    "label": "1440x900-invitation",
+    "file": "E:\\quanlinx-code\\New folder\\screenshots\\spectrum-v2-phase-02-auth\\1440x900-invitation.png",
+    "metrics": {
+      "viewport": {
+        "innerWidth": 1440,
+        "innerHeight": 900,
+        "devicePixelRatio": 1
+      },
+      "fonts": {
+        "inter": true,
+        "spaceGrotesk": true
+      },
+      "computed": {
+        "h1": {
+          "fontFamily": "\"Space Grotesk Variable\", \"Space Grotesk\", sans-serif",
+          "fontSize": "28px",
+          "lineHeight": "36px"
+        },
+        "body": {
+          "fontFamily": "\"Inter Variable\", Inter, sans-serif",
+          "fontSize": "14px",
+          "lineHeight": "20px"
+        },
+        "input": {
+          "fontFamily": "\"Inter Variable\", Inter, sans-serif",
+          "fontSize": "14px",
+          "lineHeight": "20px"
+        }
+      },
+      "dimensions": {
+        "card": {
+          "width": 456,
+          "height": 557
+        },
+        "input": {
+          "width": 390,
+          "height": 40
+        },
+        "button": {
+          "width": 390,
+          "height": 40
+        },
+        "cardPaddingLeft": "32px",
+        "mainPaddingLeft": "24px"
+      },
+      "contrast": {
+        "headingOnPaper": 14.49,
+        "secondaryOnPaper": 4.52,
+        "linkOnPaper": 5.11,
+        "primaryButton": 12.42,
+        "dangerButton": null
+      },
+      "horizontalOverflow": 0,
+      "clipped": []
+    }
+  },
+  {
+    "label": "1440x900-activate",
+    "file": "E:\\quanlinx-code\\New folder\\screenshots\\spectrum-v2-phase-02-auth\\1440x900-activate.png",
+    "metrics": {
+      "viewport": {
+        "innerWidth": 1440,
+        "innerHeight": 900,
+        "devicePixelRatio": 1
+      },
+      "fonts": {
+        "inter": true,
+        "spaceGrotesk": true
+      },
+      "computed": {
+        "h1": {
+          "fontFamily": "\"Space Grotesk Variable\", \"Space Grotesk\", sans-serif",
+          "fontSize": "28px",
+          "lineHeight": "36px"
+        },
+        "body": {
+          "fontFamily": "\"Inter Variable\", Inter, sans-serif",
+          "fontSize": "14px",
+          "lineHeight": "20px"
+        },
+        "input": null
+      },
+      "dimensions": {
+        "card": {
+          "width": 456,
+          "height": 343
+        },
+        "input": null,
+        "button": {
+          "width": 390,
+          "height": 40
+        },
+        "cardPaddingLeft": "32px",
+        "mainPaddingLeft": "24px"
+      },
+      "contrast": {
+        "headingOnPaper": 14.49,
+        "secondaryOnPaper": 4.52,
+        "linkOnPaper": 5.11,
+        "primaryButton": 12.42,
+        "dangerButton": null
+      },
+      "horizontalOverflow": 0,
+      "clipped": []
+    }
+  },
+  {
+    "label": "1440x900-2fa",
+    "file": "E:\\quanlinx-code\\New folder\\screenshots\\spectrum-v2-phase-02-auth\\1440x900-2fa.png",
+    "metrics": {
+      "viewport": {
+        "innerWidth": 1440,
+        "innerHeight": 900,
+        "devicePixelRatio": 1
+      },
+      "fonts": {
+        "inter": true,
+        "spaceGrotesk": true
+      },
+      "computed": {
+        "h1": {
+          "fontFamily": "\"Space Grotesk Variable\", \"Space Grotesk\", sans-serif",
+          "fontSize": "28px",
+          "lineHeight": "36px"
+        },
+        "body": {
+          "fontFamily": "\"Inter Variable\", Inter, sans-serif",
+          "fontSize": "14px",
+          "lineHeight": "20px"
+        },
+        "input": {
+          "fontFamily": "\"Inter Variable\", Inter, sans-serif",
+          "fontSize": "14px",
+          "lineHeight": "20px"
+        }
+      },
+      "dimensions": {
+        "card": {
+          "width": 456,
+          "height": 433
+        },
+        "input": {
+          "width": 390,
+          "height": 40
+        },
+        "button": {
+          "width": 390,
+          "height": 40
+        },
+        "cardPaddingLeft": "32px",
+        "mainPaddingLeft": "24px"
+      },
+      "contrast": {
+        "headingOnPaper": 14.49,
+        "secondaryOnPaper": 4.52,
+        "linkOnPaper": 5.11,
+        "primaryButton": 12.42,
+        "dangerButton": null
+      },
+      "horizontalOverflow": 0,
+      "clipped": []
+    }
+  },
+  {
+    "label": "1440x900-recovery-code",
+    "file": "E:\\quanlinx-code\\New folder\\screenshots\\spectrum-v2-phase-02-auth\\1440x900-recovery-code.png",
+    "metrics": {
+      "viewport": {
+        "innerWidth": 1440,
+        "innerHeight": 900,
+        "devicePixelRatio": 1
+      },
+      "fonts": {
+        "inter": true,
+        "spaceGrotesk": true
+      },
+      "computed": {
+        "h1": {
+          "fontFamily": "\"Space Grotesk Variable\", \"Space Grotesk\", sans-serif",
+          "fontSize": "28px",
+          "lineHeight": "36px"
+        },
+        "body": {
+          "fontFamily": "\"Inter Variable\", Inter, sans-serif",
+          "fontSize": "14px",
+          "lineHeight": "20px"
+        },
+        "input": {
+          "fontFamily": "\"Inter Variable\", Inter, sans-serif",
+          "fontSize": "14px",
+          "lineHeight": "20px"
+        }
+      },
+      "dimensions": {
+        "card": {
+          "width": 456,
+          "height": 433
+        },
+        "input": {
+          "width": 390,
+          "height": 40
+        },
+        "button": {
+          "width": 390,
+          "height": 40
+        },
+        "cardPaddingLeft": "32px",
+        "mainPaddingLeft": "24px"
+      },
+      "contrast": {
+        "headingOnPaper": 14.49,
+        "secondaryOnPaper": 4.52,
+        "linkOnPaper": 5.11,
+        "primaryButton": 12.92,
+        "dangerButton": null
+      },
+      "horizontalOverflow": 0,
+      "clipped": []
+    }
+  },
+  {
+    "label": "1280x800-sign-in",
+    "file": "E:\\quanlinx-code\\New folder\\screenshots\\spectrum-v2-phase-02-auth\\1280x800-sign-in.png",
+    "metrics": {
+      "viewport": {
+        "innerWidth": 1280,
+        "innerHeight": 800,
+        "devicePixelRatio": 1
+      },
+      "fonts": {
+        "inter": true,
+        "spaceGrotesk": true
+      },
+      "computed": {
+        "h1": {
+          "fontFamily": "\"Space Grotesk Variable\", \"Space Grotesk\", sans-serif",
+          "fontSize": "28px",
+          "lineHeight": "36px"
+        },
+        "body": {
+          "fontFamily": "\"Inter Variable\", Inter, sans-serif",
+          "fontSize": "14px",
+          "lineHeight": "20px"
+        },
+        "input": {
+          "fontFamily": "\"Inter Variable\", Inter, sans-serif",
+          "fontSize": "14px",
+          "lineHeight": "20px"
+        }
+      },
+      "dimensions": {
+        "card": {
+          "width": 456,
+          "height": 741
+        },
+        "input": {
+          "width": 390,
+          "height": 40
+        },
+        "button": {
+          "width": 390,
+          "height": 40
+        },
+        "cardPaddingLeft": "32px",
+        "mainPaddingLeft": "24px"
+      },
+      "contrast": {
+        "headingOnPaper": 14.49,
+        "secondaryOnPaper": 4.52,
+        "linkOnPaper": 5.11,
+        "primaryButton": 12.42,
+        "dangerButton": null
+      },
+      "horizontalOverflow": 0,
+      "clipped": []
+    }
+  },
+  {
+    "label": "1280x800-create-account",
+    "file": "E:\\quanlinx-code\\New folder\\screenshots\\spectrum-v2-phase-02-auth\\1280x800-create-account.png",
+    "metrics": {
+      "viewport": {
+        "innerWidth": 1280,
+        "innerHeight": 800,
+        "devicePixelRatio": 1
+      },
+      "fonts": {
+        "inter": true,
+        "spaceGrotesk": true
+      },
+      "computed": {
+        "h1": {
+          "fontFamily": "\"Space Grotesk Variable\", \"Space Grotesk\", sans-serif",
+          "fontSize": "28px",
+          "lineHeight": "36px"
+        },
+        "body": {
+          "fontFamily": "\"Inter Variable\", Inter, sans-serif",
+          "fontSize": "14px",
+          "lineHeight": "20px"
+        },
+        "input": {
+          "fontFamily": "\"Inter Variable\", Inter, sans-serif",
+          "fontSize": "14px",
+          "lineHeight": "20px"
+        }
+      },
+      "dimensions": {
+        "card": {
+          "width": 456,
+          "height": 589
+        },
+        "input": {
+          "width": 390,
+          "height": 40
+        },
+        "button": {
+          "width": 390,
+          "height": 40
+        },
+        "cardPaddingLeft": "32px",
+        "mainPaddingLeft": "24px"
+      },
+      "contrast": {
+        "headingOnPaper": 14.49,
+        "secondaryOnPaper": 4.52,
+        "linkOnPaper": 5.11,
+        "primaryButton": 12.42,
+        "dangerButton": null
+      },
+      "horizontalOverflow": 0,
+      "clipped": []
+    }
+  },
+  {
+    "label": "768x1024-sign-in",
+    "file": "E:\\quanlinx-code\\New folder\\screenshots\\spectrum-v2-phase-02-auth\\768x1024-sign-in.png",
+    "metrics": {
+      "viewport": {
+        "innerWidth": 768,
+        "innerHeight": 1024,
+        "devicePixelRatio": 1
+      },
+      "fonts": {
+        "inter": true,
+        "spaceGrotesk": true
+      },
+      "computed": {
+        "h1": {
+          "fontFamily": "\"Space Grotesk Variable\", \"Space Grotesk\", sans-serif",
+          "fontSize": "28px",
+          "lineHeight": "36px"
+        },
+        "body": {
+          "fontFamily": "\"Inter Variable\", Inter, sans-serif",
+          "fontSize": "14px",
+          "lineHeight": "20px"
+        },
+        "input": {
+          "fontFamily": "\"Inter Variable\", Inter, sans-serif",
+          "fontSize": "14px",
+          "lineHeight": "20px"
+        }
+      },
+      "dimensions": {
+        "card": {
+          "width": 456,
+          "height": 725
+        },
+        "input": {
+          "width": 406,
+          "height": 40
+        },
+        "button": {
+          "width": 406,
+          "height": 40
+        },
+        "cardPaddingLeft": "24px",
+        "mainPaddingLeft": "16px"
+      },
+      "contrast": {
+        "headingOnPaper": 14.49,
+        "secondaryOnPaper": 4.52,
+        "linkOnPaper": 5.11,
+        "primaryButton": 12.42,
+        "dangerButton": null
+      },
+      "horizontalOverflow": 0,
+      "clipped": []
+    }
+  },
+  {
+    "label": "768x1024-create-account",
+    "file": "E:\\quanlinx-code\\New folder\\screenshots\\spectrum-v2-phase-02-auth\\768x1024-create-account.png",
+    "metrics": {
+      "viewport": {
+        "innerWidth": 768,
+        "innerHeight": 1024,
+        "devicePixelRatio": 1
+      },
+      "fonts": {
+        "inter": true,
+        "spaceGrotesk": true
+      },
+      "computed": {
+        "h1": {
+          "fontFamily": "\"Space Grotesk Variable\", \"Space Grotesk\", sans-serif",
+          "fontSize": "28px",
+          "lineHeight": "36px"
+        },
+        "body": {
+          "fontFamily": "\"Inter Variable\", Inter, sans-serif",
+          "fontSize": "14px",
+          "lineHeight": "20px"
+        },
+        "input": {
+          "fontFamily": "\"Inter Variable\", Inter, sans-serif",
+          "fontSize": "14px",
+          "lineHeight": "20px"
+        }
+      },
+      "dimensions": {
+        "card": {
+          "width": 456,
+          "height": 573
+        },
+        "input": {
+          "width": 406,
+          "height": 40
+        },
+        "button": {
+          "width": 406,
+          "height": 40
+        },
+        "cardPaddingLeft": "24px",
+        "mainPaddingLeft": "16px"
+      },
+      "contrast": {
+        "headingOnPaper": 14.49,
+        "secondaryOnPaper": 4.52,
+        "linkOnPaper": 5.11,
+        "primaryButton": 12.42,
+        "dangerButton": null
+      },
+      "horizontalOverflow": 0,
+      "clipped": []
+    }
+  },
+  {
+    "label": "390x844-sign-in",
+    "file": "E:\\quanlinx-code\\New folder\\screenshots\\spectrum-v2-phase-02-auth\\390x844-sign-in.png",
+    "metrics": {
+      "viewport": {
+        "innerWidth": 390,
+        "innerHeight": 844,
+        "devicePixelRatio": 1
+      },
+      "fonts": {
+        "inter": true,
+        "spaceGrotesk": true
+      },
+      "computed": {
+        "h1": {
+          "fontFamily": "\"Space Grotesk Variable\", \"Space Grotesk\", sans-serif",
+          "fontSize": "28px",
+          "lineHeight": "36px"
+        },
+        "body": {
+          "fontFamily": "\"Inter Variable\", Inter, sans-serif",
+          "fontSize": "14px",
+          "lineHeight": "20px"
+        },
+        "input": {
+          "fontFamily": "\"Inter Variable\", Inter, sans-serif",
+          "fontSize": "14px",
+          "lineHeight": "20px"
+        }
+      },
+      "dimensions": {
+        "card": {
+          "width": 358,
+          "height": 767
+        },
+        "input": {
+          "width": 324,
+          "height": 44
+        },
+        "button": {
+          "width": 324,
+          "height": 44
+        },
+        "cardPaddingLeft": "16px",
+        "mainPaddingLeft": "16px"
+      },
+      "contrast": {
+        "headingOnPaper": 14.49,
+        "secondaryOnPaper": 4.52,
+        "linkOnPaper": 5.11,
+        "primaryButton": 12.42,
+        "dangerButton": null
+      },
+      "horizontalOverflow": 0,
+      "clipped": []
+    }
+  },
+  {
+    "label": "390x844-create-account",
+    "file": "E:\\quanlinx-code\\New folder\\screenshots\\spectrum-v2-phase-02-auth\\390x844-create-account.png",
+    "metrics": {
+      "viewport": {
+        "innerWidth": 390,
+        "innerHeight": 844,
+        "devicePixelRatio": 1
+      },
+      "fonts": {
+        "inter": true,
+        "spaceGrotesk": true
+      },
+      "computed": {
+        "h1": {
+          "fontFamily": "\"Space Grotesk Variable\", \"Space Grotesk\", sans-serif",
+          "fontSize": "28px",
+          "lineHeight": "36px"
+        },
+        "body": {
+          "fontFamily": "\"Inter Variable\", Inter, sans-serif",
+          "fontSize": "14px",
+          "lineHeight": "20px"
+        },
+        "input": {
+          "fontFamily": "\"Inter Variable\", Inter, sans-serif",
+          "fontSize": "14px",
+          "lineHeight": "20px"
+        }
+      },
+      "dimensions": {
+        "card": {
+          "width": 358,
+          "height": 635
+        },
+        "input": {
+          "width": 324,
+          "height": 44
+        },
+        "button": {
+          "width": 324,
+          "height": 44
+        },
+        "cardPaddingLeft": "16px",
+        "mainPaddingLeft": "16px"
+      },
+      "contrast": {
+        "headingOnPaper": 14.49,
+        "secondaryOnPaper": 4.52,
+        "linkOnPaper": 5.11,
+        "primaryButton": 12.42,
+        "dangerButton": null
+      },
+      "horizontalOverflow": 0,
+      "clipped": []
+    }
+  },
+  {
+    "label": "390x844-forgot-password",
+    "file": "E:\\quanlinx-code\\New folder\\screenshots\\spectrum-v2-phase-02-auth\\390x844-forgot-password.png",
+    "metrics": {
+      "viewport": {
+        "innerWidth": 390,
+        "innerHeight": 844,
+        "devicePixelRatio": 1
+      },
+      "fonts": {
+        "inter": true,
+        "spaceGrotesk": true
+      },
+      "computed": {
+        "h1": {
+          "fontFamily": "\"Space Grotesk Variable\", \"Space Grotesk\", sans-serif",
+          "fontSize": "28px",
+          "lineHeight": "36px"
+        },
+        "body": {
+          "fontFamily": "\"Inter Variable\", Inter, sans-serif",
+          "fontSize": "14px",
+          "lineHeight": "20px"
+        },
+        "input": {
+          "fontFamily": "\"Inter Variable\", Inter, sans-serif",
+          "fontSize": "14px",
+          "lineHeight": "20px"
+        }
+      },
+      "dimensions": {
+        "card": {
+          "width": 358,
+          "height": 365
+        },
+        "input": {
+          "width": 324,
+          "height": 44
+        },
+        "button": {
+          "width": 324,
+          "height": 44
+        },
+        "cardPaddingLeft": "16px",
+        "mainPaddingLeft": "16px"
+      },
+      "contrast": {
+        "headingOnPaper": 14.49,
+        "secondaryOnPaper": 4.52,
+        "linkOnPaper": 5.11,
+        "primaryButton": 12.42,
+        "dangerButton": null
+      },
+      "horizontalOverflow": 0,
+      "clipped": []
+    }
+  },
+  {
+    "label": "390x844-invitation",
+    "file": "E:\\quanlinx-code\\New folder\\screenshots\\spectrum-v2-phase-02-auth\\390x844-invitation.png",
+    "metrics": {
+      "viewport": {
+        "innerWidth": 390,
+        "innerHeight": 844,
+        "devicePixelRatio": 1
+      },
+      "fonts": {
+        "inter": true,
+        "spaceGrotesk": true
+      },
+      "computed": {
+        "h1": {
+          "fontFamily": "\"Space Grotesk Variable\", \"Space Grotesk\", sans-serif",
+          "fontSize": "28px",
+          "lineHeight": "36px"
+        },
+        "body": {
+          "fontFamily": "\"Inter Variable\", Inter, sans-serif",
+          "fontSize": "14px",
+          "lineHeight": "20px"
+        },
+        "input": {
+          "fontFamily": "\"Inter Variable\", Inter, sans-serif",
+          "fontSize": "14px",
+          "lineHeight": "20px"
+        }
+      },
+      "dimensions": {
+        "card": {
+          "width": 358,
+          "height": 541
+        },
+        "input": {
+          "width": 324,
+          "height": 44
+        },
+        "button": {
+          "width": 324,
+          "height": 44
+        },
+        "cardPaddingLeft": "16px",
+        "mainPaddingLeft": "16px"
+      },
+      "contrast": {
+        "headingOnPaper": 14.49,
+        "secondaryOnPaper": 4.52,
+        "linkOnPaper": 5.11,
+        "primaryButton": 12.42,
+        "dangerButton": null
+      },
+      "horizontalOverflow": 0,
+      "clipped": []
+    }
+  },
+  {
+    "label": "390x844-sign-out",
+    "file": "E:\\quanlinx-code\\New folder\\screenshots\\spectrum-v2-phase-02-auth\\390x844-sign-out.png",
+    "metrics": {
+      "viewport": {
+        "innerWidth": 390,
+        "innerHeight": 844,
+        "devicePixelRatio": 1
+      },
+      "fonts": {
+        "inter": true,
+        "spaceGrotesk": true
+      },
+      "computed": {
+        "h1": {
+          "fontFamily": "\"Space Grotesk Variable\", \"Space Grotesk\", sans-serif",
+          "fontSize": "28px",
+          "lineHeight": "36px"
+        },
+        "body": {
+          "fontFamily": "\"Inter Variable\", Inter, sans-serif",
+          "fontSize": "14px",
+          "lineHeight": "20px"
+        },
+        "input": null
+      },
+      "dimensions": {
+        "card": {
+          "width": 358,
+          "height": 315
+        },
+        "input": null,
+        "button": {
+          "width": 324,
+          "height": 44
+        },
+        "cardPaddingLeft": "16px",
+        "mainPaddingLeft": "16px"
+      },
+      "contrast": {
+        "headingOnPaper": 14.49,
+        "secondaryOnPaper": 4.52,
+        "linkOnPaper": 5.11,
+        "primaryButton": null,
+        "dangerButton": 5.75
+      },
+      "horizontalOverflow": 0,
+      "clipped": []
+    }
+  },
+  {
+    "label": "390x844-2fa",
+    "file": "E:\\quanlinx-code\\New folder\\screenshots\\spectrum-v2-phase-02-auth\\390x844-2fa.png",
+    "metrics": {
+      "viewport": {
+        "innerWidth": 390,
+        "innerHeight": 844,
+        "devicePixelRatio": 1
+      },
+      "fonts": {
+        "inter": true,
+        "spaceGrotesk": true
+      },
+      "computed": {
+        "h1": {
+          "fontFamily": "\"Space Grotesk Variable\", \"Space Grotesk\", sans-serif",
+          "fontSize": "28px",
+          "lineHeight": "36px"
+        },
+        "body": {
+          "fontFamily": "\"Inter Variable\", Inter, sans-serif",
+          "fontSize": "14px",
+          "lineHeight": "20px"
+        },
+        "input": {
+          "fontFamily": "\"Inter Variable\", Inter, sans-serif",
+          "fontSize": "14px",
+          "lineHeight": "20px"
+        }
+      },
+      "dimensions": {
+        "card": {
+          "width": 358,
+          "height": 465
+        },
+        "input": {
+          "width": 324,
+          "height": 44
+        },
+        "button": {
+          "width": 324,
+          "height": 44
+        },
+        "cardPaddingLeft": "16px",
+        "mainPaddingLeft": "16px"
+      },
+      "contrast": {
+        "headingOnPaper": 14.49,
+        "secondaryOnPaper": 4.52,
+        "linkOnPaper": 5.11,
+        "primaryButton": 12.42,
+        "dangerButton": null
+      },
+      "horizontalOverflow": 0,
+      "clipped": []
+    }
+  },
+  {
+    "label": "390x844-recovery-code",
+    "file": "E:\\quanlinx-code\\New folder\\screenshots\\spectrum-v2-phase-02-auth\\390x844-recovery-code.png",
+    "metrics": {
+      "viewport": {
+        "innerWidth": 390,
+        "innerHeight": 844,
+        "devicePixelRatio": 1
+      },
+      "fonts": {
+        "inter": true,
+        "spaceGrotesk": true
+      },
+      "computed": {
+        "h1": {
+          "fontFamily": "\"Space Grotesk Variable\", \"Space Grotesk\", sans-serif",
+          "fontSize": "28px",
+          "lineHeight": "36px"
+        },
+        "body": {
+          "fontFamily": "\"Inter Variable\", Inter, sans-serif",
+          "fontSize": "14px",
+          "lineHeight": "20px"
+        },
+        "input": {
+          "fontFamily": "\"Inter Variable\", Inter, sans-serif",
+          "fontSize": "14px",
+          "lineHeight": "20px"
+        }
+      },
+      "dimensions": {
+        "card": {
+          "width": 358,
+          "height": 429
+        },
+        "input": {
+          "width": 324,
+          "height": 44
+        },
+        "button": {
+          "width": 324,
+          "height": 44
+        },
+        "cardPaddingLeft": "16px",
+        "mainPaddingLeft": "16px"
+      },
+      "contrast": {
+        "headingOnPaper": 14.49,
+        "secondaryOnPaper": 4.52,
+        "linkOnPaper": 5.11,
+        "primaryButton": 12.42,
+        "dangerButton": null
+      },
+      "horizontalOverflow": 0,
+      "clipped": []
+    }
+  },
+  {
+    "label": "320x640-sign-in",
+    "file": "E:\\quanlinx-code\\New folder\\screenshots\\spectrum-v2-phase-02-auth\\320x640-sign-in.png",
+    "metrics": {
+      "viewport": {
+        "innerWidth": 320,
+        "innerHeight": 640,
+        "devicePixelRatio": 1
+      },
+      "fonts": {
+        "inter": true,
+        "spaceGrotesk": true
+      },
+      "computed": {
+        "h1": {
+          "fontFamily": "\"Space Grotesk Variable\", \"Space Grotesk\", sans-serif",
+          "fontSize": "28px",
+          "lineHeight": "36px"
+        },
+        "body": {
+          "fontFamily": "\"Inter Variable\", Inter, sans-serif",
+          "fontSize": "14px",
+          "lineHeight": "20px"
+        },
+        "input": {
+          "fontFamily": "\"Inter Variable\", Inter, sans-serif",
+          "fontSize": "14px",
+          "lineHeight": "20px"
+        }
+      },
+      "dimensions": {
+        "card": {
+          "width": 288,
+          "height": 787
+        },
+        "input": {
+          "width": 254,
+          "height": 44
+        },
+        "button": {
+          "width": 254,
+          "height": 44
+        },
+        "cardPaddingLeft": "16px",
+        "mainPaddingLeft": "16px"
+      },
+      "contrast": {
+        "headingOnPaper": 14.49,
+        "secondaryOnPaper": 4.52,
+        "linkOnPaper": 5.11,
+        "primaryButton": 12.42,
+        "dangerButton": null
+      },
+      "horizontalOverflow": 0,
+      "clipped": []
+    }
+  },
+  {
+    "label": "320x640-create-account",
+    "file": "E:\\quanlinx-code\\New folder\\screenshots\\spectrum-v2-phase-02-auth\\320x640-create-account.png",
+    "metrics": {
+      "viewport": {
+        "innerWidth": 320,
+        "innerHeight": 640,
+        "devicePixelRatio": 1
+      },
+      "fonts": {
+        "inter": true,
+        "spaceGrotesk": true
+      },
+      "computed": {
+        "h1": {
+          "fontFamily": "\"Space Grotesk Variable\", \"Space Grotesk\", sans-serif",
+          "fontSize": "28px",
+          "lineHeight": "36px"
+        },
+        "body": {
+          "fontFamily": "\"Inter Variable\", Inter, sans-serif",
+          "fontSize": "14px",
+          "lineHeight": "20px"
+        },
+        "input": {
+          "fontFamily": "\"Inter Variable\", Inter, sans-serif",
+          "fontSize": "14px",
+          "lineHeight": "20px"
+        }
+      },
+      "dimensions": {
+        "card": {
+          "width": 288,
+          "height": 671
+        },
+        "input": {
+          "width": 254,
+          "height": 44
+        },
+        "button": {
+          "width": 254,
+          "height": 44
+        },
+        "cardPaddingLeft": "16px",
+        "mainPaddingLeft": "16px"
+      },
+      "contrast": {
+        "headingOnPaper": 14.49,
+        "secondaryOnPaper": 4.52,
+        "linkOnPaper": 5.11,
+        "primaryButton": 12.42,
+        "dangerButton": null
+      },
+      "horizontalOverflow": 0,
+      "clipped": []
+    }
+  }
+]

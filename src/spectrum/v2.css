@@ -1,4 +1,4 @@
-/* Spectrum V2 Phase 01: isolated review styles. No production screen consumes this file. */
+/* Spectrum V2 tokens and shared primitives. Phase 01 lab and Phase 02 auth consume this file. */
 
 :root:has(.spectrum-v2) {
   --v2-canvas: #F5F3EF;
