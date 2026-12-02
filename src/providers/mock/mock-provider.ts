@@ -173,7 +173,7 @@ function getDashboardData(companyId: string, period: DashboardPeriod): Dashboard
     amount,
     status: (index === 0 ? "Pending" : index === 2 ? "Overdue" : "Paid") as "Paid" | "Pending" | "Overdue",
     date: ["Today", "Yesterday", "27 Nov", "26 Nov", "25 Nov", "24 Nov", "23 Nov"][index],
-    path: index === 2 ? "/pending/sales" : "/pending/invoices",
+    path: "/finance/invoices",
   }));
   const transactions = baseTransactions.map((transaction) => ({
     ...transaction,
@@ -212,12 +212,12 @@ function getDashboardData(companyId: string, period: DashboardPeriod): Dashboard
     inventoryAlerts: isRetail ? 3 : isManufacturing ? 8 : 5,
     pendingApprovals: 1,
     metrics: [
-      { id: "revenue", label: "Total revenue", value: revenue, changePercent: 12.8, comparisonLabel: "vs previous period", path: "/pending/invoices" },
-      { id: "expenses", label: "Total expenses", value: expenses, changePercent: 4.2, comparisonLabel: "vs previous period", path: "/pending/bills" },
-      { id: "profit", label: "Net profit", value: netProfit, changePercent: 18.4, comparisonLabel: "vs previous period", path: "/pending/reports" },
+      { id: "revenue", label: "Total revenue", value: revenue, changePercent: 12.8, comparisonLabel: "vs previous period", path: "/finance/invoices" },
+      { id: "expenses", label: "Total expenses", value: expenses, changePercent: 4.2, comparisonLabel: "vs previous period", path: "/finance/bills" },
+      { id: "profit", label: "Net profit", value: netProfit, changePercent: 18.4, comparisonLabel: "vs previous period", path: "/finance/reports" },
       { id: "orders", label: "Sales orders", value: transactions.length, changePercent: 8.6, comparisonLabel: "vs previous period", path: "/pending/sales" },
-      { id: "receivables", label: "Outstanding receivables", value: outstandingReceivables, changePercent: -3.1, comparisonLabel: "vs previous period", path: "/pending/invoices" },
-      { id: "payables", label: "Outstanding payables", value: outstandingPayables, changePercent: 2.3, comparisonLabel: "vs previous period", path: "/pending/bills" },
+      { id: "receivables", label: "Outstanding receivables", value: outstandingReceivables, changePercent: -3.1, comparisonLabel: "vs previous period", path: "/finance/invoices" },
+      { id: "payables", label: "Outstanding payables", value: outstandingPayables, changePercent: 2.3, comparisonLabel: "vs previous period", path: "/finance/bills" },
       { id: "inventory", label: "Inventory alerts", value: isRetail ? 3 : isManufacturing ? 8 : 5, changePercent: -2.0, comparisonLabel: "below reorder point", path: "/pending/inventory" },
       { id: "approvals", label: "Pending approvals", value: 1, changePercent: 0, comparisonLabel: "needs your review", path: "/pending/approvals" },
     ]
@@ -245,7 +245,7 @@ function getDashboardData(companyId: string, period: DashboardPeriod): Dashboard
     transactions,
     activities: [
       { id: "act-1", title: "Approve purchase order", description: "PO-2026-117 · Crescent Looms", due: "Due in 2 hours", path: "/pending/purchases", category: "approval" as const },
-      { id: "act-2", title: "Follow up on overdue invoice", description: "INV-2026-079 · Indus Grain", due: "Due today", path: "/pending/invoices", category: "follow-up" as const },
+      { id: "act-2", title: "Follow up on overdue invoice", description: "INV-2026-079 · Indus Grain", due: "Due today", path: "/finance/invoices", category: "follow-up" as const },
       { id: "act-3", title: "Review reorder suggestion", description: "Cotton fabric · 22 units on hand", due: "Due tomorrow", path: "/pending/inventory", category: "inventory" as const },
     ],
   };

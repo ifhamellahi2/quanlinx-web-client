@@ -23,6 +23,13 @@ const ApplicationCenterPage = lazy(() => import("../pages/ApplicationCenterPage"
 const ApplicationDetailPage = lazy(() => import("../pages/ApplicationDetailPage").then((module) => ({ default: module.ApplicationDetailPage })));
 const ApplicationConfigurePage = lazy(() => import("../pages/ApplicationConfigurePage").then((module) => ({ default: module.ApplicationConfigurePage })));
 const EngineModelPage = lazy(() => import("../engine/EngineModelPage").then((module) => ({ default: module.EngineModelPage })));
+const FinanceOverviewPage = lazy(() => import("../finance/FinanceOverviewPage").then((module) => ({ default: module.FinanceOverviewPage })));
+const FinanceInvoiceListPage = lazy(() => import("../finance/FinanceInvoiceListPage").then((module) => ({ default: module.FinanceInvoiceListPage })));
+const FinanceInvoiceDetailPage = lazy(() => import("../finance/FinanceInvoiceDetailPage").then((module) => ({ default: module.FinanceInvoiceDetailPage })));
+const FinanceInvoiceCompositionPage = lazy(() => import("../finance/FinanceInvoiceCompositionPage").then((module) => ({ default: module.FinanceInvoiceCompositionPage })));
+const FinanceTransactionsPage = lazy(() => import("../finance/FinanceTransactionsPage").then((module) => ({ default: module.FinanceTransactionsPage })));
+const FinanceReportsPage = lazy(() => import("../finance/FinanceReportsPage").then((module) => ({ default: module.FinanceReportsPage })));
+const FinanceUnavailablePage = lazy(() => import("../finance/FinanceUnavailablePage").then((module) => ({ default: module.FinanceUnavailablePage })));
 const PendingFeaturePage = lazy(() => import("../pages/PendingFeaturePage").then((module) => ({ default: module.PendingFeaturePage })));
 const SettingsCenterPage = lazy(() => import("../settings/SettingsCenterPage").then((module) => ({ default: module.SettingsCenterPage })));
 const AdministrationEngineProvider = lazy(() => import("../administration/AdministrationEngineProvider").then((module) => ({ default: module.AdministrationEngineProvider })));
@@ -88,6 +95,17 @@ export function App() {
                 <Route path="apps" element={<ApplicationCenterPage />} />
                 <Route path="apps/:applicationId" element={<ApplicationDetailPage />} />
                 <Route path="apps/:applicationId/configure" element={<ApplicationConfigurePage />} />
+                <Route path="finance" element={<FinanceOverviewPage />} />
+                <Route path="finance/invoices" element={<FinanceInvoiceListPage />} />
+                <Route path="finance/invoices/new" element={<FinanceInvoiceCompositionPage />} />
+                <Route path="finance/invoices/:recordId" element={<FinanceInvoiceDetailPage />} />
+                <Route path="finance/bills" element={<FinanceUnavailablePage kind="bills" />} />
+                <Route path="finance/payments" element={<FinanceUnavailablePage kind="payments" />} />
+                <Route path="finance/transactions" element={<FinanceTransactionsPage />} />
+                <Route path="finance/reports" element={<FinanceReportsPage />} />
+                <Route path="pending/invoices" element={<Navigate to="/finance/invoices" replace />} />
+                <Route path="pending/bills" element={<Navigate to="/finance/bills" replace />} />
+                <Route path="pending/reports" element={<Navigate to="/finance/reports" replace />} />
                 <Route path="admin" element={<AdminRoute><AdministrationEngineProvider><Outlet /></AdministrationEngineProvider></AdminRoute>}>
                   <Route index element={<Navigate to="/admin/users" replace />} />
                   <Route path="permissions" element={<PermissionMatrixPage />} />

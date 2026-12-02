@@ -19,6 +19,11 @@ const viewports = [
 ];
 const checks = [
   ["/", /Business overview/i],
+  ["/finance", /Finance overview/i],
+  ["/finance/invoices", /Customer invoices/i],
+  ["/finance/invoices/new", /New customer invoice/i],
+  ["/finance/reports", /Reporting/i],
+  ["/work/reconciliation", /Bank reconciliation/i],
   ["/data/res.partner", /customer/i],
   ["/data/sale.order", /sales/i, "Kanban"],
   ["/data/sale.order", /sales/i, "Revenue graph"],

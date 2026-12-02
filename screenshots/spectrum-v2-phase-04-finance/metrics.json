@@ -1,0 +1,1156 @@
+{
+  "results": [
+    {
+      "label": "1440x900-dashboard",
+      "file": "E:\\quanlinx-code\\New folder\\screenshots\\spectrum-v2-phase-04-finance\\1440x900-dashboard.png",
+      "metrics": {
+        "viewport": {
+          "innerWidth": 1440,
+          "innerHeight": 900
+        },
+        "fonts": {
+          "inter": true,
+          "spaceGrotesk": true
+        },
+        "heading": {
+          "text": "Business overview",
+          "fontFamily": "\"Space Grotesk Variable\", \"Space Grotesk\", sans-serif",
+          "fontSize": "30px",
+          "lineHeight": "34.5px",
+          "box": {
+            "width": 408,
+            "height": 35,
+            "top": 113
+          }
+        },
+        "actionsTop": 90,
+        "headingTop": 113,
+        "copyTop": 90,
+        "summaryValue": {
+          "fontFamily": "\"Space Grotesk Variable\", \"Space Grotesk\", sans-serif",
+          "fontSize": "27px",
+          "lineHeight": "31.05px",
+          "fontVariantNumeric": "tabular-nums",
+          "textAlign": "start",
+          "height": "31.0469px"
+        },
+        "tableCell": null,
+        "numericCell": null,
+        "controls": {
+          "period": {
+            "width": 107,
+            "height": 34,
+            "top": 90
+          },
+          "search": null,
+          "select": null,
+          "button": null
+        },
+        "tableLayout": null,
+        "numericAlignment": [],
+        "numericTabular": [],
+        "contrast": {
+          "headingOnPage": 13.2,
+          "secondaryOnPage": 5.36,
+          "tableCellOnPanel": null,
+          "navOnPage": null
+        },
+        "horizontalOverflow": 0,
+        "clipped": [],
+        "hasFinNav": false,
+        "hasDemoDisclosure": true,
+        "mobileTableCards": null
+      }
+    },
+    {
+      "label": "1440x900-finance-overview",
+      "file": "E:\\quanlinx-code\\New folder\\screenshots\\spectrum-v2-phase-04-finance\\1440x900-finance-overview.png",
+      "metrics": {
+        "viewport": {
+          "innerWidth": 1440,
+          "innerHeight": 900
+        },
+        "fonts": {
+          "inter": true,
+          "spaceGrotesk": true
+        },
+        "heading": {
+          "text": "Finance overview",
+          "fontFamily": "\"Space Grotesk Variable\", \"Space Grotesk\", sans-serif",
+          "fontSize": "30px",
+          "lineHeight": "34.5px",
+          "box": {
+            "width": 545,
+            "height": 35,
+            "top": 113
+          }
+        },
+        "actionsTop": 90,
+        "headingTop": 113,
+        "copyTop": 90,
+        "summaryValue": {
+          "fontFamily": "\"Space Grotesk Variable\", \"Space Grotesk\", sans-serif",
+          "fontSize": "25px",
+          "lineHeight": "28.75px",
+          "fontVariantNumeric": "tabular-nums",
+          "textAlign": "start",
+          "height": "28.75px"
+        },
+        "tableCell": null,
+        "numericCell": null,
+        "controls": {
+          "period": null,
+          "search": null,
+          "select": null,
+          "button": null
+        },
+        "tableLayout": null,
+        "numericAlignment": [],
+        "numericTabular": [],
+        "contrast": {
+          "headingOnPage": 13.2,
+          "secondaryOnPage": 5.36,
+          "tableCellOnPanel": null,
+          "navOnPage": 13.2
+        },
+        "horizontalOverflow": 0,
+        "clipped": [],
+        "hasFinNav": true,
+        "hasDemoDisclosure": true,
+        "mobileTableCards": null
+      }
+    },
+    {
+      "label": "1440x900-transaction-list",
+      "file": "E:\\quanlinx-code\\New folder\\screenshots\\spectrum-v2-phase-04-finance\\1440x900-transaction-list.png",
+      "metrics": {
+        "viewport": {
+          "innerWidth": 1440,
+          "innerHeight": 900
+        },
+        "fonts": {
+          "inter": true,
+          "spaceGrotesk": true
+        },
+        "heading": {
+          "text": "Customer invoices",
+          "fontFamily": "\"Space Grotesk Variable\", \"Space Grotesk\", sans-serif",
+          "fontSize": "30px",
+          "lineHeight": "34.5px",
+          "box": {
+            "width": 506,
+            "height": 35,
+            "top": 113
+          }
+        },
+        "actionsTop": 90,
+        "headingTop": 113,
+        "copyTop": 90,
+        "summaryValue": {
+          "fontFamily": "\"Space Grotesk Variable\", \"Space Grotesk\", sans-serif",
+          "fontSize": "25px",
+          "lineHeight": "28.75px",
+          "fontVariantNumeric": "tabular-nums",
+          "textAlign": "start",
+          "height": "28.75px"
+        },
+        "tableCell": {
+          "fontFamily": "\"Inter Variable\", Inter, sans-serif",
+          "fontSize": "12px",
+          "lineHeight": "18px",
+          "fontVariantNumeric": "normal",
+          "textAlign": "start",
+          "height": "54.5px"
+        },
+        "numericCell": {
+          "fontFamily": "\"Inter Variable\", Inter, sans-serif",
+          "fontSize": "12px",
+          "lineHeight": "18px",
+          "fontVariantNumeric": "tabular-nums",
+          "textAlign": "right",
+          "height": "54.5px"
+        },
+        "controls": {
+          "period": null,
+          "search": {
+            "width": 340,
+            "height": 32,
+            "top": 407
+          },
+          "select": {
+            "width": 121,
+            "height": 32,
+            "top": 407
+          },
+          "button": {
+            "width": 92,
+            "height": 32,
+            "top": 407
+          }
+        },
+        "tableLayout": {
+          "display": "table",
+          "theadDisplay": "table-header-group",
+          "wrapperWidth": 1150,
+          "tableWidth": 1150
+        },
+        "numericAlignment": [
+          "right",
+          "right",
+          "right",
+          "right"
+        ],
+        "numericTabular": [
+          "tabular-nums",
+          "tabular-nums",
+          "tabular-nums",
+          "tabular-nums"
+        ],
+        "contrast": {
+          "headingOnPage": 13.2,
+          "secondaryOnPage": 5.36,
+          "tableCellOnPanel": 14.49,
+          "navOnPage": 5.36
+        },
+        "horizontalOverflow": 0,
+        "clipped": [],
+        "hasFinNav": true,
+        "hasDemoDisclosure": true,
+        "mobileTableCards": null
+      }
+    },
+    {
+      "label": "1440x900-empty-invoices",
+      "file": "E:\\quanlinx-code\\New folder\\screenshots\\spectrum-v2-phase-04-finance\\1440x900-empty-invoices.png",
+      "metrics": {
+        "viewport": {
+          "innerWidth": 1440,
+          "innerHeight": 900
+        },
+        "fonts": {
+          "inter": true,
+          "spaceGrotesk": true
+        },
+        "heading": {
+          "text": "Customer invoices",
+          "fontFamily": "\"Space Grotesk Variable\", \"Space Grotesk\", sans-serif",
+          "fontSize": "30px",
+          "lineHeight": "34.5px",
+          "box": {
+            "width": 506,
+            "height": 35,
+            "top": 113
+          }
+        },
+        "actionsTop": 90,
+        "headingTop": 113,
+        "copyTop": 90,
+        "summaryValue": {
+          "fontFamily": "\"Space Grotesk Variable\", \"Space Grotesk\", sans-serif",
+          "fontSize": "25px",
+          "lineHeight": "28.75px",
+          "fontVariantNumeric": "tabular-nums",
+          "textAlign": "start",
+          "height": "28.75px"
+        },
+        "tableCell": null,
+        "numericCell": null,
+        "controls": {
+          "period": null,
+          "search": {
+            "width": 340,
+            "height": 32,
+            "top": 407
+          },
+          "select": {
+            "width": 121,
+            "height": 32,
+            "top": 407
+          },
+          "button": {
+            "width": 92,
+            "height": 32,
+            "top": 407
+          }
+        },
+        "tableLayout": null,
+        "numericAlignment": [],
+        "numericTabular": [],
+        "contrast": {
+          "headingOnPage": 13.2,
+          "secondaryOnPage": 5.36,
+          "tableCellOnPanel": null,
+          "navOnPage": 5.36
+        },
+        "horizontalOverflow": 0,
+        "clipped": [],
+        "hasFinNav": true,
+        "hasDemoDisclosure": true,
+        "mobileTableCards": null
+      }
+    },
+    {
+      "label": "1440x900-record-details",
+      "file": "E:\\quanlinx-code\\New folder\\screenshots\\spectrum-v2-phase-04-finance\\1440x900-record-details.png",
+      "metrics": {
+        "viewport": {
+          "innerWidth": 1440,
+          "innerHeight": 900
+        },
+        "fonts": {
+          "inter": true,
+          "spaceGrotesk": true
+        },
+        "heading": {
+          "text": "INV-2026-084",
+          "fontFamily": "\"Space Grotesk Variable\", \"Space Grotesk\", sans-serif",
+          "fontSize": "30px",
+          "lineHeight": "34.5px",
+          "box": {
+            "width": 420,
+            "height": 35,
+            "top": 113
+          }
+        },
+        "actionsTop": 90,
+        "headingTop": 113,
+        "copyTop": 90,
+        "summaryValue": null,
+        "tableCell": null,
+        "numericCell": null,
+        "controls": {
+          "period": null,
+          "search": null,
+          "select": null,
+          "button": null
+        },
+        "tableLayout": null,
+        "numericAlignment": [],
+        "numericTabular": [],
+        "contrast": {
+          "headingOnPage": 13.2,
+          "secondaryOnPage": 5.36,
+          "tableCellOnPanel": null,
+          "navOnPage": 5.36
+        },
+        "horizontalOverflow": 0,
+        "clipped": [],
+        "hasFinNav": true,
+        "hasDemoDisclosure": true,
+        "mobileTableCards": null
+      }
+    },
+    {
+      "label": "1440x900-invoice-preview",
+      "file": "E:\\quanlinx-code\\New folder\\screenshots\\spectrum-v2-phase-04-finance\\1440x900-invoice-preview.png",
+      "metrics": {
+        "viewport": {
+          "innerWidth": 1440,
+          "innerHeight": 900
+        },
+        "fonts": {
+          "inter": true,
+          "spaceGrotesk": true
+        },
+        "heading": {
+          "text": "INV-2026-084",
+          "fontFamily": "\"Space Grotesk Variable\", \"Space Grotesk\", sans-serif",
+          "fontSize": "30px",
+          "lineHeight": "34.5px",
+          "box": {
+            "width": 420,
+            "height": 35,
+            "top": 113
+          }
+        },
+        "actionsTop": 90,
+        "headingTop": 113,
+        "copyTop": 90,
+        "summaryValue": null,
+        "tableCell": null,
+        "numericCell": null,
+        "controls": {
+          "period": null,
+          "search": null,
+          "select": null,
+          "button": null
+        },
+        "tableLayout": null,
+        "numericAlignment": [],
+        "numericTabular": [],
+        "contrast": {
+          "headingOnPage": 13.2,
+          "secondaryOnPage": 5.36,
+          "tableCellOnPanel": null,
+          "navOnPage": 5.36
+        },
+        "horizontalOverflow": 0,
+        "clipped": [],
+        "hasFinNav": true,
+        "hasDemoDisclosure": true,
+        "mobileTableCards": null
+      }
+    },
+    {
+      "label": "1440x900-new-invoice",
+      "file": "E:\\quanlinx-code\\New folder\\screenshots\\spectrum-v2-phase-04-finance\\1440x900-new-invoice.png",
+      "metrics": {
+        "viewport": {
+          "innerWidth": 1440,
+          "innerHeight": 900
+        },
+        "fonts": {
+          "inter": true,
+          "spaceGrotesk": true
+        },
+        "heading": {
+          "text": "New customer invoice",
+          "fontFamily": "\"Space Grotesk Variable\", \"Space Grotesk\", sans-serif",
+          "fontSize": "30px",
+          "lineHeight": "34.5px",
+          "box": {
+            "width": 520,
+            "height": 35,
+            "top": 113
+          }
+        },
+        "actionsTop": 90,
+        "headingTop": 113,
+        "copyTop": 90,
+        "summaryValue": null,
+        "tableCell": null,
+        "numericCell": null,
+        "controls": {
+          "period": null,
+          "search": null,
+          "select": null,
+          "button": null
+        },
+        "tableLayout": null,
+        "numericAlignment": [],
+        "numericTabular": [],
+        "contrast": {
+          "headingOnPage": 13.2,
+          "secondaryOnPage": 5.36,
+          "tableCellOnPanel": null,
+          "navOnPage": 5.36
+        },
+        "horizontalOverflow": 0,
+        "clipped": [],
+        "hasFinNav": true,
+        "hasDemoDisclosure": true,
+        "mobileTableCards": null
+      }
+    },
+    {
+      "label": "1440x900-populated-invoice",
+      "file": "E:\\quanlinx-code\\New folder\\screenshots\\spectrum-v2-phase-04-finance\\1440x900-populated-invoice.png",
+      "metrics": {
+        "viewport": {
+          "innerWidth": 1440,
+          "innerHeight": 900
+        },
+        "fonts": {
+          "inter": true,
+          "spaceGrotesk": true
+        },
+        "heading": {
+          "text": "New customer invoice",
+          "fontFamily": "\"Space Grotesk Variable\", \"Space Grotesk\", sans-serif",
+          "fontSize": "30px",
+          "lineHeight": "34.5px",
+          "box": {
+            "width": 520,
+            "height": 35,
+            "top": 113
+          }
+        },
+        "actionsTop": 90,
+        "headingTop": 113,
+        "copyTop": 90,
+        "summaryValue": null,
+        "tableCell": null,
+        "numericCell": null,
+        "controls": {
+          "period": null,
+          "search": null,
+          "select": null,
+          "button": null
+        },
+        "tableLayout": null,
+        "numericAlignment": [],
+        "numericTabular": [],
+        "contrast": {
+          "headingOnPage": 13.2,
+          "secondaryOnPage": 5.36,
+          "tableCellOnPanel": null,
+          "navOnPage": 5.36
+        },
+        "horizontalOverflow": 0,
+        "clipped": [],
+        "hasFinNav": true,
+        "hasDemoDisclosure": true,
+        "mobileTableCards": null
+      }
+    },
+    {
+      "label": "1440x900-record-error",
+      "file": "E:\\quanlinx-code\\New folder\\screenshots\\spectrum-v2-phase-04-finance\\1440x900-record-error.png",
+      "metrics": {
+        "viewport": {
+          "innerWidth": 1440,
+          "innerHeight": 900
+        },
+        "fonts": {
+          "inter": true,
+          "spaceGrotesk": true
+        },
+        "heading": {
+          "text": "Invoice not found",
+          "fontFamily": "\"Space Grotesk Variable\", \"Space Grotesk\", sans-serif",
+          "fontSize": "30px",
+          "lineHeight": "34.5px",
+          "box": {
+            "width": 245,
+            "height": 35,
+            "top": 113
+          }
+        },
+        "actionsTop": null,
+        "headingTop": 113,
+        "copyTop": 90,
+        "summaryValue": null,
+        "tableCell": null,
+        "numericCell": null,
+        "controls": {
+          "period": null,
+          "search": null,
+          "select": null,
+          "button": null
+        },
+        "tableLayout": null,
+        "numericAlignment": [],
+        "numericTabular": [],
+        "contrast": {
+          "headingOnPage": 13.2,
+          "secondaryOnPage": 5.36,
+          "tableCellOnPanel": null,
+          "navOnPage": 5.36
+        },
+        "horizontalOverflow": 0,
+        "clipped": [],
+        "hasFinNav": true,
+        "hasDemoDisclosure": true,
+        "mobileTableCards": null
+      }
+    },
+    {
+      "label": "1440x900-reporting",
+      "file": "E:\\quanlinx-code\\New folder\\screenshots\\spectrum-v2-phase-04-finance\\1440x900-reporting.png",
+      "metrics": {
+        "viewport": {
+          "innerWidth": 1440,
+          "innerHeight": 900
+        },
+        "fonts": {
+          "inter": true,
+          "spaceGrotesk": true
+        },
+        "heading": {
+          "text": "Reporting",
+          "fontFamily": "\"Space Grotesk Variable\", \"Space Grotesk\", sans-serif",
+          "fontSize": "30px",
+          "lineHeight": "34.5px",
+          "box": {
+            "width": 632,
+            "height": 35,
+            "top": 113
+          }
+        },
+        "actionsTop": 90,
+        "headingTop": 113,
+        "copyTop": 90,
+        "summaryValue": null,
+        "tableCell": {
+          "fontFamily": "\"Inter Variable\", Inter, sans-serif",
+          "fontSize": "12px",
+          "lineHeight": "18px",
+          "fontVariantNumeric": "normal",
+          "textAlign": "start",
+          "height": "39px"
+        },
+        "numericCell": {
+          "fontFamily": "\"Inter Variable\", Inter, sans-serif",
+          "fontSize": "12px",
+          "lineHeight": "18px",
+          "fontVariantNumeric": "tabular-nums",
+          "textAlign": "right",
+          "height": "39px"
+        },
+        "controls": {
+          "period": null,
+          "search": null,
+          "select": null,
+          "button": null
+        },
+        "tableLayout": {
+          "display": "table",
+          "theadDisplay": "table-header-group",
+          "wrapperWidth": 435,
+          "tableWidth": 435
+        },
+        "numericAlignment": [
+          "right",
+          "right",
+          "right",
+          "right"
+        ],
+        "numericTabular": [
+          "tabular-nums",
+          "tabular-nums",
+          "tabular-nums",
+          "tabular-nums"
+        ],
+        "contrast": {
+          "headingOnPage": 13.2,
+          "secondaryOnPage": 5.36,
+          "tableCellOnPanel": 14.49,
+          "navOnPage": 5.36
+        },
+        "horizontalOverflow": 0,
+        "clipped": [],
+        "hasFinNav": true,
+        "hasDemoDisclosure": true,
+        "mobileTableCards": null
+      }
+    },
+    {
+      "label": "1440x900-reconciliation",
+      "file": "E:\\quanlinx-code\\New folder\\screenshots\\spectrum-v2-phase-04-finance\\1440x900-reconciliation.png",
+      "metrics": {
+        "viewport": {
+          "innerWidth": 1440,
+          "innerHeight": 900
+        },
+        "fonts": {
+          "inter": true,
+          "spaceGrotesk": true
+        },
+        "heading": {
+          "text": "Bank reconciliation",
+          "fontFamily": "\"Space Grotesk Variable\", \"Space Grotesk\", sans-serif",
+          "fontSize": "28px",
+          "lineHeight": "32.2px",
+          "box": null
+        },
+        "actionsTop": null,
+        "headingTop": 171,
+        "copyTop": null,
+        "summaryValue": null,
+        "tableCell": null,
+        "numericCell": null,
+        "controls": {
+          "period": null,
+          "search": null,
+          "select": null,
+          "button": null
+        },
+        "tableLayout": null,
+        "numericAlignment": [],
+        "numericTabular": [],
+        "contrast": {
+          "headingOnPage": null,
+          "secondaryOnPage": null,
+          "tableCellOnPanel": null,
+          "navOnPage": 5.36
+        },
+        "horizontalOverflow": 0,
+        "clipped": [],
+        "hasFinNav": true,
+        "hasDemoDisclosure": true,
+        "mobileTableCards": null
+      }
+    },
+    {
+      "label": "1280x800-dashboard",
+      "file": "E:\\quanlinx-code\\New folder\\screenshots\\spectrum-v2-phase-04-finance\\1280x800-dashboard.png",
+      "metrics": {
+        "viewport": {
+          "innerWidth": 1280,
+          "innerHeight": 800
+        },
+        "fonts": {
+          "inter": true,
+          "spaceGrotesk": true
+        },
+        "heading": {
+          "text": "Business overview",
+          "fontFamily": "\"Space Grotesk Variable\", \"Space Grotesk\", sans-serif",
+          "fontSize": "28.16px",
+          "lineHeight": "32.384px",
+          "box": {
+            "width": 408,
+            "height": 32,
+            "top": 113
+          }
+        },
+        "actionsTop": 90,
+        "headingTop": 113,
+        "copyTop": 90,
+        "summaryValue": {
+          "fontFamily": "\"Space Grotesk Variable\", \"Space Grotesk\", sans-serif",
+          "fontSize": "25.6px",
+          "lineHeight": "29.44px",
+          "fontVariantNumeric": "tabular-nums",
+          "textAlign": "start",
+          "height": "29.4219px"
+        },
+        "tableCell": null,
+        "numericCell": null,
+        "controls": {
+          "period": {
+            "width": 107,
+            "height": 34,
+            "top": 90
+          },
+          "search": null,
+          "select": null,
+          "button": null
+        },
+        "tableLayout": null,
+        "numericAlignment": [],
+        "numericTabular": [],
+        "contrast": {
+          "headingOnPage": 13.2,
+          "secondaryOnPage": 5.36,
+          "tableCellOnPanel": null,
+          "navOnPage": null
+        },
+        "horizontalOverflow": 0,
+        "clipped": [],
+        "hasFinNav": false,
+        "hasDemoDisclosure": true,
+        "mobileTableCards": null
+      }
+    },
+    {
+      "label": "1280x800-transaction-list",
+      "file": "E:\\quanlinx-code\\New folder\\screenshots\\spectrum-v2-phase-04-finance\\1280x800-transaction-list.png",
+      "metrics": {
+        "viewport": {
+          "innerWidth": 1280,
+          "innerHeight": 800
+        },
+        "fonts": {
+          "inter": true,
+          "spaceGrotesk": true
+        },
+        "heading": {
+          "text": "Transactions",
+          "fontFamily": "\"Space Grotesk Variable\", \"Space Grotesk\", sans-serif",
+          "fontSize": "28.16px",
+          "lineHeight": "32.384px",
+          "box": {
+            "width": 602,
+            "height": 32,
+            "top": 113
+          }
+        },
+        "actionsTop": 90,
+        "headingTop": 113,
+        "copyTop": 90,
+        "summaryValue": null,
+        "tableCell": {
+          "fontFamily": "\"Inter Variable\", Inter, sans-serif",
+          "fontSize": "12px",
+          "lineHeight": "18px",
+          "fontVariantNumeric": "normal",
+          "textAlign": "start",
+          "height": "72.5px"
+        },
+        "numericCell": {
+          "fontFamily": "\"Inter Variable\", Inter, sans-serif",
+          "fontSize": "12px",
+          "lineHeight": "18px",
+          "fontVariantNumeric": "tabular-nums",
+          "textAlign": "right",
+          "height": "72.5px"
+        },
+        "controls": {
+          "period": null,
+          "search": {
+            "width": 340,
+            "height": 32,
+            "top": 295
+          },
+          "select": {
+            "width": 121,
+            "height": 32,
+            "top": 295
+          },
+          "button": {
+            "width": 92,
+            "height": 32,
+            "top": 295
+          }
+        },
+        "tableLayout": {
+          "display": "table",
+          "theadDisplay": "table-header-group",
+          "wrapperWidth": 990,
+          "tableWidth": 990
+        },
+        "numericAlignment": [
+          "right",
+          "right",
+          "right",
+          "right"
+        ],
+        "numericTabular": [
+          "tabular-nums",
+          "tabular-nums",
+          "tabular-nums",
+          "tabular-nums"
+        ],
+        "contrast": {
+          "headingOnPage": 13.2,
+          "secondaryOnPage": 5.36,
+          "tableCellOnPanel": 14.49,
+          "navOnPage": 5.36
+        },
+        "horizontalOverflow": 0,
+        "clipped": [],
+        "hasFinNav": true,
+        "hasDemoDisclosure": true,
+        "mobileTableCards": null
+      }
+    },
+    {
+      "label": "1024x768-finance-overview",
+      "file": "E:\\quanlinx-code\\New folder\\screenshots\\spectrum-v2-phase-04-finance\\1024x768-finance-overview.png",
+      "metrics": {
+        "viewport": {
+          "innerWidth": 1024,
+          "innerHeight": 768
+        },
+        "fonts": {
+          "inter": true,
+          "spaceGrotesk": true
+        },
+        "heading": {
+          "text": "Finance overview",
+          "fontFamily": "\"Space Grotesk Variable\", \"Space Grotesk\", sans-serif",
+          "fontSize": "24px",
+          "lineHeight": "27.6px",
+          "box": {
+            "width": 545,
+            "height": 28,
+            "top": 113
+          }
+        },
+        "actionsTop": 90,
+        "headingTop": 113,
+        "copyTop": 90,
+        "summaryValue": {
+          "fontFamily": "\"Space Grotesk Variable\", \"Space Grotesk\", sans-serif",
+          "fontSize": "20px",
+          "lineHeight": "23px",
+          "fontVariantNumeric": "tabular-nums",
+          "textAlign": "start",
+          "height": "23px"
+        },
+        "tableCell": null,
+        "numericCell": null,
+        "controls": {
+          "period": null,
+          "search": null,
+          "select": null,
+          "button": null
+        },
+        "tableLayout": null,
+        "numericAlignment": [],
+        "numericTabular": [],
+        "contrast": {
+          "headingOnPage": 13.2,
+          "secondaryOnPage": 5.36,
+          "tableCellOnPanel": null,
+          "navOnPage": 13.2
+        },
+        "horizontalOverflow": 0,
+        "clipped": [],
+        "hasFinNav": true,
+        "hasDemoDisclosure": true,
+        "mobileTableCards": null
+      }
+    },
+    {
+      "label": "768x1024-reconciliation",
+      "file": "E:\\quanlinx-code\\New folder\\screenshots\\spectrum-v2-phase-04-finance\\768x1024-reconciliation.png",
+      "metrics": {
+        "viewport": {
+          "innerWidth": 768,
+          "innerHeight": 1024
+        },
+        "fonts": {
+          "inter": true,
+          "spaceGrotesk": true
+        },
+        "heading": {
+          "text": "Bank reconciliation",
+          "fontFamily": "\"Space Grotesk Variable\", \"Space Grotesk\", sans-serif",
+          "fontSize": "28px",
+          "lineHeight": "32.2px",
+          "box": null
+        },
+        "actionsTop": null,
+        "headingTop": 162,
+        "copyTop": null,
+        "summaryValue": null,
+        "tableCell": null,
+        "numericCell": null,
+        "controls": {
+          "period": null,
+          "search": null,
+          "select": null,
+          "button": null
+        },
+        "tableLayout": null,
+        "numericAlignment": [],
+        "numericTabular": [],
+        "contrast": {
+          "headingOnPage": null,
+          "secondaryOnPage": null,
+          "tableCellOnPanel": null,
+          "navOnPage": 5.36
+        },
+        "horizontalOverflow": 0,
+        "clipped": [],
+        "hasFinNav": true,
+        "hasDemoDisclosure": true,
+        "mobileTableCards": true
+      }
+    },
+    {
+      "label": "390x844-mobile-dashboard",
+      "file": "E:\\quanlinx-code\\New folder\\screenshots\\spectrum-v2-phase-04-finance\\390x844-mobile-dashboard.png",
+      "metrics": {
+        "viewport": {
+          "innerWidth": 390,
+          "innerHeight": 844
+        },
+        "fonts": {
+          "inter": true,
+          "spaceGrotesk": true
+        },
+        "heading": {
+          "text": "Business overview",
+          "fontFamily": "\"Space Grotesk Variable\", \"Space Grotesk\", sans-serif",
+          "fontSize": "24px",
+          "lineHeight": "27.6px",
+          "box": {
+            "width": 358,
+            "height": 28,
+            "top": 100
+          }
+        },
+        "actionsTop": 182,
+        "headingTop": 100,
+        "copyTop": 77,
+        "summaryValue": {
+          "fontFamily": "\"Space Grotesk Variable\", \"Space Grotesk\", sans-serif",
+          "fontSize": "24px",
+          "lineHeight": "27.6px",
+          "fontVariantNumeric": "tabular-nums",
+          "textAlign": "start",
+          "height": "27.5938px"
+        },
+        "tableCell": null,
+        "numericCell": null,
+        "controls": {
+          "period": {
+            "width": 107,
+            "height": 34,
+            "top": 182
+          },
+          "search": null,
+          "select": null,
+          "button": null
+        },
+        "tableLayout": null,
+        "numericAlignment": [],
+        "numericTabular": [],
+        "contrast": {
+          "headingOnPage": 13.2,
+          "secondaryOnPage": 5.36,
+          "tableCellOnPanel": null,
+          "navOnPage": null
+        },
+        "horizontalOverflow": 0,
+        "clipped": [],
+        "hasFinNav": false,
+        "hasDemoDisclosure": true,
+        "mobileTableCards": true
+      }
+    },
+    {
+      "label": "390x844-mobile-financial-records",
+      "file": "E:\\quanlinx-code\\New folder\\screenshots\\spectrum-v2-phase-04-finance\\390x844-mobile-financial-records.png",
+      "metrics": {
+        "viewport": {
+          "innerWidth": 390,
+          "innerHeight": 844
+        },
+        "fonts": {
+          "inter": true,
+          "spaceGrotesk": true
+        },
+        "heading": {
+          "text": "Customer invoices",
+          "fontFamily": "\"Space Grotesk Variable\", \"Space Grotesk\", sans-serif",
+          "fontSize": "24px",
+          "lineHeight": "27.6px",
+          "box": {
+            "width": 358,
+            "height": 28,
+            "top": 100
+          }
+        },
+        "actionsTop": 181,
+        "headingTop": 100,
+        "copyTop": 77,
+        "summaryValue": {
+          "fontFamily": "\"Space Grotesk Variable\", \"Space Grotesk\", sans-serif",
+          "fontSize": "20px",
+          "lineHeight": "23px",
+          "fontVariantNumeric": "tabular-nums",
+          "textAlign": "start",
+          "height": "23px"
+        },
+        "tableCell": {
+          "fontFamily": "\"Inter Variable\", Inter, sans-serif",
+          "fontSize": "12px",
+          "lineHeight": "18px",
+          "fontVariantNumeric": "normal",
+          "textAlign": "left",
+          "height": "26.5px"
+        },
+        "numericCell": {
+          "fontFamily": "\"Inter Variable\", Inter, sans-serif",
+          "fontSize": "12px",
+          "lineHeight": "18px",
+          "fontVariantNumeric": "tabular-nums",
+          "textAlign": "right",
+          "height": "22px"
+        },
+        "controls": {
+          "period": null,
+          "search": {
+            "width": 332,
+            "height": 32,
+            "top": 635
+          },
+          "select": {
+            "width": 121,
+            "height": 32,
+            "top": 675
+          },
+          "button": {
+            "width": 92,
+            "height": 32,
+            "top": 715
+          }
+        },
+        "tableLayout": {
+          "display": "block",
+          "theadDisplay": "none",
+          "wrapperWidth": 356,
+          "tableWidth": 356
+        },
+        "numericAlignment": [
+          "right",
+          "right",
+          "right",
+          "right"
+        ],
+        "numericTabular": [
+          "tabular-nums",
+          "tabular-nums",
+          "tabular-nums",
+          "tabular-nums"
+        ],
+        "contrast": {
+          "headingOnPage": 13.2,
+          "secondaryOnPage": 5.36,
+          "tableCellOnPanel": 14.49,
+          "navOnPage": 5.36
+        },
+        "horizontalOverflow": 0,
+        "clipped": [],
+        "hasFinNav": true,
+        "hasDemoDisclosure": true,
+        "mobileTableCards": true
+      }
+    },
+    {
+      "label": "390x844-mobile-invoice-composition",
+      "file": "E:\\quanlinx-code\\New folder\\screenshots\\spectrum-v2-phase-04-finance\\390x844-mobile-invoice-composition.png",
+      "metrics": {
+        "viewport": {
+          "innerWidth": 390,
+          "innerHeight": 844
+        },
+        "fonts": {
+          "inter": true,
+          "spaceGrotesk": true
+        },
+        "heading": {
+          "text": "New customer invoice",
+          "fontFamily": "\"Space Grotesk Variable\", \"Space Grotesk\", sans-serif",
+          "fontSize": "24px",
+          "lineHeight": "27.6px",
+          "box": {
+            "width": 358,
+            "height": 28,
+            "top": 100
+          }
+        },
+        "actionsTop": 181,
+        "headingTop": 100,
+        "copyTop": 77,
+        "summaryValue": null,
+        "tableCell": null,
+        "numericCell": null,
+        "controls": {
+          "period": null,
+          "search": null,
+          "select": null,
+          "button": null
+        },
+        "tableLayout": null,
+        "numericAlignment": [],
+        "numericTabular": [],
+        "contrast": {
+          "headingOnPage": 13.2,
+          "secondaryOnPage": 5.36,
+          "tableCellOnPanel": null,
+          "navOnPage": 5.36
+        },
+        "horizontalOverflow": 0,
+        "clipped": [],
+        "hasFinNav": true,
+        "hasDemoDisclosure": true,
+        "mobileTableCards": true
+      }
+    },
+    {
+      "label": "1440x900-loading-invoices",
+      "file": "E:\\quanlinx-code\\New folder\\screenshots\\spectrum-v2-phase-04-finance\\1440x900-loading-invoices.png",
+      "metrics": {
+        "immediate": true,
+        "capturedWhileSkeletonVisible": true,
+        "horizontalOverflow": 0
+      }
+    }
+  ],
+  "issues": []
+}

@@ -1,9 +1,12 @@
 import { useState } from "react";
 import { useMutation, useQuery } from "@tanstack/react-query";
+import { Link } from "react-router-dom";
 import { Badge, Button, EmptyState, SelectField, Surface, TextInput } from "../../components/ui/Primitives";
 import { reconciliationDifference } from "../operations";
 import { SpecializedPageFrame, useSpecializedContext } from "../SpecializedContext";
 import type { SpecializedPageProps } from "../contracts";
+import { FinanceNav } from "../../finance/FinanceLayout";
+import "../../finance/finance.css";
 
 const journals = [
   { value: "bank-hbl", label: "Bank · HBL demo journal" },
@@ -43,7 +46,16 @@ export function ReconciliationWorkspacePage({ definition }: SpecializedPageProps
   const undo = useMutation({ mutationFn: (entryId: string) => providers.specializedWorkspace.setReconciliationConfirmed(entryId, false).then(() => { showToast("Mock reconciliation undone"); invalidate(); }).catch((caught: unknown) => setError(caught instanceof Error ? caught.message : "Undo failed.")) });
 
   return (
-    <SpecializedPageFrame definition={definition} actions={<Badge tone="warning">No accounting entries are posted</Badge>}>
+    <div className="finance-reconciliation">
+      <FinanceNav />
+      <p className="fin-demo">
+        <span className="fin-demo__dot" aria-hidden="true" />
+        Presentation-only reconciliation · simulated matches, no accounting entries are posted
+      </p>
+      <SpecializedPageFrame
+        definition={definition}
+        actions={<><Link className="button button--secondary" to="/finance">Finance overview</Link><Badge tone="warning">No accounting entries are posted</Badge></>}
+      >
       <div className="specialized-grid">
         <div className="specialized-stack">
           <Surface>
@@ -111,6 +123,7 @@ export function ReconciliationWorkspacePage({ definition }: SpecializedPageProps
           ) : <EmptyState title="Select a statement line" description="Choose a line to see suggested invoice, bill and payment matches." />}
         </Surface>
       </div>
-    </SpecializedPageFrame>
+      </SpecializedPageFrame>
+    </div>
   );
 }
