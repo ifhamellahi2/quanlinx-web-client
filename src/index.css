@@ -1230,6 +1230,8 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
 .settings-nav__link:hover { background: var(--paper); }
 .settings-nav__link.is-active { background: var(--paper); border: 1px solid var(--border); color: var(--action); }
 .settings-nav__link .badge { flex: none; font-size: 9px; padding: 1px 5px; }
+.settings-nav__divider { height: 1px; margin: 6px 4px; background: var(--border); }
+.settings-nav__link--utility { color: var(--muted); }
 .settings-content { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
 .settings-back { align-self: flex-start; color: var(--muted); font-size: 11px; text-decoration: none; }
 .settings-back:hover { color: var(--ink); text-decoration: underline; }

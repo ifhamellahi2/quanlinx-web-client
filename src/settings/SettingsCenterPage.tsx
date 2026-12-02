@@ -7,6 +7,7 @@ import { ConfirmationDialog } from "../components/ui/Interactions";
 import { useProviders, useToast } from "../app/AppProviders";
 import { useWorkspace } from "../features/workspace/WorkspaceProvider";
 import { getApplicationState, getConfiguredApplicationIds } from "../applications/state";
+import { ADMIN_ROLES } from "../administration/contracts";
 import { applicationCatalogById } from "../applications/catalog";
 import { canConfigureApplication, isInstalledState } from "../applications/contracts";
 import { settingsCatalog, settingsFieldsById } from "./metadata";
@@ -212,6 +213,31 @@ export function SettingsCenterPage({ applicationId }: Props) {
                 </Link>
               );
             })}
+            <div className="settings-nav__divider" aria-hidden="true" />
+            <Link
+              to="/apps"
+              className="settings-nav__link settings-nav__link--utility"
+              onClick={(event) => {
+                if (!dirty) return;
+                event.preventDefault();
+                go("/apps");
+              }}
+            >
+              <span>Application Center</span>
+            </Link>
+            {role === ADMIN_ROLES.admin && (
+              <Link
+                to="/admin/users"
+                className="settings-nav__link settings-nav__link--utility"
+                onClick={(event) => {
+                  if (!dirty) return;
+                  event.preventDefault();
+                  go("/admin/users");
+                }}
+              >
+                <span>Administration</span>
+              </Link>
+            )}
           </nav>
         )}
 

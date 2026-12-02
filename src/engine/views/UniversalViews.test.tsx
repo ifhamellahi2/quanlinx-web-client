@@ -30,10 +30,17 @@ const model: ModelDefinition = {
   workflow: { field: "status", stages },
 };
 
+// Dates stay relative to today so the overdue/upcoming filters never depend on the calendar.
+const daysFromNow = (days: number) => {
+  const date = new Date();
+  date.setDate(date.getDate() + days);
+  return date.toISOString().slice(0, 10);
+};
+
 const records: EngineRecord[] = [
-  { id: "r1", model: "demo.record", values: { name: "Record one", status: "new", category: "A", amount: 100, date: "2026-11-28", owner: "Amina" } },
-  { id: "r2", model: "demo.record", values: { name: "Record two", status: "done", category: "A", amount: 200, date: "2026-11-29", owner: "Bilal" } },
-  { id: "r3", model: "demo.record", values: { name: "Record three", status: "new", category: "B", amount: 300, date: "2026-12-01", owner: "Amina" } },
+  { id: "r1", model: "demo.record", values: { name: "Record one", status: "new", category: "A", amount: 100, date: daysFromNow(-3), owner: "Amina" } },
+  { id: "r2", model: "demo.record", values: { name: "Record two", status: "done", category: "A", amount: 200, date: daysFromNow(-2), owner: "Bilal" } },
+  { id: "r3", model: "demo.record", values: { name: "Record three", status: "new", category: "B", amount: 300, date: daysFromNow(5), owner: "Amina" } },
 ];
 
 describe("universal secondary view renderers", () => {

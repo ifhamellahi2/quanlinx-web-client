@@ -139,7 +139,7 @@ const generalCategories: SettingsCategory[] = [
           select("user.workspace.defaultWorkspace", "Default workspace", "Page shown after sign-in.", "user", "/", options(["/", "Business overview"], ["/contacts", "Contacts"], ["/apps", "Application Center"])),
           multi("user.workspace.shortcuts", "Navigation shortcuts", "Preferred shortcuts; visibility is simulated.", "user", ["dashboard", "contacts"], options(["dashboard", "Overview"], ["contacts", "Contacts"], ["apps", "Application Center"], ["settings", "Settings"])),
           bool("user.workspace.reducedMotion", "Reduce motion", "Requests reduced animation where supported.", "user", false, { help: "A preference only; the design system does not add a new theme." }),
-        ]),
+        ], { actions: [{ id: "open-user-notifications", label: "Open notification preferences", path: "/settings/notifications" }] }),
       ]),
     ],
   },
