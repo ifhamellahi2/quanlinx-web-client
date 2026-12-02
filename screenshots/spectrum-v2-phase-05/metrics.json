@@ -1,0 +1,744 @@
+{
+  "results": [
+    {
+      "label": "1440x900-dashboard",
+      "file": "E:\\quanlinx-code\\New folder\\screenshots\\spectrum-v2-phase-05\\after\\1440x900-dashboard.png",
+      "metrics": {
+        "viewport": {
+          "innerWidth": 1440,
+          "innerHeight": 900
+        },
+        "horizontalOverflow": 0,
+        "clipped": [],
+        "panelBodies": [],
+        "controls": [],
+        "chart": {
+          "columns": 7,
+          "rows": 14,
+          "filledDots": 73,
+          "labels": [
+            "1–4",
+            "5–8",
+            "9–12",
+            "13–16",
+            "17–20",
+            "21–24",
+            "25–30"
+          ],
+          "values": [
+            "160K",
+            "185K",
+            "198K",
+            "207K",
+            "216K",
+            "240K",
+            "265K"
+          ],
+          "ticks": [
+            "PKR 280K",
+            "PKR 140K",
+            "PKR 0"
+          ],
+          "caption": "Each dot ≈ PKR 20,000Column totals are rounded for display; exact values appear on hover and in the chart summary.",
+          "tooltip": "1–4 · PKR 160,000",
+          "width": 729,
+          "labelOverflow": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ]
+        },
+        "heading": "Business overview",
+        "headerTextBottom": 147,
+        "headerActionsBottom": null,
+        "hasFinanceNav": false,
+        "hasLegacySpecializedBanner": false,
+        "recordRows": 0,
+        "emptyStates": 0,
+        "htmlLang": "en"
+      }
+    },
+    {
+      "label": "1440x900-finance-overview",
+      "file": "E:\\quanlinx-code\\New folder\\screenshots\\spectrum-v2-phase-05\\after\\1440x900-finance-overview.png",
+      "metrics": {
+        "viewport": {
+          "innerWidth": 1440,
+          "innerHeight": 900
+        },
+        "horizontalOverflow": 0,
+        "clipped": [],
+        "panelBodies": [],
+        "controls": [],
+        "chart": null,
+        "heading": "Finance overview",
+        "headerTextBottom": 147,
+        "headerActionsBottom": null,
+        "hasFinanceNav": true,
+        "hasLegacySpecializedBanner": false,
+        "recordRows": 0,
+        "emptyStates": 0,
+        "htmlLang": "en"
+      }
+    },
+    {
+      "label": "1440x900-invoices",
+      "file": "E:\\quanlinx-code\\New folder\\screenshots\\spectrum-v2-phase-05\\after\\1440x900-invoices.png",
+      "metrics": {
+        "viewport": {
+          "innerWidth": 1440,
+          "innerHeight": 900
+        },
+        "horizontalOverflow": 0,
+        "clipped": [],
+        "panelBodies": [],
+        "controls": [],
+        "chart": null,
+        "heading": "Customer invoices",
+        "headerTextBottom": 147,
+        "headerActionsBottom": null,
+        "hasFinanceNav": true,
+        "hasLegacySpecializedBanner": false,
+        "recordRows": 0,
+        "emptyStates": 0,
+        "htmlLang": "en"
+      }
+    },
+    {
+      "label": "1440x900-reporting",
+      "file": "E:\\quanlinx-code\\New folder\\screenshots\\spectrum-v2-phase-05\\after\\1440x900-reporting.png",
+      "metrics": {
+        "viewport": {
+          "innerWidth": 1440,
+          "innerHeight": 900
+        },
+        "horizontalOverflow": 0,
+        "clipped": [],
+        "panelBodies": [],
+        "controls": [],
+        "chart": null,
+        "heading": "Reporting",
+        "headerTextBottom": 147,
+        "headerActionsBottom": null,
+        "hasFinanceNav": true,
+        "hasLegacySpecializedBanner": false,
+        "recordRows": 0,
+        "emptyStates": 0,
+        "htmlLang": "en"
+      }
+    },
+    {
+      "label": "1440x900-reconciliation",
+      "file": "E:\\quanlinx-code\\New folder\\screenshots\\spectrum-v2-phase-05\\after\\1440x900-reconciliation.png",
+      "metrics": {
+        "viewport": {
+          "innerWidth": 1440,
+          "innerHeight": 900
+        },
+        "horizontalOverflow": 0,
+        "clipped": [],
+        "panelBodies": [
+          [
+            24,
+            24,
+            24,
+            24
+          ],
+          [
+            24,
+            24,
+            24,
+            24
+          ],
+          [
+            24,
+            24,
+            24,
+            24
+          ]
+        ],
+        "controls": [
+          {
+            "label": "Finance overview",
+            "height": 38
+          },
+          {
+            "label": "Bank · HBL demo journal",
+            "height": 38
+          },
+          {
+            "label": "Select invoice, bill or payment",
+            "height": 38
+          },
+          {
+            "label": "",
+            "height": 38
+          },
+          {
+            "label": "INV-2026-084 · PKR 159,000",
+            "height": 38
+          },
+          {
+            "label": "Record mock match",
+            "height": 38
+          },
+          {
+            "label": "Clear",
+            "height": 38
+          }
+        ],
+        "chart": null,
+        "heading": "Bank reconciliation",
+        "headerTextBottom": 200,
+        "headerActionsBottom": 200,
+        "hasFinanceNav": true,
+        "hasLegacySpecializedBanner": false,
+        "recordRows": 3,
+        "emptyStates": 1,
+        "htmlLang": "en"
+      }
+    },
+    {
+      "label": "1440x900-reconciliation-confirmed",
+      "file": "E:\\quanlinx-code\\New folder\\screenshots\\spectrum-v2-phase-05\\after\\1440x900-reconciliation-confirmed.png",
+      "metrics": {
+        "viewport": {
+          "innerWidth": 1440,
+          "innerHeight": 900
+        },
+        "horizontalOverflow": 0,
+        "clipped": [],
+        "panelBodies": [
+          [
+            24,
+            24,
+            24,
+            24
+          ],
+          [
+            24,
+            24,
+            24,
+            24
+          ],
+          [
+            24,
+            24,
+            24,
+            24
+          ]
+        ],
+        "controls": [
+          {
+            "label": "Finance overview",
+            "height": 38
+          },
+          {
+            "label": "Bank · HBL demo journal",
+            "height": 38
+          },
+          {
+            "label": "Select invoice, bill or payment",
+            "height": 38
+          },
+          {
+            "label": "",
+            "height": 38
+          },
+          {
+            "label": "INV-2026-084 · PKR 159,000",
+            "height": 38
+          },
+          {
+            "label": "Record mock match",
+            "height": 38
+          },
+          {
+            "label": "Clear",
+            "height": 38
+          },
+          {
+            "label": "Confirm",
+            "height": 36
+          },
+          {
+            "label": "Undo",
+            "height": 36
+          }
+        ],
+        "chart": null,
+        "heading": "Bank reconciliation",
+        "headerTextBottom": -295,
+        "headerActionsBottom": -295,
+        "hasFinanceNav": true,
+        "hasLegacySpecializedBanner": false,
+        "recordRows": 4,
+        "emptyStates": 0,
+        "htmlLang": "en"
+      }
+    },
+    {
+      "label": "1440x900-field-service-list",
+      "file": "E:\\quanlinx-code\\New folder\\screenshots\\spectrum-v2-phase-05\\after\\1440x900-field-service-list.png",
+      "metrics": {
+        "viewport": {
+          "innerWidth": 1440,
+          "innerHeight": 900
+        },
+        "horizontalOverflow": 0,
+        "clipped": [],
+        "panelBodies": [],
+        "controls": [],
+        "chart": null,
+        "heading": "Service job",
+        "headerTextBottom": 125,
+        "headerActionsBottom": null,
+        "hasFinanceNav": false,
+        "hasLegacySpecializedBanner": false,
+        "recordRows": 0,
+        "emptyStates": 0,
+        "htmlLang": "en"
+      }
+    },
+    {
+      "label": "1440x900-field-service-form",
+      "file": "E:\\quanlinx-code\\New folder\\screenshots\\spectrum-v2-phase-05\\after\\1440x900-field-service-form.png",
+      "metrics": {
+        "viewport": {
+          "innerWidth": 1440,
+          "innerHeight": 900
+        },
+        "horizontalOverflow": 0,
+        "clipped": [],
+        "panelBodies": [],
+        "controls": [],
+        "chart": null,
+        "heading": "Service job",
+        "headerTextBottom": 125,
+        "headerActionsBottom": null,
+        "hasFinanceNav": false,
+        "hasLegacySpecializedBanner": false,
+        "recordRows": 0,
+        "emptyStates": 0,
+        "htmlLang": "en"
+      }
+    },
+    {
+      "label": "1440x900-dispatch-board-unsupported",
+      "file": "E:\\quanlinx-code\\New folder\\screenshots\\spectrum-v2-phase-05\\after\\1440x900-dispatch-board-unsupported.png",
+      "metrics": {
+        "viewport": {
+          "innerWidth": 1440,
+          "innerHeight": 900
+        },
+        "horizontalOverflow": 0,
+        "clipped": [],
+        "panelBodies": [
+          [
+            24,
+            24,
+            24,
+            24
+          ],
+          [
+            24,
+            24,
+            24,
+            24
+          ]
+        ],
+        "controls": [
+          {
+            "label": "Open service jobs",
+            "height": 36
+          },
+          {
+            "label": "Application Center",
+            "height": 36
+          }
+        ],
+        "chart": null,
+        "heading": "Dispatch board",
+        "headerTextBottom": 200,
+        "headerActionsBottom": 200,
+        "hasFinanceNav": false,
+        "hasLegacySpecializedBanner": false,
+        "recordRows": 0,
+        "emptyStates": 0,
+        "htmlLang": "en"
+      }
+    },
+    {
+      "label": "1440x900-app-center",
+      "file": "E:\\quanlinx-code\\New folder\\screenshots\\spectrum-v2-phase-05\\after\\1440x900-app-center.png",
+      "metrics": {
+        "viewport": {
+          "innerWidth": 1440,
+          "innerHeight": 900
+        },
+        "horizontalOverflow": 0,
+        "clipped": [],
+        "panelBodies": [],
+        "controls": [],
+        "chart": null,
+        "heading": "Application Center",
+        "headerTextBottom": -1259,
+        "headerActionsBottom": null,
+        "hasFinanceNav": false,
+        "hasLegacySpecializedBanner": false,
+        "recordRows": 0,
+        "emptyStates": 0,
+        "htmlLang": "en"
+      }
+    },
+    {
+      "label": "1440x900-settings-field-service",
+      "file": "E:\\quanlinx-code\\New folder\\screenshots\\spectrum-v2-phase-05\\after\\1440x900-settings-field-service.png",
+      "metrics": {
+        "viewport": {
+          "innerWidth": 1440,
+          "innerHeight": 900
+        },
+        "horizontalOverflow": 0,
+        "clipped": [],
+        "panelBodies": [],
+        "controls": [],
+        "chart": null,
+        "heading": "Field Service configuration",
+        "headerTextBottom": 162,
+        "headerActionsBottom": null,
+        "hasFinanceNav": false,
+        "hasLegacySpecializedBanner": false,
+        "recordRows": 0,
+        "emptyStates": 0,
+        "htmlLang": "en"
+      }
+    },
+    {
+      "label": "1440x900-dynamic-sidebar",
+      "file": "E:\\quanlinx-code\\New folder\\screenshots\\spectrum-v2-phase-05\\after\\1440x900-dynamic-sidebar.png",
+      "metrics": {
+        "viewport": {
+          "innerWidth": 1440,
+          "innerHeight": 900
+        },
+        "horizontalOverflow": 0,
+        "clipped": [],
+        "panelBodies": [],
+        "controls": [],
+        "chart": null,
+        "heading": "Service job",
+        "headerTextBottom": 125,
+        "headerActionsBottom": null,
+        "hasFinanceNav": false,
+        "hasLegacySpecializedBanner": false,
+        "recordRows": 0,
+        "emptyStates": 0,
+        "htmlLang": "en"
+      }
+    },
+    {
+      "label": "1024x768-reconciliation",
+      "file": "E:\\quanlinx-code\\New folder\\screenshots\\spectrum-v2-phase-05\\after\\1024x768-reconciliation.png",
+      "metrics": {
+        "viewport": {
+          "innerWidth": 1024,
+          "innerHeight": 768
+        },
+        "horizontalOverflow": 0,
+        "clipped": [],
+        "panelBodies": [
+          [
+            24,
+            24,
+            24,
+            24
+          ],
+          [
+            24,
+            24,
+            24,
+            24
+          ],
+          [
+            24,
+            24,
+            24,
+            24
+          ]
+        ],
+        "controls": [
+          {
+            "label": "Finance overview",
+            "height": 38
+          },
+          {
+            "label": "Bank · HBL demo journal",
+            "height": 38
+          },
+          {
+            "label": "Select invoice, bill or payment",
+            "height": 38
+          },
+          {
+            "label": "",
+            "height": 38
+          },
+          {
+            "label": "INV-2026-084 · PKR 159,000",
+            "height": 38
+          },
+          {
+            "label": "Record mock match",
+            "height": 38
+          },
+          {
+            "label": "Clear",
+            "height": 38
+          }
+        ],
+        "chart": null,
+        "heading": "Bank reconciliation",
+        "headerTextBottom": 200,
+        "headerActionsBottom": 200,
+        "hasFinanceNav": true,
+        "hasLegacySpecializedBanner": false,
+        "recordRows": 3,
+        "emptyStates": 1,
+        "htmlLang": "en"
+      }
+    },
+    {
+      "label": "768x1024-reconciliation",
+      "file": "E:\\quanlinx-code\\New folder\\screenshots\\spectrum-v2-phase-05\\after\\768x1024-reconciliation.png",
+      "metrics": {
+        "viewport": {
+          "innerWidth": 768,
+          "innerHeight": 1024
+        },
+        "horizontalOverflow": 0,
+        "clipped": [],
+        "panelBodies": [
+          [
+            24,
+            24,
+            24,
+            24
+          ],
+          [
+            24,
+            24,
+            24,
+            24
+          ],
+          [
+            24,
+            24,
+            24,
+            24
+          ]
+        ],
+        "controls": [
+          {
+            "label": "Finance overview",
+            "height": 44
+          },
+          {
+            "label": "Bank · HBL demo journal",
+            "height": 44
+          },
+          {
+            "label": "Select invoice, bill or payment",
+            "height": 44
+          },
+          {
+            "label": "",
+            "height": 44
+          },
+          {
+            "label": "INV-2026-084 · PKR 159,000",
+            "height": 44
+          },
+          {
+            "label": "Record mock match",
+            "height": 44
+          },
+          {
+            "label": "Clear",
+            "height": 44
+          }
+        ],
+        "chart": null,
+        "heading": "Bank reconciliation",
+        "headerTextBottom": 191,
+        "headerActionsBottom": 191,
+        "hasFinanceNav": true,
+        "hasLegacySpecializedBanner": false,
+        "recordRows": 3,
+        "emptyStates": 1,
+        "htmlLang": "en"
+      }
+    },
+    {
+      "label": "390x844-mobile-dashboard",
+      "file": "E:\\quanlinx-code\\New folder\\screenshots\\spectrum-v2-phase-05\\after\\390x844-mobile-dashboard.png",
+      "metrics": {
+        "viewport": {
+          "innerWidth": 407,
+          "innerHeight": 881
+        },
+        "horizontalOverflow": 0,
+        "clipped": [],
+        "panelBodies": [],
+        "controls": [],
+        "chart": {
+          "columns": 7,
+          "rows": 14,
+          "filledDots": 73,
+          "labels": [
+            "1–4",
+            "5–8",
+            "9–12",
+            "13–16",
+            "17–20",
+            "21–24",
+            "25–30"
+          ],
+          "values": [
+            "160K",
+            "185K",
+            "198K",
+            "207K",
+            "216K",
+            "240K",
+            "265K"
+          ],
+          "ticks": [
+            "PKR 280K",
+            "PKR 140K",
+            "PKR 0"
+          ],
+          "caption": "Each dot ≈ PKR 20,000Column totals are rounded for display; exact values appear on hover and in the chart summary.",
+          "tooltip": "1–4 · PKR 160,000",
+          "width": 330,
+          "labelOverflow": [
+            false,
+            false,
+            false,
+            false,
+            false,
+            false,
+            false
+          ]
+        },
+        "heading": "Business overview",
+        "headerTextBottom": 127,
+        "headerActionsBottom": null,
+        "hasFinanceNav": false,
+        "hasLegacySpecializedBanner": false,
+        "recordRows": 0,
+        "emptyStates": 0,
+        "htmlLang": "en"
+      }
+    },
+    {
+      "label": "390x844-mobile-reconciliation",
+      "file": "E:\\quanlinx-code\\New folder\\screenshots\\spectrum-v2-phase-05\\after\\390x844-mobile-reconciliation.png",
+      "metrics": {
+        "viewport": {
+          "innerWidth": 390,
+          "innerHeight": 844
+        },
+        "horizontalOverflow": 0,
+        "clipped": [],
+        "panelBodies": [
+          [
+            16,
+            16,
+            16,
+            16
+          ],
+          [
+            16,
+            16,
+            16,
+            16
+          ],
+          [
+            16,
+            16,
+            16,
+            16
+          ]
+        ],
+        "controls": [
+          {
+            "label": "Finance overview",
+            "height": 44
+          },
+          {
+            "label": "Bank · HBL demo journal",
+            "height": 44
+          },
+          {
+            "label": "Select invoice, bill or payment",
+            "height": 44
+          },
+          {
+            "label": "",
+            "height": 44
+          },
+          {
+            "label": "INV-2026-084 · PKR 159,000",
+            "height": 44
+          },
+          {
+            "label": "Record mock match",
+            "height": 44
+          },
+          {
+            "label": "Clear",
+            "height": 44
+          }
+        ],
+        "chart": null,
+        "heading": "Bank reconciliation",
+        "headerTextBottom": 203,
+        "headerActionsBottom": 259,
+        "hasFinanceNav": true,
+        "hasLegacySpecializedBanner": false,
+        "recordRows": 3,
+        "emptyStates": 1,
+        "htmlLang": "en"
+      }
+    },
+    {
+      "label": "390x844-mobile-field-service-list",
+      "file": "E:\\quanlinx-code\\New folder\\screenshots\\spectrum-v2-phase-05\\after\\390x844-mobile-field-service-list.png",
+      "metrics": {
+        "viewport": {
+          "innerWidth": 390,
+          "innerHeight": 844
+        },
+        "horizontalOverflow": 0,
+        "clipped": [],
+        "panelBodies": [],
+        "controls": [],
+        "chart": null,
+        "heading": "Service job",
+        "headerTextBottom": 107,
+        "headerActionsBottom": null,
+        "hasFinanceNav": false,
+        "hasLegacySpecializedBanner": false,
+        "recordRows": 0,
+        "emptyStates": 0,
+        "htmlLang": "en"
+      }
+    }
+  ],
+  "issues": []
+}

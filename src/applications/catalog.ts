@@ -284,6 +284,22 @@ const rawCatalog: ApplicationMetadata[] = [
     permissionRequirements: permissions(), releaseNotes: ["Vehicle list"], dependencyChanges: [], compatibilityWarnings: [], dashboardWidgets: [],
   },
   {
+    id: "field-service", name: "Field Service", description: "On-site service jobs, technicians, dispatch and visit history.", category: "Services",
+    icon: "wrench", accent: "sage", publisher: "QuanLinx Partner", version: "1.0.0", availableVersion: "1.0.0", initialState: "installed",
+    dependencies: [req("contacts"), opt("inventory")], supportedModels: ["field.service.job", "field.service.visit"], views: ["list", "form", "kanban", "calendar"],
+    navigation: [
+      group("field-service-dispatch", "Dispatch", [
+        item("field-service-jobs", "Service jobs", "/data/field.service.job"),
+        item("field-service-visits", "Visit history", "/data/field.service.visit"),
+      ]),
+      group("field-service-customers", "Customers", [item("field-service-contacts", "Contacts", "/contacts")]),
+    ],
+    settings: settingsFor("field-service", [["dispatch", "Dispatch rules", ["Assignment order", "Travel buffer", "Emergency jobs"]], ["sla", "Service levels", ["Response targets", "Escalation", "Working hours"]]]),
+    features: [{ id: "dispatch", label: "Dispatch board", description: "Route synthetic service jobs to technicians.", enabledByDefault: true }],
+    compatibility: { minClientVersion: "0.1.0", supportedCompanies: ALL_COMPANIES, notes: "Synthetic service metadata used to prove dynamic menus, views and unsupported interfaces." },
+    permissionRequirements: permissions(), releaseNotes: ["Metadata-declared menus and submenus", "Dispatch board placeholder"], dependencyChanges: ["Contacts 1.8 or newer"], compatibilityWarnings: [], dashboardWidgets: [],
+  },
+  {
     id: "studio", name: "Field Studio", description: "Metadata-driven field and widget catalogue for builders.", category: "Developer",
     icon: "grid", accent: "iris", publisher: "QuanLinx Platform", version: "1.4.0", availableVersion: "1.4.0", initialState: "installed", platform: true,
     dependencies: [], supportedModels: ["demo.widget-lab"], views: ["list", "form", "kanban", "calendar", "graph", "pivot", "activity"],

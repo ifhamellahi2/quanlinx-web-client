@@ -1,6 +1,6 @@
 .specialized-page {
   display: grid;
-  gap: var(--space-5);
+  gap: var(--space-6);
 }
 
 .specialized-banner {
@@ -15,7 +15,7 @@
 
 .specialized-grid {
   display: grid;
-  gap: var(--space-5);
+  gap: var(--space-6);
   grid-template-columns: minmax(0, 2fr) minmax(280px, 1fr);
 }
 
@@ -257,7 +257,7 @@
 
 .specialized-timeline {
   display: grid;
-  gap: var(--space-5);
+  gap: var(--space-6);
   grid-template-columns: minmax(180px, 0.55fr) minmax(0, 2fr);
 }
 

@@ -12,11 +12,7 @@ const definitionSchema = z.object({
   requiredApplications: z.array(z.string().min(1)),
   requiredFeatures: z.array(z.string().min(1)),
   requiredPermissions: z.array(z.string().min(1)),
-  layoutType: z.enum([
-    "pos-workspace", "scan-workspace", "workstation", "reconciliation",
-    "document-library", "communication", "timeline", "wizard",
-    "document-preview", "configuration",
-  ]),
+  layoutType: z.string().min(1),
   actions: z.array(z.string().min(1)).min(1),
   dataRequirements: z.array(z.string().min(1)).min(1),
   deviceLayouts: z.array(z.enum(["desktop", "tablet", "mobile", "touch"])).min(1),

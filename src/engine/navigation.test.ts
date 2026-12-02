@@ -29,4 +29,28 @@ describe("metadata-driven model navigation", () => {
     expect(retail.some((application) => application.id === "accounting")).toBe(false);
     expect(retail.some((application) => application.id === "manufacturing")).toBe(false);
   });
+
+  it("keeps metadata menus and only fills in undeclared models", async () => {
+    const current: NavigationApplication[] = [
+      {
+        id: "field-service", name: "Field Service", installed: true, enabled: true,
+        items: [{ id: "dispatch", label: "Dispatch", enabled: true, children: [
+          { id: "jobs", label: "Service jobs", path: "/data/field.service.job", enabled: true },
+          { id: "visits", label: "Visit history", path: "/data/field.service.visit", enabled: true },
+        ] }],
+      },
+      {
+        id: "inventory", name: "Inventory", installed: true, enabled: true,
+        items: [{ id: "products", label: "Products", path: "/data/product.product", enabled: true }],
+      },
+    ];
+    const navigation = await addModelNavigation(current, createMockEngineProvider(), "company-1", "Workspace administrator");
+    const fieldService = navigation.find((application) => application.id === "field-service");
+    expect(fieldService?.items.map((item) => item.label)).toEqual(["Dispatch"]);
+    expect(fieldService?.items[0].children?.map((item) => item.label)).toEqual(["Service jobs", "Visit history"]);
+
+    const inventory = navigation.find((application) => application.id === "inventory");
+    const records = inventory?.items.find((item) => item.label === "Records");
+    expect(records?.children?.map((item) => item.label)).toEqual(["Inventory position"]);
+  });
 });

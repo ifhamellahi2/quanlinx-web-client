@@ -37,6 +37,11 @@ export function createModelActionRegistry(provider: EngineDataProvider, model: M
         if (recordId === undefined) throw new Error("Choose a manufacturing order first.");
         await assertActionResult(await provider.transition(model.id, recordId, "in_progress", companyId, role));
       }, context);
+    } else if (action.handler === "field.job.start") {
+      registerAction(registry, action, async ({ recordId }) => {
+        if (recordId === undefined) throw new Error("Choose a service job first.");
+        await assertActionResult(await provider.transition(model.id, recordId, "in_progress", companyId, role));
+      }, context);
     } else if (action.handler === "activity.complete") {
       registerAction(registry, action, async ({ recordId, values }) => {
         if (recordId === undefined || !values) throw new Error("Choose an activity first.");

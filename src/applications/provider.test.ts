@@ -17,7 +17,7 @@ beforeEach(() => {
 describe("mock application lifecycle", () => {
   it("lists the full catalog with installation and access flags", async () => {
     const apps = await provider.listApplications("company-1", admin);
-    expect(apps).toHaveLength(26);
+    expect(apps).toHaveLength(27);
     expect(apps.find((app) => app.id === "contacts")?.installed).toBe(true);
     expect(apps.find((app) => app.id === "crm")?.installed).toBe(false);
     expect(apps.find((app) => app.id === "fleet")?.state).toBe("available");

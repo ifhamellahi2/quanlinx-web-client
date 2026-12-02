@@ -112,6 +112,16 @@ export const specializedInterfaces: SpecializedInterfaceDefinition[] = parseSpec
     dataRequirements: ["field-metadata", "view-metadata", "menu-metadata", "conditions"],
     deviceLayouts: ["desktop", "tablet", "mobile"], loadingBehavior: "inline", fallback: "explanation",
   },
+  {
+    id: "dispatch-board", moduleId: "field-service", label: "Dispatch board", description: "Specialized technician dispatch layout registered before its renderer ships.",
+    group: "Operations", applicationId: "field-service", route: "/work/dispatch-board",
+    requiredApplications: ["field-service"], requiredFeatures: [],
+    requiredPermissions: [],
+    layoutType: "dispatch-board",
+    actions: ["assign-technician", "reschedule", "start-job", "complete-job"],
+    dataRequirements: ["service-jobs", "technicians", "service-sites", "dispatch-slots"],
+    deviceLayouts: ["desktop", "tablet"], loadingBehavior: "workspace-skeleton", fallback: "pending-feature",
+  },
 ]);
 
 export const specializedInterfaceById = new Map(specializedInterfaces.map((item) => [item.id, item]));

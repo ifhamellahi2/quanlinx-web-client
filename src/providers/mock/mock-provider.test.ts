@@ -103,6 +103,10 @@ describe("mock authentication provider", () => {
     expect(memberReport?.enabled).toBe(false);
     expect(adminReport?.enabled).toBe(true);
 
+    const fieldService = adminNavigation.find((app) => app.id === "field-service");
+    expect(fieldService?.items.map((item) => item.label)).toEqual(["Dispatch", "Customers", "Dispatch board"]);
+    expect(fieldService?.items[0].children?.map((item) => item.path)).toEqual(["/data/field.service.job", "/data/field.service.visit"]);
+
     const companyOneSearch = await provider.search.search("Ayesha", "company-1", "Workspace member");
     const companyTwoSearch = await provider.search.search("Ayesha", "company-2", "Workspace member");
     expect(companyOneSearch.some((result) => result.title === "Ayesha Rahman")).toBe(true);

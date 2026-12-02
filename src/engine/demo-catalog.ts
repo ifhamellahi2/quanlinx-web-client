@@ -116,6 +116,7 @@ const rawApplications: ApplicationDefinition[] = [
   { id: "accounting", label: "Accounting", description: "Customer invoices and receivables.", modelIds: ["account.move"], installed: true, enabled: true },
   { id: "employees", label: "Employees", description: "People and organizational records.", modelIds: ["hr.employee"], installed: true, enabled: true },
   { id: "manufacturing", label: "Manufacturing", description: "Production orders and work in progress.", modelIds: ["mrp.production"], installed: true, enabled: true },
+  { id: "field-service", label: "Field Service", description: "On-site service jobs, technicians and dispatch.", modelIds: ["field.service.job", "field.service.visit"], installed: true, enabled: true },
   { id: "studio", label: "Field Studio", description: "Metadata-driven field and widget catalogue.", modelIds: ["demo.widget-lab"], installed: true, enabled: true },
 ];
 
@@ -304,6 +305,45 @@ const models: ModelDefinition[] = [
     actions: [{ id: "production.start", label: "Start production", kind: "transition", handler: "production.start", confirmation: "Move this demonstration order into production?" }],
   }),
   makeModel({
+    id: "field.service.job", label: "Service job", applicationId: "field-service", workflowField: "status",
+    workflowStages: [
+      { id: "new", label: "New" },
+      { id: "scheduled", label: "Scheduled", tone: "sky" },
+      { id: "in_progress", label: "In progress", tone: "amber" },
+      { id: "completed", label: "Completed", tone: "sage", terminal: true },
+    ],
+    fields: [
+      f("name", "Job reference", "char", { required: true, searchable: true, placeholder: "FS-2026-000" }),
+      customer(),
+      f("site", "Service site", "char", { searchable: true }),
+      f("technician", "Technician", "many2one", { relation: { model: "hr.employee", labelField: "name", cardinality: "one" }, searchable: true }),
+      f("scheduled_date", "Scheduled", "date", { sortable: true }),
+      f("priority", "Priority", "selection", { options: [{ value: "Low", label: "Low" }, { value: "Normal", label: "Normal", tone: "information" }, { value: "High", label: "High", tone: "warning" }, { value: "Emergency", label: "Emergency", tone: "danger" }], defaultValue: "Normal" }),
+      f("sla_hours", "SLA hours", "integer", { sortable: true }),
+      money("amount", "Job value"),
+      status([{ value: "new", label: "New" }, { value: "scheduled", label: "Scheduled", tone: "information" }, { value: "in_progress", label: "In progress", tone: "warning" }, { value: "completed", label: "Completed", tone: "success" }]),
+      f("description", "Work description", "text", { advanced: true }),
+      f("notes", "Technician notes", "text", { advanced: true }),
+    ],
+    extraViews: [
+      { id: "field-jobs-kanban", type: "kanban", label: "Dispatch board", groupBy: "status", cardFields: ["customer", "scheduled_date", "priority"], summaryField: "amount", allowStageChange: true },
+      { id: "field-jobs-calendar", type: "calendar", label: "Schedule", titleField: "name", startField: "scheduled_date", categoryField: "status", timezone: "Asia/Karachi" },
+    ],
+    actions: [{ id: "field.job.start", label: "Start job", kind: "transition", handler: "field.job.start", condition: { kind: "field", field: "status", operator: "in", value: ["new", "scheduled"] }, confirmation: "Start this demonstration service job?" }],
+  }),
+  makeModel({
+    id: "field.service.visit", label: "Service visit", applicationId: "field-service",
+    fields: [
+      f("name", "Visit reference", "char", { required: true, searchable: true }),
+      f("job", "Service job", "many2one", { relation: { model: "field.service.job", labelField: "name", cardinality: "one" }, searchable: true }),
+      f("technician", "Technician", "many2one", { relation: { model: "hr.employee", labelField: "name", cardinality: "one" }, searchable: true }),
+      f("visit_date", "Visit date", "date", { sortable: true }),
+      f("duration_minutes", "Duration (minutes)", "integer", { sortable: true }),
+      f("outcome", "Outcome", "selection", { options: [{ value: "resolved", label: "Resolved", tone: "success" }, { value: "follow-up", label: "Follow-up needed", tone: "warning" }, { value: "awaiting-parts", label: "Awaiting parts", tone: "information" }] }),
+      f("notes", "Visit notes", "text", { advanced: true }),
+    ],
+  }),
+  makeModel({
     id: "demo.widget-lab", label: "Field & widget catalogue", applicationId: "studio",
     fields: [
       f("name", "Catalogue record", "char", { required: true, searchable: true, placeholder: "Name this demonstration" }),
@@ -442,6 +482,15 @@ export const demoRecords: Record<string, EngineRecord[]> = {
     record("act-2", "mail.activity", { name: "Review reorder suggestion", category: "Meeting", owner: { id: "emp-2", name: "Bilal Ahmed" }, due_date: "2026-11-30", status: "planned", related_record: "Cotton fabric · 40s" }),
     record("act-3", "mail.activity", { name: "Confirm supplier delivery", category: "Email", owner: { id: "emp-2", name: "Bilal Ahmed" }, due_date: "2026-12-02", status: "planned", related_record: "PO-2026-117" }),
     record("act-4", "mail.activity", { name: "Quarterly account review", category: "Meeting", owner: { id: "emp-1", name: "Amina Shah" }, due_date: "2026-11-26", status: "done", related_record: "Mehran Trading Demo" }),
+  ],
+  "field.service.job": [
+    record("fs-job-1", "field.service.job", { name: "FS-2026-041", customer: { id: "partner-1", name: "Mehran Trading Demo" }, site: "Korangi warehouse · Karachi", technician: { id: "emp-2", name: "Bilal Ahmed" }, scheduled_date: "2026-12-03", priority: "High", sla_hours: 8, amount: 84000, status: "scheduled", description: "Replace the loading bay seal and verify the dock leveller.", notes: "Access after 09:00 through the north gate." }),
+    record("fs-job-2", "field.service.job", { name: "FS-2026-042", customer: { id: "partner-2", name: "Crescent Looms Demo" }, site: "Weaving hall · Faisalabad", technician: { id: "emp-1", name: "Amina Shah" }, scheduled_date: "2026-12-01", priority: "Emergency", sla_hours: 2, amount: 126000, status: "in_progress", description: "Loom drive fault diagnosed as a worn belt.", notes: "Spare belt collected from stores." }),
+    record("fs-job-3", "field.service.job", { name: "FS-2026-039", customer: { id: "partner-3", name: "Indus Grain Demo" }, site: "Grain silo · Hyderabad", technician: { id: "emp-4", name: "Nadia Iqbal" }, scheduled_date: "2026-11-27", priority: "Normal", sla_hours: 24, amount: 46500, status: "completed", description: "Quarterly calibration of the moisture sensor array.", notes: "Calibration certificate left with site supervisor." }),
+  ],
+  "field.service.visit": [
+    record("fs-visit-1", "field.service.visit", { name: "VIS-2026-118", job: { id: "fs-job-3", name: "FS-2026-039" }, technician: { id: "emp-4", name: "Nadia Iqbal" }, visit_date: "2026-11-27", duration_minutes: 95, outcome: "resolved", notes: "All sensors within tolerance after adjustment." }),
+    record("fs-visit-2", "field.service.visit", { name: "VIS-2026-119", job: { id: "fs-job-2", name: "FS-2026-042" }, technician: { id: "emp-1", name: "Amina Shah" }, visit_date: "2026-12-01", duration_minutes: 140, outcome: "awaiting-parts", notes: "Belt replaced; second drive belt ordered for the follow-up visit." }),
   ],
   "demo.widget-lab": [
     record("lab-1", "demo.widget-lab", {

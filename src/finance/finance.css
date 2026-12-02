@@ -55,10 +55,9 @@
 
 .fin-nav {
   display: flex;
+  flex-wrap: wrap;
   gap: 2px;
-  overflow-x: auto;
   border-bottom: 1px solid var(--v2-border);
-  scrollbar-width: thin;
 }
 .fin-nav__link {
   position: relative;
@@ -67,7 +66,7 @@
   color: var(--v2-secondary);
   font-size: 12px;
   font-weight: 550;
-  line-height: 34px;
+  line-height: 38px;
   text-decoration: none;
   white-space: nowrap;
 }
@@ -533,30 +532,29 @@
 .fin-report-foot strong { color: var(--v2-text); font-variant-numeric: tabular-nums; }
 .fin-report-table td:first-child { text-transform: capitalize; }
 
-/* Reconciliation refinement */
-.finance-reconciliation { display: flex; flex-direction: column; gap: 16px; }
-.finance-reconciliation .specialized-grid { gap: 16px; }
-.finance-reconciliation .specialized-page { gap: 16px; }
-.finance-reconciliation .surface {
-  border-color: var(--v2-border);
-  border-radius: 8px;
-  background: var(--v2-paper);
-  box-shadow: none;
+/* Reconciliation workstation */
+.finance-reconciliation { display: flex; flex-direction: column; gap: 24px; }
+.finance-reconciliation .v2-recon__facts { display: flex; flex-direction: column; margin: 0; }
+.finance-reconciliation .v2-recon__facts .v2-field-row { grid-template-columns: minmax(88px, 38%) minmax(0, 1fr); }
+.finance-reconciliation .button,
+.finance-reconciliation .input,
+.finance-reconciliation .select-trigger { min-height: 38px; border-radius: var(--v2-radius-6); font-size: 13px; }
+.finance-reconciliation .input,
+.finance-reconciliation .select-trigger { padding: 0 var(--v2-space-3); }
+.finance-reconciliation .field { gap: var(--v2-space-2); }
+.finance-reconciliation .field__label { color: var(--v2-text); font-size: 13px; font-weight: 600; }
+.finance-reconciliation .specialized-error { margin: 0; color: var(--v2-danger); font-size: 12px; line-height: 16px; }
+.finance-reconciliation .v2-record-row__action .button { min-height: 36px; }
+@media (max-width: 820px) {
+  .finance-reconciliation .button,
+  .finance-reconciliation .input,
+  .finance-reconciliation .select-trigger,
+  .finance-reconciliation .v2-record-row__action .button { min-height: 44px; }
 }
-.finance-reconciliation .specialized-section-title {
-  font-family: "Space Grotesk Variable", "Space Grotesk", sans-serif;
-  font-size: 15px;
-  font-weight: 560;
-  letter-spacing: -.02em;
+.finance-reconciliation .v2-action-bar .button--ghost { border-color: var(--v2-border); }
+@media (max-width: 720px) {
+  .finance-reconciliation .v2-action-bar .button { min-height: 44px; }
 }
-.finance-reconciliation .specialized-conversation {
-  border-color: #F0EEE8;
-  border-radius: 6px;
-  font-variant-numeric: tabular-nums;
-}
-.finance-reconciliation .specialized-metric strong { font-variant-numeric: tabular-nums; }
-.finance-reconciliation .specialized-total { font-variant-numeric: tabular-nums; }
-.finance-reconciliation .specialized-page .page-title h1 { font-size: 28px; font-weight: 560; }
 
 @media (max-width: 1080px) {
   .fin-grid, .fin-detail, .fin-compose { grid-template-columns: minmax(0, 1fr); }

@@ -188,7 +188,7 @@ export function SettingsCenterPage({ applicationId }: Props) {
         All values are mock settings stored in this browser. No backend, email, security policy or module installation is performed.
       </div>
 
-      <div className="settings-layout">
+      <div className={`settings-layout${applicationId ? " settings-layout--single" : ""}`}>
         {!applicationId && (
           <nav className="settings-nav" aria-label="Settings categories">
             <p className="settings-nav__title">Categories</p>

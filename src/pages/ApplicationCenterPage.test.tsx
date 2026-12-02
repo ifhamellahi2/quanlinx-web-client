@@ -5,6 +5,7 @@ import { MemoryRouter, Route, Routes } from "react-router-dom";
 import { AppProviders, queryClient } from "../app/AppProviders";
 import { AuthSessionProvider } from "../features/auth/AuthSessionProvider";
 import { WorkspaceProvider } from "../features/workspace/WorkspaceProvider";
+import { applicationCatalog } from "../applications/catalog";
 import { resetApplicationState } from "../applications/state";
 import { ApplicationCenterPage } from "./ApplicationCenterPage";
 import { ApplicationDetailPage } from "./ApplicationDetailPage";
@@ -37,7 +38,7 @@ beforeEach(() => {
 describe("Application Center", () => {
   it("renders a metadata-driven catalog with contextual filters", async () => {
     renderApp();
-    expect(await screen.findAllByRole("article")).toHaveLength(26);
+    expect(await screen.findAllByRole("article")).toHaveLength(applicationCatalog.length);
     expect(screen.getByRole("heading", { name: "Catalog" })).toBeInTheDocument();
     expect(screen.getByRole("tab", { name: "All" })).toHaveAttribute("aria-selected", "true");
     expect(screen.getByRole("group", { name: "Application category" })).toBeInTheDocument();
@@ -51,13 +52,13 @@ describe("Application Center", () => {
 
     await user.click(screen.getByRole("tab", { name: "Installed" }));
     expect(screen.getAllByRole("article").length).toBeGreaterThan(0);
-    expect(screen.getAllByRole("article").length).toBeLessThan(26);
+    expect(screen.getAllByRole("article").length).toBeLessThan(applicationCatalog.length);
 
     await user.click(screen.getByRole("button", { name: "Developer" }));
     await user.click(screen.getByRole("tab", { name: "Available" }));
     expect(screen.getByText("No matching applications")).toBeInTheDocument();
     await user.click(screen.getByRole("button", { name: "Clear filters" }));
-    expect(screen.getAllByRole("article")).toHaveLength(26);
+    expect(screen.getAllByRole("article")).toHaveLength(applicationCatalog.length);
   });
 
   it("shows a connection error state and recovers", async () => {

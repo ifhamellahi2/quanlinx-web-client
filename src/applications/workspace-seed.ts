@@ -6,7 +6,7 @@ export const workspaceConfigurations: WorkspaceConfiguration[] = [
     businessType: "Wholesale distributor",
     name: "Mehran Trading Demo",
     description: "Sales, purchasing and stock movement for a regional distributor.",
-    applicationIds: ["contacts", "sales", "purchase", "inventory", "accounting"],
+    applicationIds: ["contacts", "sales", "purchase", "inventory", "accounting", "field-service"],
   },
   {
     companyId: "company-2",

@@ -1,17 +1,34 @@
 import { useState } from "react";
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { Link } from "react-router-dom";
-import { Badge, Button, EmptyState, SelectField, Surface, TextInput } from "../../components/ui/Primitives";
+import { Badge, Button, EmptyState, SelectField, TextInput } from "../../components/ui/Primitives";
+import {
+  ActionBar,
+  ContentPanel,
+  FieldRow,
+  FinancialSummary,
+  FormGroup,
+  PageHeader,
+  SectionHeader,
+  SplitPane,
+  RecordList,
+  RecordRow,
+} from "../../components/ui/Layout";
 import { reconciliationDifference } from "../operations";
-import { SpecializedPageFrame, useSpecializedContext } from "../SpecializedContext";
+import { useSpecializedContext } from "../SpecializedContext";
 import type { SpecializedPageProps } from "../contracts";
 import { FinanceNav } from "../../finance/FinanceLayout";
 import "../../finance/finance.css";
+import "../../spectrum/layout.css";
 
 const journals = [
   { value: "bank-hbl", label: "Bank · HBL demo journal" },
   { value: "bank-ubl", label: "Bank · UBL demo journal" },
 ];
+
+function money(value: number) {
+  return `PKR ${value.toLocaleString("en-PK")}`;
+}
 
 export function ReconciliationWorkspacePage({ definition }: SpecializedPageProps) {
   const { providers, companyId, showToast, refresh } = useSpecializedContext(definition);
@@ -45,85 +62,150 @@ export function ReconciliationWorkspacePage({ definition }: SpecializedPageProps
   const confirm = useMutation({ mutationFn: (entryId: string) => providers.specializedWorkspace.setReconciliationConfirmed(entryId, true).then(() => { showToast("Mock reconciliation confirmed", "No accounting entry was posted."); invalidate(); }).catch((caught: unknown) => setError(caught instanceof Error ? caught.message : "Confirmation failed.")) });
   const undo = useMutation({ mutationFn: (entryId: string) => providers.specializedWorkspace.setReconciliationConfirmed(entryId, false).then(() => { showToast("Mock reconciliation undone"); invalidate(); }).catch((caught: unknown) => setError(caught instanceof Error ? caught.message : "Undo failed.")) });
 
+  function selectLine(id: string) {
+    setLineId(id);
+    setCandidateId("");
+    setApplied("");
+    setError("");
+  }
+
   return (
-    <div className="finance-reconciliation">
+    <div className="page finance-reconciliation">
+      <PageHeader
+        eyebrow="Finance · Bank feed"
+        title={definition.label}
+        description="Presentation-only reconciliation against simulated statement lines. Recorded matches are browser-local and never post accounting entries."
+        actions={<Link className="button button--secondary" to="/finance">Finance overview</Link>}
+      />
       <FinanceNav />
-      <p className="fin-demo">
-        <span className="fin-demo__dot" aria-hidden="true" />
-        Presentation-only reconciliation · simulated matches, no accounting entries are posted
-      </p>
-      <SpecializedPageFrame
-        definition={definition}
-        actions={<><Link className="button button--secondary" to="/finance">Finance overview</Link><Badge tone="warning">No accounting entries are posted</Badge></>}
-      >
-      <div className="specialized-grid">
-        <div className="specialized-stack">
-          <Surface>
-            <h2 className="specialized-section-title">Statement lines</h2>
-            <SelectField label="Journal" value={journalId} onValueChange={(value) => { setJournalId(value); setLineId(""); }} options={journals} />
+
+      <SplitPane
+        label="Reconciliation workspace"
+        primary={
+          <ContentPanel
+            title="Statement lines"
+            description="Pick the simulated bank line to reconcile."
+            actions={<Badge tone="neutral">{lines.length} lines</Badge>}
+          >
+            <SelectField
+              label="Journal"
+              value={journalId}
+              onValueChange={(value) => { setJournalId(value); selectLine(""); }}
+              options={journals}
+            />
             {lines.length ? (
-              <div className="specialized-conversation-list">
+              <RecordList label="Statement lines">
                 {lines.map((item) => (
-                  <button type="button" key={item.id} className={`specialized-conversation ${line?.id === item.id ? "specialized-conversation--active" : ""}`} onClick={() => { setLineId(item.id); setCandidateId(""); setApplied(""); setError(""); }}>
-                    <strong>{item.reference} · PKR {item.amount.toLocaleString("en-PK")}</strong>
-                    <span className="specialized-subtle">{item.date} · {item.description}</span>
-                  </button>
+                  <RecordRow
+                    key={item.id}
+                    active={line?.id === item.id}
+                    onSelect={() => selectLine(item.id)}
+                    title={item.reference}
+                    subtitle={item.date}
+                    meta={item.description}
+                    value={money(item.amount)}
+                  />
                 ))}
-              </div>
-            ) : <EmptyState title="No statement lines" description="This demo journal has no mock statement lines." />}
-          </Surface>
+              </RecordList>
+            ) : (
+              <EmptyState title="No statement lines" description="This demo journal has no mock statement lines." />
+            )}
+          </ContentPanel>
+        }
+        secondary={
+          <ContentPanel
+            title="Match statement line"
+            description="Partial matches are allowed. Confirm becomes available only when the difference is zero."
+          >
+            {line ? (
+              <>
+                <dl className="v2-recon__facts">
+                  <FieldRow label="Reference" value={line.reference} />
+                  <FieldRow label="Date" value={line.date} />
+                  <FieldRow label="Description" value={line.description} />
+                  <FieldRow label="Amount" value={money(line.amount)} numeric />
+                </dl>
 
-          <Surface>
-            <h2 className="specialized-section-title">Mock matches</h2>
-            {history.length ? history.map((entry) => (
-              <div className="specialized-conversation" key={entry.id}>
-                <div className="specialized-toolbar">
-                  <strong>{entry.matches.map((match) => match.reference).join(" + ")}</strong>
-                  <Badge tone={entry.confirmedAt ? "success" : entry.undoneAt ? "neutral" : "warning"}>{entry.confirmedAt ? "Confirmed" : entry.undoneAt ? "Undone" : "Pending"}</Badge>
-                </div>
-                <span className="specialized-subtle">Difference PKR {entry.difference.toLocaleString("en-PK")} · {entry.matches.map((match) => `PKR ${match.applied.toLocaleString("en-PK")}`).join(" + ")}</span>
-                <div className="specialized-actions">
-                  <Button variant="secondary" disabled={Boolean(entry.confirmedAt) || entry.difference !== 0} loading={confirm.isPending} onClick={() => confirm.mutate(entry.id)}>Confirm</Button>
-                  <Button variant="ghost" disabled={!entry.confirmedAt} loading={undo.isPending} onClick={() => undo.mutate(entry.id)}>Undo</Button>
-                </div>
-              </div>
-            )) : <p className="specialized-subtle">No matches recorded yet.</p>}
-          </Surface>
-        </div>
+                <FormGroup title="Matching detail" columns={1}>
+                  <SelectField
+                    label="Matching record"
+                    value={candidateId}
+                    onValueChange={(value) => { setCandidateId(value); setApplied(""); }}
+                    options={candidates.map((candidate) => ({ value: candidate.id, label: `${candidate.reference} · ${candidate.type} · ${money(candidate.amount)}` }))}
+                    placeholder="Select invoice, bill or payment"
+                  />
+                  <TextInput
+                    label="Applied amount (PKR)"
+                    type="number"
+                    min="0"
+                    value={applied === "" ? appliedValue : applied}
+                    onChange={(event) => setApplied(event.target.value)}
+                  />
+                </FormGroup>
 
-        <Surface>
-          <h2 className="specialized-section-title">Match statement line</h2>
-          {line ? (
-            <>
-              <div className="specialized-metric"><strong>PKR {line.amount.toLocaleString("en-PK")}</strong><span>{line.reference} · {line.date}</span></div>
-              <div className="specialized-toolbar">
-                <SelectField label="Matching record" value={candidateId} onValueChange={(value) => { setCandidateId(value); setApplied(""); }} options={candidates.map((candidate) => ({ value: candidate.id, label: `${candidate.reference} · ${candidate.type} · PKR ${candidate.amount.toLocaleString("en-PK")}` }))} placeholder="Select invoice, bill or payment" />
-              </div>
-              <TextInput label="Applied amount (PKR)" type="number" min="0" value={applied === "" ? appliedValue : applied} onChange={(event) => setApplied(event.target.value)} />
-              <div className="specialized-total">
-                <div><span>Statement amount</span><span>PKR {line.amount.toLocaleString("en-PK")}</span></div>
-                <div><span>Applied</span><span>PKR {appliedValue.toLocaleString("en-PK")}</span></div>
-                <div><span>Difference</span><strong className={difference === 0 ? "" : "specialized-error"}>PKR {difference.toLocaleString("en-PK")}</strong></div>
-              </div>
-              {suggestions.length > 0 && (
-                <div className="specialized-stack">
-                  <h3 className="specialized-section-title">Exact amount suggestions</h3>
-                  {suggestions.map((candidate) => (
-                    <Button key={candidate.id} variant="ghost" onClick={() => { setCandidateId(candidate.id); setApplied(String(candidate.amount)); }}>{candidate.reference} · PKR {candidate.amount.toLocaleString("en-PK")}</Button>
-                  ))}
-                </div>
-              )}
-              {error && <p className="specialized-error" role="alert">{error}</p>}
-              <div className="specialized-actions">
-                <Button loading={match.isPending} onClick={() => match.mutate()}>Record mock match</Button>
-                <Button variant="ghost" onClick={() => { setCandidateId(""); setApplied(""); setError(""); }}>Clear</Button>
-              </div>
-              <p className="specialized-subtle">Partial matches are allowed. Confirm is enabled only when the difference is zero.</p>
-            </>
-          ) : <EmptyState title="Select a statement line" description="Choose a line to see suggested invoice, bill and payment matches." />}
-        </Surface>
-      </div>
-      </SpecializedPageFrame>
+                <FinancialSummary
+                  items={[
+                    { label: "Statement amount", value: money(line.amount) },
+                    { label: "Applied", value: money(appliedValue) },
+                    { label: "Difference", value: money(difference), emphasis: true, hint: difference === 0 ? "Amounts agree" : "Partial match allowed" },
+                  ]}
+                  footer="Difference is recalculated from the applied amount only."
+                />
+
+                {suggestions.length > 0 && (
+                  <div className="v2-layout__stack">
+                    <SectionHeader level={3} title="Exact amount suggestions" />
+                    <ActionBar align="start" label="Exact amount suggestions">
+                      {suggestions.map((candidate) => (
+                        <Button key={candidate.id} variant="ghost" onClick={() => { setCandidateId(candidate.id); setApplied(String(candidate.amount)); }}>
+                          {candidate.reference} · {money(candidate.amount)}
+                        </Button>
+                      ))}
+                    </ActionBar>
+                  </div>
+                )}
+
+                {error && <p className="specialized-error" role="alert">{error}</p>}
+
+                <ActionBar>
+                  <Button loading={match.isPending} onClick={() => match.mutate()}>Record mock match</Button>
+                  <Button variant="ghost" onClick={() => { setCandidateId(""); setApplied(""); setError(""); }}>Clear</Button>
+                </ActionBar>
+              </>
+            ) : (
+              <EmptyState title="Select a statement line" description="Choose a line to see suggested invoice, bill and payment matches." />
+            )}
+          </ContentPanel>
+        }
+      />
+
+      <ContentPanel
+        title="Recorded matches"
+        description="Mock matches recorded for this demo journal."
+        actions={<Badge tone={history.some((entry) => entry.confirmedAt) ? "success" : "neutral"}>{history.filter((entry) => entry.confirmedAt).length} confirmed</Badge>}
+      >
+        {history.length ? (
+          <RecordList label="Recorded matches">
+            {history.map((entry) => (
+              <RecordRow
+                key={entry.id}
+                title={entry.matches.map((item) => item.reference).join(" + ")}
+                subtitle={entry.matches.map((item) => money(item.applied)).join(" + ")}
+                meta={`Difference ${money(entry.difference)}`}
+                status={<Badge tone={entry.confirmedAt ? "success" : entry.undoneAt ? "neutral" : "warning"}>{entry.confirmedAt ? "Confirmed" : entry.undoneAt ? "Undone" : "Pending"}</Badge>}
+                action={
+                  <ActionBar>
+                    <Button variant="secondary" disabled={Boolean(entry.confirmedAt) || entry.difference !== 0} loading={confirm.isPending} onClick={() => confirm.mutate(entry.id)}>Confirm</Button>
+                    <Button variant="ghost" disabled={!entry.confirmedAt} loading={undo.isPending} onClick={() => undo.mutate(entry.id)}>Undo</Button>
+                  </ActionBar>
+                }
+              />
+            ))}
+          </RecordList>
+        ) : (
+          <EmptyState title="No matches recorded yet" description="Record a mock match to see it listed here." />
+        )}
+      </ContentPanel>
     </div>
   );
 }

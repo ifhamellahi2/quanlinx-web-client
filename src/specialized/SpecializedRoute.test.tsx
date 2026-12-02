@@ -44,4 +44,11 @@ describe("specialized lazy routes", () => {
     renderRoute("/work/does-not-exist");
     expect(await screen.findByText("Unknown interface")).toBeTruthy();
   });
+
+  it("explains a registered layout with no renderer instead of discarding it", async () => {
+    renderRoute("/work/dispatch-board");
+    expect(await screen.findByText("Preserved metadata")).toBeTruthy();
+    expect(await screen.findAllByText("dispatch-board")).not.toHaveLength(0);
+    expect(await screen.findByText("assign-technician")).toBeTruthy();
+  });
 });

@@ -6,6 +6,7 @@ import type { SpecializedInterfaceDefinition, SpecializedPageProps } from "./con
 import { PageTitle } from "../layouts/AppShell";
 import { specializedRegistry } from "./registry";
 import { useSpecializedContext } from "./SpecializedContext";
+import { UnsupportedInterfacePage } from "./pages/UnsupportedInterfacePage";
 import "./loaders";
 import "./specialized.css";
 
@@ -28,7 +29,7 @@ function RegisteredRoute({ definition }: { definition: SpecializedInterfaceDefin
   const { availability, isPending } = useSpecializedContext(definition);
 
   useEffect(() => {
-    if (!availability?.available) return;
+    if (!availability?.available || !specializedRegistry.hasLoader(definition.id)) return;
     let active = true;
     setComponent(null);
     setLoadError("");
@@ -43,6 +44,9 @@ function RegisteredRoute({ definition }: { definition: SpecializedInterfaceDefin
   }
   if (!availability?.available) {
     return <Gate title={definition.label} message={availability?.reasons.join(" ") ?? "The required application, feature or permission is unavailable."} />;
+  }
+  if (!specializedRegistry.hasLoader(definition.id)) {
+    return <UnsupportedInterfacePage definition={definition} />;
   }
   if (loadError) return <Gate title={definition.label} message={loadError} />;
   if (!Component) {

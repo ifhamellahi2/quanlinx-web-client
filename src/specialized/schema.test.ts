@@ -12,14 +12,14 @@ const valid = {
 
 describe("specialized catalog schema", () => {
   it("accepts the shipped catalog and rejects duplicate identity or route", () => {
-    expect(parseSpecializedCatalog(specializedInterfaces).length).toBe(11);
+    expect(parseSpecializedCatalog(specializedInterfaces).length).toBe(12);
     expect(() => parseSpecializedCatalog([valid, valid])).toThrow(/duplicate interface/);
     expect(() => parseSpecializedCatalog([valid, { ...valid, id: "other" }])).toThrow(/duplicate route/);
   });
 
   it("validates metadata boundaries", () => {
     expect(() => parseSpecializedCatalog([{ ...valid, route: "work/test" }])).toThrow(/Invalid specialized metadata/);
-    expect(() => parseSpecializedCatalog([{ ...valid, layoutType: "unknown" }])).toThrow(/Invalid specialized metadata/);
+    expect(parseSpecializedCatalog([{ ...valid, layoutType: "dispatch-board" }])[0].layoutType).toBe("dispatch-board");
     expect(() => parseSpecializedCatalog([{ ...valid, extra: true }])).toThrow(/Invalid specialized metadata/);
     expect(() => parseSpecializedCatalog([{ ...valid, actions: [] }])).toThrow(/Invalid specialized metadata/);
   });

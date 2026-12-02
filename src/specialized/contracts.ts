@@ -8,7 +8,9 @@ export type SpecializedLayout =
   | "timeline"
   | "wizard"
   | "document-preview"
-  | "configuration";
+  | "configuration"
+  // Unknown layout keys are preserved so new interface types can ship before their renderer.
+  | (string & {});
 
 export type SpecializedDeviceLayout = "desktop" | "tablet" | "mobile" | "touch";
 

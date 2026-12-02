@@ -249,7 +249,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
   align-items: center;
   justify-content: center;
   gap: 8px;
-  min-height: 34px;
+  min-height: 36px;
   padding: 0 12px;
   border: 1px solid transparent;
   border-radius: var(--radius-control);
@@ -330,10 +330,10 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
 .field__error { color: var(--danger); }
 .input, .select-trigger {
   width: 100%;
-  min-height: 35px;
-  padding: 0 10px;
-  border: 1px solid #DCD9D2;
-  border-radius: 5px;
+  min-height: 38px;
+  padding: 0 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
   outline: none;
   color: var(--ink);
   background: var(--paper);
@@ -682,6 +682,12 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
   .mobile-nav__create svg { display: none; }
   .notification-popover { position: fixed !important; top: 62px !important; right: 8px !important; left: auto !important; transform: none !important; }
   .not-found h1 { font-size: 27px; }
+}
+
+@media (max-width: 820px) {
+  .spectrum-v2-shell .button,
+  .spectrum-v2-shell .input,
+  .spectrum-v2-shell .select-trigger { min-height: 44px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1224,6 +1230,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
 .settings-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
 .settings-actions__simulate { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); font-size: 12px; white-space: nowrap; }
 .settings-layout { display: grid; grid-template-columns: 184px minmax(0, 1fr); gap: 16px; align-items: start; }
+.settings-layout--single { grid-template-columns: minmax(0, 1fr); }
 .settings-nav { display: flex; flex-direction: column; gap: 3px; padding: 10px 8px; border: 1px solid var(--border); border-radius: var(--radius-surface); background: var(--sidebar); position: sticky; top: calc(var(--topbar-height) + 14px); }
 .settings-nav__title { margin: 2px 6px 6px; color: var(--muted); font-size: 11px; font-weight: 650; }
 .settings-nav__link { display: flex; align-items: center; justify-content: space-between; gap: 6px; min-width: 0; min-height: 36px; padding: 7px 9px; border-radius: var(--radius-control); color: var(--ink); font-size: 12px; font-weight: 560; text-decoration: none; }
