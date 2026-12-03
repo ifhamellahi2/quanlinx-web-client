@@ -52,3 +52,14 @@ These are synthetic frontend verifications. **They do not prove live Odoo compat
 Backend, database, live Odoo integration, real authentication, payments, stock moves, manufacturing execution,
 posting, email, external storage, real hardware, Odoo core changes, production authorization (frontend visibility
 restrictions are presentation only).
+
+## Communication and accountability (Phase 09.2)
+
+| Area | Status | Notes |
+| --- | --- | --- |
+| Connect workspace (rail groups, unread, search, header) | Supported (simulated) | Provider-driven conversations; no delivery |
+| Business inbox / mentions / activities / following | Supported (mock) | Activities derive from mock notifications; mentions from mock messages |
+| Message composer, replies, mentions, record sharing, attachments | Supported (simulated) | Metadata-only attachments; typed record references validated before navigation |
+| Record Pulse (activity, conversation, changes, files) | Supported (simulated, capability-driven) | Four tabs, accountability summary, internal notes, honest unavailable states |
+| Optional accountability columns | Supported via synthetic metadata fixture | `/dev/accountability`; not forced onto real models |
+| Real messaging, activity engine, tracking audit, attachments, permissions | Unsupported | Supplied by Odoo in the integration phase |

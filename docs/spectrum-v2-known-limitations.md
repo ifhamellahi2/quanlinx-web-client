@@ -45,3 +45,11 @@
 14. Named Odoo reports (General Ledger, Trial Balance, etc.) are not implemented; `ReportView` renders supplied
     values only. Unsupported specialized layouts (e.g. `dispatch-board`, `rental-week-grid`) and unsupported
     widgets are preserved with explicit explanations, never silently discarded.
+
+## Phase 09.2 communication
+
+- Connect messages and Record Pulse notes are separate mock stores; only note persistence crosses record visits.
+- Attachments carry metadata only; nothing is uploaded.
+- Mentions aggregation is a client-side scan of the current workspace's mock messages.
+- Marketing website lives outside this repository (now ignored); it has no independent Git repository yet.
+- Mobile Connect uses the responsive stack; dedicated mobile/tablet communication architecture is Phase 09.3 scope.

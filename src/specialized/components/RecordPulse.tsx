@@ -1,7 +1,7 @@
-import { useMemo, useState } from "react";
+import { Fragment, useMemo, useState } from "react";
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { Link } from "react-router-dom";
-import { Badge, Button, TextArea } from "../../components/ui/Primitives";
+import { Avatar, Badge, Button, TextArea } from "../../components/ui/Primitives";
 import { useProviders } from "../../app/AppProviders";
 import type { EngineRecord, ModelDefinition } from "../../engine/contracts";
 import { buildRecordPulse, type PulseEvent } from "../pulse";
@@ -87,6 +87,10 @@ export function RecordPulse({
   ] as const;
 
   const activeEvents = tab === "activity" ? data.events : tab === "conversation" ? data.conversation : [];
+  const timeline = [
+    ...activeEvents.map((event) => ({ id: event.id, actor: event.actor, at: event.at, title: event.summary, detail: event.detail, tone: eventTone(event) })),
+    ...(tab === "conversation" ? recordNotes.map((entry) => ({ id: entry.id, actor: entry.authorId, at: entry.createdAt, title: `${entry.authorId} added an internal note`, detail: entry.body, tone: "warning" })) : []),
+  ];
 
   return (
     <section className="record-pulse" aria-label={`Record pulse for ${label}`}>
@@ -153,26 +157,24 @@ export function RecordPulse({
         ) : <p className="record-pulse__empty">No files supplied.</p>
       ) : activeEvents.length || (tab === "conversation" && recordNotes.length) ? (
         <ol className="record-pulse__timeline">
-          {activeEvents.map((event) => (
-            <li key={event.id} data-tone={eventTone(event)}>
-              <span className="record-pulse__marker" aria-hidden="true" />
-              <div>
-                <strong>{event.summary}</strong>
-                {event.detail && <p>{event.detail}</p>}
-                <small>{[event.actor, event.at].filter(Boolean).join(" · ") || "System event"}</small>
-              </div>
-            </li>
-          ))}
-          {tab === "conversation" && recordNotes.map((entry) => (
-            <li key={entry.id} data-tone="warning">
-              <span className="record-pulse__marker" aria-hidden="true" />
-              <div>
-                <strong>{entry.authorId} added an internal note</strong>
-                <p>{entry.body}</p>
-                <small>{new Date(entry.createdAt).toLocaleString("en-PK")}</small>
-              </div>
-            </li>
-          ))}
+          {timeline.map((entry, index) => {
+            const day = entry.at ? new Date(entry.at).toDateString() : "";
+            const showDay = Boolean(entry.at) && (!timeline[index - 1]?.at || new Date(timeline[index - 1].at).toDateString() !== day);
+            return (
+              <Fragment key={entry.id}>
+                {showDay && <li className="record-pulse__day" data-day="true"><span>{new Date(entry.at).toLocaleDateString("en-PK", { weekday: "short", day: "numeric", month: "short" })}</span></li>}
+                <li data-tone={entry.tone}>
+                  <span className="record-pulse__marker" aria-hidden="true" />
+                  <Avatar name={entry.actor ?? "System"} size="sm" />
+                  <div>
+                    <strong>{entry.title}</strong>
+                    {entry.detail && <p>{entry.detail}</p>}
+                    <small>{entry.at ? new Date(entry.at).toLocaleString("en-PK", { hour: "2-digit", minute: "2-digit" }) : "Time not supplied"}{entry.actor ? ` · ${entry.actor}` : " · system event"}</small>
+                  </div>
+                </li>
+              </Fragment>
+            );
+          })}
         </ol>
       ) : <p className="record-pulse__empty">No {tab} supplied for this record.</p>}
       {tab === "conversation" && (

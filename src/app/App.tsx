@@ -23,6 +23,7 @@ const ApplicationCenterPage = lazy(() => import("../pages/ApplicationCenterPage"
 const ApplicationDetailPage = lazy(() => import("../pages/ApplicationDetailPage").then((module) => ({ default: module.ApplicationDetailPage })));
 const ApplicationConfigurePage = lazy(() => import("../pages/ApplicationConfigurePage").then((module) => ({ default: module.ApplicationConfigurePage })));
 const EngineModelPage = lazy(() => import("../engine/EngineModelPage").then((module) => ({ default: module.EngineModelPage })));
+const AccountabilityDemoPage = lazy(() => import("../engine/AccountabilityDemoPage").then((module) => ({ default: module.AccountabilityDemoPage })));
 const FinanceOverviewPage = lazy(() => import("../finance/FinanceOverviewPage").then((module) => ({ default: module.FinanceOverviewPage })));
 const FinanceInvoiceListPage = lazy(() => import("../finance/FinanceInvoiceListPage").then((module) => ({ default: module.FinanceInvoiceListPage })));
 const FinanceInvoiceDetailPage = lazy(() => import("../finance/FinanceInvoiceDetailPage").then((module) => ({ default: module.FinanceInvoiceDetailPage })));
@@ -86,6 +87,7 @@ export function App() {
               >
                 <Route index element={<DashboardPage />} />
                 <Route path="dev/component-lab" element={<ComponentLabPage />} />
+                <Route path="dev/accountability" element={<AccountabilityDemoPage />} />
                 <Route path="contacts" element={<ContactsPage />} />
                 <Route path="contacts/new" element={<ContactFormPage />} />
                 <Route path="contacts/:contactId/edit" element={<ContactFormPage />} />

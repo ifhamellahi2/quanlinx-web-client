@@ -1,0 +1,77 @@
+[
+  {
+    "file": "connect-business-inbox.png"
+  },
+  {
+    "file": "connect-channels.png"
+  },
+  {
+    "file": "connect-direct-messages.png"
+  },
+  {
+    "file": "connect-mentions.png"
+  },
+  {
+    "file": "connect-activities.png"
+  },
+  {
+    "file": "connect-following.png"
+  },
+  {
+    "file": "connect-search-empty.png"
+  },
+  {
+    "file": "connect-message-search-empty.png"
+  },
+  {
+    "file": "connect-shared-record.png"
+  },
+  {
+    "file": "connect-composer.png"
+  },
+  {
+    "file": "northstar-connect.png"
+  },
+  {
+    "file": "connect-empty-workspace.png"
+  },
+  {
+    "file": "pulse-sale-order-activity.png"
+  },
+  {
+    "file": "pulse-sale-order-conversation.png"
+  },
+  {
+    "file": "pulse-sale-order-changes.png"
+  },
+  {
+    "file": "pulse-sale-order-files.png"
+  },
+  {
+    "file": "pulse-invoice-activity.png"
+  },
+  {
+    "file": "pulse-invoice-conversation.png"
+  },
+  {
+    "file": "pulse-invoice-changes.png"
+  },
+  {
+    "file": "pulse-invoice-files.png"
+  },
+  {
+    "file": "accountability-columns.png"
+  },
+  {
+    "file": "dashboard-chart.png"
+  },
+  {
+    "file": "dashboard-northstar.png"
+  },
+  {
+    "file": "mobile-connect.png"
+  },
+  {
+    "file": "mobile-record-pulse.png"
+  }
+]

@@ -1,0 +1,299 @@
+{
+  "generatedAt": "2026-12-03T15:21:43.757Z",
+  "audit": [
+    {
+      "label": "connect-business-inbox",
+      "railWidth": 292,
+      "railRows": [
+        {
+          "label": "Business Inbox",
+          "horizontal": true,
+          "height": 38
+        },
+        {
+          "label": "Mentions",
+          "horizontal": true,
+          "height": 38
+        },
+        {
+          "label": "My activities",
+          "horizontal": true,
+          "height": 38
+        },
+        {
+          "label": "Following",
+          "horizontal": true,
+          "height": 38
+        },
+        {
+          "label": "Operations",
+          "horizontal": true,
+          "height": 38
+        },
+        {
+          "label": "Samira Hasan",
+          "horizontal": true,
+          "height": 38
+        },
+        {
+          "label": "INV-2026-084",
+          "horizontal": true,
+          "height": 38
+        },
+        {
+          "label": "Operations",
+          "horizontal": true,
+          "height": 38
+        },
+        {
+          "label": "Samira Hasan",
+          "horizontal": true,
+          "height": 38
+        }
+      ],
+      "headerHeight": 63,
+      "scroll": {
+        "rail": "auto",
+        "messages": "auto"
+      },
+      "messages": {
+        "top": 155,
+        "bottom": 654,
+        "height": 500
+      },
+      "composer": {
+        "top": 654,
+        "bottom": 872,
+        "height": 218
+      },
+      "viewportHeight": 900,
+      "viewportWidth": 1440,
+      "horizontalOverflow": 0,
+      "clipped": []
+    },
+    {
+      "label": "connect-channels",
+      "railWidth": 292,
+      "railRows": [
+        {
+          "label": "Business Inbox",
+          "horizontal": true,
+          "height": 38
+        },
+        {
+          "label": "Mentions",
+          "horizontal": true,
+          "height": 38
+        },
+        {
+          "label": "My activities",
+          "horizontal": true,
+          "height": 38
+        },
+        {
+          "label": "Following",
+          "horizontal": true,
+          "height": 38
+        },
+        {
+          "label": "Operations",
+          "horizontal": true,
+          "height": 38
+        },
+        {
+          "label": "Operations",
+          "horizontal": true,
+          "height": 38
+        },
+        {
+          "label": "Samira Hasan",
+          "horizontal": true,
+          "height": 38
+        }
+      ],
+      "headerHeight": 63,
+      "scroll": {
+        "rail": "auto",
+        "messages": "auto"
+      },
+      "messages": {
+        "top": 155,
+        "bottom": 654,
+        "height": 500
+      },
+      "composer": {
+        "top": 654,
+        "bottom": 872,
+        "height": 218
+      },
+      "viewportHeight": 900,
+      "viewportWidth": 1440,
+      "horizontalOverflow": 0,
+      "clipped": []
+    },
+    {
+      "label": "northstar-connect",
+      "railWidth": 292,
+      "railRows": [
+        {
+          "label": "Business Inbox",
+          "horizontal": true,
+          "height": 38
+        },
+        {
+          "label": "Mentions",
+          "horizontal": true,
+          "height": 38
+        },
+        {
+          "label": "My activities",
+          "horizontal": true,
+          "height": 38
+        },
+        {
+          "label": "Following",
+          "horizontal": true,
+          "height": 38
+        },
+        {
+          "label": "General",
+          "horizontal": true,
+          "height": 38
+        },
+        {
+          "label": "Store sales",
+          "horizontal": true,
+          "height": 38
+        },
+        {
+          "label": "Daily operations",
+          "horizontal": true,
+          "height": 38
+        },
+        {
+          "label": "Samira Hasan",
+          "horizontal": true,
+          "height": 38
+        },
+        {
+          "label": "INV-2026-101",
+          "horizontal": true,
+          "height": 38
+        },
+        {
+          "label": "General",
+          "horizontal": true,
+          "height": 38
+        }
+      ],
+      "headerHeight": 63,
+      "scroll": {
+        "rail": "auto",
+        "messages": "auto"
+      },
+      "messages": {
+        "top": 155,
+        "bottom": 654,
+        "height": 500
+      },
+      "composer": {
+        "top": 654,
+        "bottom": 872,
+        "height": 218
+      },
+      "viewportHeight": 900,
+      "viewportWidth": 1440,
+      "horizontalOverflow": 0,
+      "clipped": []
+    },
+    {
+      "label": "pulse-sale-order-geometry",
+      "width": 1152,
+      "tabs": 4
+    },
+    {
+      "label": "pulse-invoice-geometry",
+      "width": 1152,
+      "tabs": 4
+    },
+    {
+      "label": "chart-axis",
+      "axis": [
+        "PKR 280K",
+        "PKR 140K",
+        "PKR 0"
+      ]
+    },
+    {
+      "label": "mobile-connect",
+      "railWidth": 356,
+      "railRows": [
+        {
+          "label": "Business Inbox",
+          "horizontal": true,
+          "height": 44
+        },
+        {
+          "label": "Mentions",
+          "horizontal": true,
+          "height": 44
+        },
+        {
+          "label": "My activities",
+          "horizontal": true,
+          "height": 44
+        },
+        {
+          "label": "Following",
+          "horizontal": true,
+          "height": 44
+        },
+        {
+          "label": "Operations",
+          "horizontal": true,
+          "height": 44
+        },
+        {
+          "label": "Samira Hasan",
+          "horizontal": true,
+          "height": 44
+        },
+        {
+          "label": "INV-2026-084",
+          "horizontal": true,
+          "height": 44
+        },
+        {
+          "label": "Operations",
+          "horizontal": true,
+          "height": 44
+        },
+        {
+          "label": "Samira Hasan",
+          "horizontal": true,
+          "height": 44
+        }
+      ],
+      "headerHeight": 123,
+      "scroll": {
+        "rail": "auto",
+        "messages": "auto"
+      },
+      "messages": {
+        "top": 652,
+        "bottom": 842,
+        "height": 190
+      },
+      "composer": {
+        "top": 842,
+        "bottom": 1176,
+        "height": 335
+      },
+      "viewportHeight": 844,
+      "viewportWidth": 390,
+      "horizontalOverflow": 0,
+      "clipped": []
+    }
+  ],
+  "issues": []
+}

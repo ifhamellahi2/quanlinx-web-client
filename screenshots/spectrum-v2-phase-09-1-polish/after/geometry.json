@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-03T12:27:10.979Z",
+  "generatedAt": "2026-12-03T15:02:22.161Z",
   "phase": "after",
   "geometry": [
     {
@@ -271,7 +271,7 @@
     {
       "phase": "after",
       "viewport": "mobile-account-menu",
-      "label": "Discuss",
+      "label": "Field Service",
       "rowHeight": 44,
       "icon": {
         "x": 82,
@@ -290,7 +290,7 @@
     {
       "phase": "after",
       "viewport": "mobile-account-menu",
-      "label": "Field Service",
+      "label": "Equipment Rental",
       "rowHeight": 44,
       "icon": {
         "x": 82,
@@ -301,25 +301,6 @@
       "text": {
         "x": 106,
         "y": 1086,
-        "h": 18
-      },
-      "horizontal": true,
-      "gap": 8
-    },
-    {
-      "phase": "after",
-      "viewport": "mobile-account-menu",
-      "label": "Equipment Rental",
-      "rowHeight": 44,
-      "icon": {
-        "x": 82,
-        "y": 1133,
-        "w": 16,
-        "h": 16
-      },
-      "text": {
-        "x": 106,
-        "y": 1132,
         "h": 18
       },
       "horizontal": true,
