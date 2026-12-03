@@ -99,3 +99,11 @@ export function buildRecordPulse(model: ModelDefinition, record: EngineRecord): 
     events, changes, conversation, files: [], simulated: true,
   };
 }
+
+/** Legacy mock messages may encode references as "[record] model|id|label". */
+export function parseLegacyRecordReference(body: string): { model: string; id: string; label: string } | null {
+  if (!body.startsWith("[record]")) return null;
+  const [model, id, label] = body.slice("[record]".length).trim().split("|");
+  if (!model || !id || !label) return null;
+  return { model, id, label };
+}

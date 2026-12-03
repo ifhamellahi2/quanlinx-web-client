@@ -4,6 +4,8 @@ import { describe, expect, it, vi } from "vitest";
 import type { EngineRecord, ModelDefinition } from "../engine/contracts";
 import { buildRecordPulse, supportsRecordPulse } from "./pulse";
 import { RecordPulse } from "./components/RecordPulse";
+import { AppProviders } from "../app/AppProviders";
+import { MemoryRouter } from "react-router-dom";
 
 const partner: ModelDefinition = {
   id: "res.partner",
@@ -24,14 +26,14 @@ describe("Record Pulse", () => {
   });
 
   it("shows supplied accountability and marks missing values honestly", () => {
-    render(<RecordPulse model={partner} record={record} />);
+    render(<AppProviders><MemoryRouter><RecordPulse model={partner} record={record} /></MemoryRouter></AppProviders>);
     expect(screen.getByText("Amina")).toBeInTheDocument();
     expect(screen.getAllByText("Not supplied").length).toBeGreaterThan(0);
     expect(screen.getByText("Northwind Traders")).toBeInTheDocument();
   });
 
   it("presents tracked changes as previous → next and filters by tab", async () => {
-    render(<RecordPulse model={partner} record={record} />);
+    render(<AppProviders><MemoryRouter><RecordPulse model={partner} record={record} /></MemoryRouter></AppProviders>);
     await userEvent.click(screen.getByRole("tab", { name: "Changes" }));
     expect(screen.getByRole("tab", { name: "Changes" })).toHaveAttribute("aria-selected", "true");
     expect(screen.getByText("→")).toBeInTheDocument();
@@ -46,7 +48,7 @@ describe("Record Pulse", () => {
 
   it("exposes record-reference navigation only through the supplied callback", async () => {
     const onOpenRelated = vi.fn();
-    render(<RecordPulse model={partner} record={record} onOpenRelated={onOpenRelated} />);
+    render(<AppProviders><MemoryRouter><RecordPulse model={partner} record={record} onOpenRelated={onOpenRelated} /></MemoryRouter></AppProviders>);
     await userEvent.click(screen.getByRole("button", { name: "Open related record" }));
     expect(onOpenRelated).toHaveBeenCalledTimes(1);
   });

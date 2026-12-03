@@ -652,3 +652,4 @@
   .connect-filters button, .connect-message__actions button, .connect-link { min-height: 44px; }
   .connect-composer__row { grid-template-columns: minmax(0, 1fr); }
 }
+.record-pulse__composer { display: flex; flex-direction: column; gap: 8px; padding-top: 4px; }\n.record-pulse__actions { display: flex; flex-wrap: wrap; gap: 8px; }\n

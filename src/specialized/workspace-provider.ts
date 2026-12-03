@@ -9,6 +9,7 @@ import type {
   POSSession,
   PlanningEvent,
   ReconciliationEntry,
+  RecordNote,
   WorkOperation,
 } from "./domain";
 import type { SpecializedWorkspaceProvider } from "./contracts";
@@ -16,9 +17,20 @@ import { canTransitionWork, calculatePOS, reconciliationDifference, validateProd
 import { getSpecializedSnapshot, mutateSpecializedSnapshot, resetSpecializedState } from "./state";
 
 const ROLE = ADMIN_ROLES.admin;
+const RECORD_NOTES_KEY = "quanlinx.mock-record-notes.v1";
 const id = (prefix: string) => `${prefix}-${Date.now()}-${Math.floor(Math.random() * 10000)}`;
 const amount = (value: unknown) => Number(value ?? 0);
 const text = (value: unknown) => String(value ?? "");
+
+function readRecordNotes(): RecordNote[] {
+  try {
+    const stored = window.localStorage.getItem(RECORD_NOTES_KEY);
+    const parsed = stored ? JSON.parse(stored) : [];
+    return Array.isArray(parsed) ? parsed : [];
+  } catch {
+    return [];
+  }
+}
 
 function documentKind(mimeType: string, fileName: string): DocumentRecord["kind"] {
   if (mimeType.startsWith("image/")) return "image";
@@ -334,11 +346,26 @@ export const specializedWorkspaceProvider: SpecializedWorkspaceProvider = {
 
   async sendMessage(input) {
     const body = input.body.trim();
-    if (!body) throw new Error("Enter a message before sending.");
+    const recordRef = input.recordRef;
+    if (!body && !recordRef) throw new Error("Enter a message before sending.");
     const mentions = Array.from(body.matchAll(/@([\w\s.-]+?)(?=\s|,|$)/g)).map((match) => match[1].trim().toLowerCase());
     const message: CommunicationMessage = { ...input, body, mentions, id: id("msg"), createdAt: new Date().toISOString() };
     mutateSpecializedSnapshot((current) => ({ ...current, messages: [...current.messages, message] }));
     return structuredClone(message);
+  },
+
+  // Record notes live in browser-local mock storage, scoped by company, model and record.
+  async listRecordNotes(companyId, modelId, recordId) {
+    return readRecordNotes().filter((note) => note.companyId === companyId && note.model === modelId && note.recordId === recordId);
+  },
+
+  async addRecordNote(input) {
+    const body = input.body.trim();
+    if (!body) throw new Error("Enter a note before saving.");
+    const note = { ...input, body, id: id("note"), createdAt: new Date().toISOString() };
+    const notes = readRecordNotes();
+    window.localStorage.setItem(RECORD_NOTES_KEY, JSON.stringify([...notes, note]));
+    return note;
   },
 
   async markConversationRead(conversationId) {

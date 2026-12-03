@@ -1,5 +1,8 @@
 import { useMemo, useState } from "react";
-import { Badge } from "../../components/ui/Primitives";
+import { useMutation, useQuery } from "@tanstack/react-query";
+import { Link } from "react-router-dom";
+import { Badge, Button, TextArea } from "../../components/ui/Primitives";
+import { useProviders } from "../../app/AppProviders";
 import type { EngineRecord, ModelDefinition } from "../../engine/contracts";
 import { buildRecordPulse, type PulseEvent } from "../pulse";
 
@@ -60,7 +63,19 @@ export function RecordPulse({
   onOpenRelated?: () => void;
 }) {
   const [tab, setTab] = useState<PulseTab>("activity");
+  const [note, setNote] = useState("");
+  const providers = useProviders();
   const data = useMemo(() => buildRecordPulse(model, record), [model, record]);
+  const companyId = record.values.companyId ? String(record.values.companyId) : "company-1";
+  const notes = useQuery({
+    queryKey: ["record-notes", companyId, model.id, record.id],
+    queryFn: () => providers.specializedWorkspace.listRecordNotes(companyId, model.id, String(record.id)),
+  });
+  const addNote = useMutation({
+    mutationFn: () => providers.specializedWorkspace.addRecordNote({ companyId, model: model.id, recordId: String(record.id), authorId: "user-demo", body: note }),
+    onSuccess: () => { setNote(""); void notes.refetch(); },
+  });
+  const recordNotes = notes.data ?? [];
   const label = String(record.values[model.recordLabelField] ?? record.id);
   const accountability = [
     ["Created by", data.accountability.createdBy],
@@ -136,7 +151,7 @@ export function RecordPulse({
         data.files.length ? (
           <ul className="record-pulse__timeline">{data.files.map((file) => <li key={file.id}>{file.name}</li>)}</ul>
         ) : <p className="record-pulse__empty">No files supplied.</p>
-      ) : activeEvents.length ? (
+      ) : activeEvents.length || (tab === "conversation" && recordNotes.length) ? (
         <ol className="record-pulse__timeline">
           {activeEvents.map((event) => (
             <li key={event.id} data-tone={eventTone(event)}>
@@ -148,10 +163,30 @@ export function RecordPulse({
               </div>
             </li>
           ))}
+          {tab === "conversation" && recordNotes.map((entry) => (
+            <li key={entry.id} data-tone="warning">
+              <span className="record-pulse__marker" aria-hidden="true" />
+              <div>
+                <strong>{entry.authorId} added an internal note</strong>
+                <p>{entry.body}</p>
+                <small>{new Date(entry.createdAt).toLocaleString("en-PK")}</small>
+              </div>
+            </li>
+          ))}
         </ol>
       ) : <p className="record-pulse__empty">No {tab} supplied for this record.</p>}
+      {tab === "conversation" && (
+        <div className="record-pulse__composer">
+          <TextArea label="Internal note" value={note} onChange={(event) => setNote(event.target.value)} placeholder="Add a simulated internal note" />
+          <Button loading={addNote.isPending} onClick={() => { if (note.trim()) addNote.mutate(); }}>Save internal note</Button>
+        </div>
+      )}
 
-      {onOpenRelated && <button type="button" className="button button--ghost" onClick={onOpenRelated}>Open related record</button>}
+      <div className="record-pulse__actions">
+        <Link className="button button--ghost" to={`/data/${encodeURIComponent(model.id)}/${encodeURIComponent(String(record.id))}`}>Open record</Link>
+        <Link className="button button--ghost" to="/work/discuss">Open Connect</Link>
+        {onOpenRelated && <button type="button" className="button button--ghost" onClick={onOpenRelated}>Open related record</button>}
+      </div>
     </section>
   );
 }

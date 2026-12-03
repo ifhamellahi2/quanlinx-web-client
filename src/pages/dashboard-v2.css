@@ -106,7 +106,7 @@
 }
 .dashboard-v2 .dash-summary__primary {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
 }
 .dashboard-v2 .dash-stat {
   display: flex;
@@ -134,7 +134,7 @@
 .dashboard-v2 .dash-stat__note--unfavorable { color: var(--v2-danger); }
 .dashboard-v2 .dash-summary__secondary {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
   border-top: 1px solid var(--v2-border);
 }
 .dashboard-v2 .dash-mini {

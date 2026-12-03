@@ -161,6 +161,13 @@ export interface MessageAttachment {
   size: number;
 }
 
+export interface RecordReference {
+  model: string;
+  id: string;
+  label: string;
+  status?: string;
+}
+
 export interface CommunicationMessage {
   id: string;
   companyId: string;
@@ -169,6 +176,18 @@ export interface CommunicationMessage {
   body: string;
   mentions: string[];
   attachments: MessageAttachment[];
+  createdAt: string;
+  /** Typed record reference; legacy mock messages may still use body prefixes. */
+  recordRef?: RecordReference;
+}
+
+export interface RecordNote {
+  id: string;
+  companyId: string;
+  model: string;
+  recordId: string;
+  authorId: string;
+  body: string;
   createdAt: string;
 }
 

@@ -72,12 +72,15 @@ export function DiscussWorkspacePage({ definition }: SpecializedPageProps) {
   const send = useMutation({ mutationFn: () => {
     setError("");
     if (!selected) { setError("Select a conversation."); return Promise.reject(new Error("No conversation.")); }
-    const reference = share ? `${RECORD_PREFIX} ${share}|${SHARE_CHOICES.find((choice) => choice.value === share)?.label ?? share}` : "";
-    const body = [draft.trim(), reference].filter(Boolean).join(draft.trim() ? "\n" : "");
-    if (!body && !attachment) { setError("Enter a message, share a record or attach a file."); return Promise.reject(new Error("Empty message.")); }
+    const [shareModel, shareId] = share.split("|");
+    const recordRef = shareModel && shareId
+      ? { model: shareModel, id: shareId, label: SHARE_CHOICES.find((choice) => choice.value === share)?.label ?? shareId }
+      : undefined;
+    const body = draft.trim() ? (replyTo ? `↳ ${replyTo}: ${draft.trim()}` : draft.trim()) : "";
+    if (!body && !recordRef && !attachment) { setError("Enter a message, share a record or attach a file."); return Promise.reject(new Error("Empty message.")); }
     return providers.specializedWorkspace.sendMessage({
       companyId, conversationId: selected.id, authorId: userId,
-      body: replyTo ? `↳ ${replyTo}: ${body}` : body, mentions: [], attachments: attachment ? [attachment] : [],
+      body, mentions: [], attachments: attachment ? [attachment] : [], recordRef,
     }).then(() => { setDraft(""); setAttachment(null); setShare(""); setReplyTo(null); showToast("Mock message added", "No message is sent to any person or service."); invalidate(); })
       .catch((caught: unknown) => { setError(caught instanceof Error ? caught.message : "The message could not be added."); throw caught; });
   } });
@@ -151,7 +154,7 @@ export function DiscussWorkspacePage({ definition }: SpecializedPageProps) {
               const day = new Date(message.createdAt).toDateString();
               const newDay = !previous || new Date(previous.createdAt).toDateString() !== day;
               const grouped = previous && previous.authorId === message.authorId && !newDay;
-              const reference = parseRecord(message.body);
+              const reference = message.recordRef ?? parseRecord(message.body);
               return (
                 <div key={message.id}>
                   {newDay && <p className="connect-day">{new Date(message.createdAt).toLocaleDateString("en-PK", { weekday: "short", day: "numeric", month: "short" })}</p>}

@@ -49,3 +49,14 @@ edition and modules during integration.
 typecheck ✓ · 229 tests / 48 files ✓ · build ✓ · responsive smoke 9×20 ✓ · workflows 12/12 ✓.
 Entry bundle unchanged (no new dependencies). Bundle note: Connect page logic grew but remains in the lazy
 `SpecializedRoute` chunk.
+
+## Final closure (Phase 09.2 final)
+
+- **Connect absence in Northstar:** root cause was the workspace seed — Northstar’s installed applications did not include `discuss`, so the capability gate correctly hid Connect (Mehran had it via default navigation). The fixture now installs `discuss` for Northstar; authorization/installation gating is unchanged and covered by tests.
+- **Typed record references:** `CommunicationMessage.recordRef` added; Connect sends typed refs and still parses legacy `[record]` bodies; only validated refs render/navigate.
+- **Record note bridge:** `listRecordNotes`/`addRecordNote` in the mock provider, browser-local and scoped by company+model+record; Record Pulse shows saved notes in Conversation and offers Open record / Open Connect.
+- **Grouped dot axis:** `computeDotScale` derives unit, 4 columns, rows and axis max = rows × columns × unit; the 265,000 fixture now yields PKR 5,000/dot, 14 rows, 280,000 axis. Regression tests added.
+- **Dashboard layout:** metric grids auto-fit to the supplied metric count; Finance actions hidden when Accounting is not installed (Northstar).
+- **Evidence:** `screenshots/spectrum-v2-phase-09-2-final/after/` — 6 populated screens (Connect, shared record, Northstar dashboard desktop/mobile, Record Pulse, mobile Connect). Baseline “before” images were not captured before these fixes; stated limitation, not approval.
+- **Validation:** typecheck ✓ · 235 tests / 49 files ✓ (229 preserved + 6 new) · build ✓ · responsive smoke 9×20 ✓ · workflows 12/12 ✓.
+- **Remaining:** accountability columns demonstrated by metadata tests (no demo route fixture yet); no persistence bridge from Connect messages into pulse (only notes persist); Odoo integration points documented above.

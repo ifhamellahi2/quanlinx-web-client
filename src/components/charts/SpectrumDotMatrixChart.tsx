@@ -13,6 +13,20 @@ function niceUnit(value: number) {
   return (scaled <= 1 ? 1 : scaled <= 2 ? 2 : scaled <= 5 ? 5 : 10) * power;
 }
 
+/**
+ * Scale for grouped dot columns. Each period may span several columns, and the
+ * vertical axis represents the total of one row of columns, so the axis maximum
+ * is rows × columns × unit — never just one column's height.
+ */
+export function computeDotScale(values: number[], columnsPerPeriod = 4) {
+  const max = Math.max(...values, 0);
+  const columns = Math.max(1, Math.min(columnsPerPeriod, 6));
+  const unit = niceUnit(max / (14 * columns));
+  const maxDots = Math.max(1, Math.ceil(max / unit));
+  const rows = Math.max(1, Math.ceil(maxDots / columns));
+  return { unit, columns, rows, maxDots, scaleMax: rows * columns * unit };
+}
+
 function compactMoney(value: number, currency: string) {
   return `${currency} ${compactNumber(value)}`;
 }
@@ -38,13 +52,7 @@ export function SpectrumDotMatrixChart({
   currency?: string;
   label?: string;
 }) {
-  const max = Math.max(...data.map((point) => point.value), 0);
-  const unit = niceUnit(max / 14);
-  const maxDots = Math.max(1, Math.ceil(max / unit));
-  // Wider periods draw as a small group of dot columns; one dot still equals `unit`.
-  const columns = Math.min(4, Math.max(1, Math.ceil(maxDots / 8)));
-  const rows = Math.min(12, Math.max(8, Math.ceil(maxDots / columns)));
-  const scaleMax = rows * unit;
+  const { unit, columns, rows, maxDots, scaleMax } = computeDotScale(data.map((point) => point.value));
   const ticks = [scaleMax, scaleMax / 2, 0];
   const summary = data
     .map((point) => `${point.label}: ${formatMoney(point.value, currency)}`)

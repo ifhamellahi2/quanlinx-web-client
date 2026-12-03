@@ -53,6 +53,8 @@ export interface SpecializedWorkspaceProvider {
   listConversations(companyId: string): Promise<import("./domain").Conversation[]>;
   listMessages(companyId: string, conversationId: string): Promise<import("./domain").CommunicationMessage[]>;
   sendMessage(input: Omit<import("./domain").CommunicationMessage, "id" | "createdAt">): Promise<import("./domain").CommunicationMessage>;
+  listRecordNotes(companyId: string, modelId: string, recordId: string): Promise<import("./domain").RecordNote[]>;
+  addRecordNote(input: Omit<import("./domain").RecordNote, "id" | "createdAt">): Promise<import("./domain").RecordNote>;
   markConversationRead(conversationId: string): Promise<void>;
   listPlanningEvents(companyId: string): Promise<import("./domain").PlanningEvent[]>;
   savePlanningEvent(event: Omit<import("./domain").PlanningEvent, "id"> & { id?: string }): Promise<import("./domain").PlanningEvent>;

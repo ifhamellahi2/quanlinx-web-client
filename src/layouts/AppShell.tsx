@@ -438,6 +438,10 @@ export function buildBreadcrumbs({
   ]);
 }
 
+export function resolveConnectAvailability(navigation: NavigationApplication[]): boolean {
+  return navigation.some((application) => application.id === "discuss" && application.installed && application.enabled);
+}
+
 function NavigationTree({
   items,
   activeItemId,
@@ -1098,7 +1102,7 @@ export function AppShell() {
   const mobilePrimaryItems = useMemo(() => resolveMobilePrimaryItems(sidebarApps), [sidebarApps]);
 
   const connectAvailable = useMemo(
-    () => navigation.some((application) => application.id === "discuss" && application.installed && application.enabled),
+    () => resolveConnectAvailability(navigation),
     [navigation],
   );
 

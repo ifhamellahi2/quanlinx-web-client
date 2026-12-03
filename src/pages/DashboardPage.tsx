@@ -147,6 +147,7 @@ export function DashboardPage() {
     activity.category !== "approval" || user?.role === "Workspace administrator",
   ) ?? [];
   const showRevenue = activeWidgets.has("revenue") || activeWidgets.has("store-sales");
+  const financeAvailable = navigation.some((application) => application.id === "accounting" && application.installed && application.enabled);
   const overdueTransactions = data?.transactions.filter((transaction) => transaction.status === "Overdue") ?? [];
   const overdueValue = overdueTransactions.reduce((sum, transaction) => sum + transaction.amount, 0);
   const receivables = metrics.find((metric) => metric.id === "receivables");
@@ -194,8 +195,8 @@ export function DashboardPage() {
               {Object.entries(periodLabels).map(([value, label]) => <option value={value} key={value}>{label}</option>)}
             </select>
           </label>
-          <Link className="button button--secondary" to="/finance">Finance overview</Link>
-          <Link className="button button--primary" to="/finance/invoices/new">New invoice</Link>
+          {financeAvailable && <Link className="button button--secondary" to="/finance">Finance overview</Link>}
+          {financeAvailable && <Link className="button button--primary" to="/finance/invoices/new">New invoice</Link>}
         </div>
       </header>
 

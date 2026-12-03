@@ -13,7 +13,7 @@ export const workspaceConfigurations: WorkspaceConfiguration[] = [
     businessType: "Retail business",
     name: "Northstar Foods Demo",
     description: "Store sales, point of sale and daily inventory operations.",
-    applicationIds: ["contacts", "sales", "point-of-sale", "inventory"],
+    applicationIds: ["contacts", "sales", "point-of-sale", "inventory", "discuss"],
   },
   {
     companyId: "company-3",
