@@ -305,7 +305,7 @@
   font-size: 11px;
   cursor: pointer;
 }
-.fin-pager button:disabled { color: #A9A79F; cursor: default; }
+.fin-pager button:disabled { color: #6C6B64; cursor: default; }
 
 .fin-list { display: flex; flex-direction: column; }
 .fin-list__row {

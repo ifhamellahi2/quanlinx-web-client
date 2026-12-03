@@ -1,0 +1,331 @@
+[
+  {
+    "path": "/",
+    "fg": "rgb(101, 100, 93)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "count": 52,
+    "ratio": 5.89
+  },
+  {
+    "path": "/",
+    "fg": "rgb(41, 41, 35)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "count": 49,
+    "ratio": 14.49
+  },
+  {
+    "path": "/",
+    "fg": "rgb(255, 254, 250)",
+    "bg": "rgb(48, 53, 47)",
+    "count": 8,
+    "ratio": 12.42
+  },
+  {
+    "path": "/",
+    "fg": "rgb(61, 111, 77)",
+    "bg": "rgb(229, 238, 229)",
+    "count": 3,
+    "ratio": 4.94
+  },
+  {
+    "path": "/",
+    "fg": "rgb(62, 118, 83)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "count": 2,
+    "ratio": 5.31
+  },
+  {
+    "path": "/",
+    "fg": "rgb(76, 112, 151)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "count": 2,
+    "ratio": 5.11
+  },
+  {
+    "path": "/",
+    "fg": "rgb(57, 58, 53)",
+    "bg": "rgb(255, 254, 250)",
+    "count": 1,
+    "ratio": 11.37
+  },
+  {
+    "path": "/",
+    "fg": "rgb(167, 71, 64)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "count": 1,
+    "ratio": 5.75
+  },
+  {
+    "path": "/",
+    "fg": "rgb(129, 89, 30)",
+    "bg": "rgb(246, 235, 217)",
+    "count": 1,
+    "ratio": 5.27
+  },
+  {
+    "path": "/",
+    "fg": "rgb(148, 70, 64)",
+    "bg": "rgb(245, 230, 232)",
+    "count": 1,
+    "ratio": 5.41
+  },
+  {
+    "path": "/finance/invoices",
+    "fg": "rgb(101, 100, 93)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "count": 39,
+    "ratio": 5.89
+  },
+  {
+    "path": "/finance/invoices",
+    "fg": "rgb(41, 41, 35)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "count": 37,
+    "ratio": 14.49
+  },
+  {
+    "path": "/finance/invoices",
+    "fg": "rgb(76, 112, 151)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "count": 3,
+    "ratio": 5.11
+  },
+  {
+    "path": "/finance/invoices",
+    "fg": "rgb(108, 107, 100)",
+    "bg": "rgb(255, 254, 250)",
+    "count": 2,
+    "ratio": 5.3
+  },
+  {
+    "path": "/finance/invoices",
+    "fg": "rgb(255, 254, 250)",
+    "bg": "rgb(48, 53, 47)",
+    "count": 1,
+    "ratio": 12.42
+  },
+  {
+    "path": "/finance/invoices",
+    "fg": "rgb(41, 41, 35)",
+    "bg": "rgb(255, 254, 250)",
+    "count": 1,
+    "ratio": 14.49
+  },
+  {
+    "path": "/finance/invoices",
+    "fg": "rgb(57, 58, 53)",
+    "bg": "rgb(255, 254, 250)",
+    "count": 1,
+    "ratio": 11.37
+  },
+  {
+    "path": "/finance/invoices",
+    "fg": "rgb(101, 100, 93)",
+    "bg": "rgb(251, 250, 246)",
+    "count": 1,
+    "ratio": 5.69
+  },
+  {
+    "path": "/data/sale.order",
+    "fg": "rgb(41, 41, 35)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "count": 49,
+    "ratio": 14.49
+  },
+  {
+    "path": "/data/sale.order",
+    "fg": "rgb(108, 107, 100)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "count": 25,
+    "ratio": 5.3
+  },
+  {
+    "path": "/data/sale.order",
+    "fg": "rgb(95, 94, 87)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "count": 9,
+    "ratio": 6.45
+  },
+  {
+    "path": "/data/sale.order",
+    "fg": "rgb(108, 107, 100)",
+    "bg": "rgb(241, 240, 236)",
+    "count": 4,
+    "ratio": 4.69
+  },
+  {
+    "path": "/data/sale.order",
+    "fg": "rgb(57, 58, 53)",
+    "bg": "rgb(255, 254, 250)",
+    "count": 2,
+    "ratio": 11.37
+  },
+  {
+    "path": "/data/sale.order",
+    "fg": "rgb(41, 41, 35)",
+    "bg": "rgb(240, 238, 234)",
+    "count": 1,
+    "ratio": 12.62
+  },
+  {
+    "path": "/data/sale.order",
+    "fg": "rgb(41, 41, 35)",
+    "bg": "rgb(255, 254, 250)",
+    "count": 1,
+    "ratio": 14.49
+  },
+  {
+    "path": "/data/sale.order",
+    "fg": "rgb(255, 254, 250)",
+    "bg": "rgb(48, 53, 47)",
+    "count": 1,
+    "ratio": 12.42
+  },
+  {
+    "path": "/data/sale.order",
+    "fg": "rgb(61, 111, 77)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "count": 1,
+    "ratio": 5.81
+  },
+  {
+    "path": "/auth/sign-in",
+    "fg": "rgb(41, 41, 35)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "count": 17,
+    "ratio": 14.49
+  },
+  {
+    "path": "/auth/sign-in",
+    "fg": "rgb(119, 118, 111)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "count": 17,
+    "ratio": 4.52
+  },
+  {
+    "path": "/auth/sign-in",
+    "fg": "rgb(76, 112, 151)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "count": 3,
+    "ratio": 5.11
+  },
+  {
+    "path": "/auth/sign-in",
+    "fg": "rgb(167, 71, 64)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "count": 2,
+    "ratio": 5.75
+  },
+  {
+    "path": "/auth/sign-in",
+    "fg": "rgb(255, 254, 250)",
+    "bg": "rgb(48, 53, 47)",
+    "count": 1,
+    "ratio": 12.42
+  },
+  {
+    "path": "/settings/workspace",
+    "fg": "rgb(41, 41, 35)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "count": 40,
+    "ratio": 14.49
+  },
+  {
+    "path": "/settings/workspace",
+    "fg": "rgb(108, 107, 100)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "count": 3,
+    "ratio": 5.3
+  },
+  {
+    "path": "/settings/workspace",
+    "fg": "rgb(108, 107, 100)",
+    "bg": "rgb(241, 240, 236)",
+    "count": 2,
+    "ratio": 4.69
+  },
+  {
+    "path": "/settings/workspace",
+    "fg": "rgb(125, 65, 59)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "count": 2,
+    "ratio": 7.73
+  },
+  {
+    "path": "/work/pos",
+    "fg": "rgb(101, 100, 93)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "count": 26,
+    "ratio": 5.89
+  },
+  {
+    "path": "/work/pos",
+    "fg": "rgb(41, 41, 35)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "count": 26,
+    "ratio": 14.49
+  },
+  {
+    "path": "/work/pos",
+    "fg": "rgb(77, 76, 70)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "count": 11,
+    "ratio": 8.54
+  },
+  {
+    "path": "/work/pos",
+    "fg": "rgb(94, 93, 86)",
+    "bg": "rgb(238, 237, 232)",
+    "count": 4,
+    "ratio": 5.64
+  },
+  {
+    "path": "/work/pos",
+    "fg": "rgb(108, 107, 100)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "count": 2,
+    "ratio": 5.3
+  },
+  {
+    "path": "/work/pos",
+    "fg": "rgb(108, 107, 100)",
+    "bg": "rgb(241, 240, 236)",
+    "count": 2,
+    "ratio": 4.69
+  },
+  {
+    "path": "/work/pos",
+    "fg": "rgb(129, 89, 30)",
+    "bg": "rgb(246, 235, 217)",
+    "count": 1,
+    "ratio": 5.27
+  },
+  {
+    "path": "/work/pos",
+    "fg": "rgb(255, 254, 250)",
+    "bg": "rgb(48, 53, 47)",
+    "count": 1,
+    "ratio": 12.42
+  },
+  {
+    "path": "/work/pos",
+    "fg": "rgb(85, 84, 77)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "count": 1,
+    "ratio": 7.54
+  },
+  {
+    "path": "/work/pos",
+    "fg": "rgb(95, 94, 87)",
+    "bg": "rgba(0, 0, 0, 0)",
+    "count": 1,
+    "ratio": 6.45
+  },
+  {
+    "path": "/work/pos",
+    "fg": "rgb(57, 58, 53)",
+    "bg": "rgb(255, 254, 250)",
+    "count": 1,
+    "ratio": 11.37
+  }
+]

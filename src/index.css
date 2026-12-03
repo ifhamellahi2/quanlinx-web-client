@@ -207,7 +207,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
 }
 .global-search:focus-within { border-color: #B5C9DD; box-shadow: var(--focus-ring); }
 .global-search input { width: 100%; min-width: 0; border: 0; outline: 0; color: var(--ink); background: transparent; font-size: 11px; }
-.global-search input::placeholder { color: #85837C; }
+.global-search input::placeholder { color: #6C6B64; }
 .global-search kbd { min-width: 18px; border: 1px solid var(--border); border-radius: 3px; color: var(--muted); font-size: 10px; line-height: 16px; text-align: center; }
 .company-switch {
   display: flex;
@@ -268,7 +268,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
 .button--ghost:hover:not(:disabled) { color: var(--ink); background: #EFEEE9; }
 .button--danger { border-color: var(--danger); color: #FFFDFC; background: var(--danger); }
 .button--danger:hover:not(:disabled) { border-color: #913B35; background: #913B35; }
-.button:disabled { color: #99978F; border-color: #E7E4DE; background: #F1F0EC; cursor: not-allowed; }
+.button:disabled { color: #6C6B64; border-color: #E7E4DE; background: #F1F0EC; cursor: not-allowed; }
 .icon-button {
   display: inline-grid;
   position: relative;
@@ -285,7 +285,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
   transition: color .15s ease, background-color .15s ease;
 }
 .icon-button:hover:not(:disabled) { color: var(--ink); background: #EBE9E3; }
-.icon-button:disabled { color: #A8A69E; cursor: not-allowed; }
+.icon-button:disabled { color: #6C6B64; cursor: not-allowed; }
 .spinner { width: 13px; height: 13px; border: 1.5px solid currentColor; border-right-color: transparent; border-radius: 50%; animation: spin .8s linear infinite; }
 @keyframes spin { to { transform: rotate(360deg); } }
 
@@ -342,13 +342,14 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
 }
 .input:hover, .select-trigger:hover { border-color: #C7C4BC; }
 .input:focus, .select-trigger:focus-visible { border-color: #94ABC3; box-shadow: var(--focus-ring); }
-.input::placeholder { color: #929087; }
+.input::placeholder { color: #6C6B64; }
 .input:disabled, .input[readonly] { color: #6D6B64; background: #F1F0EC; }
 .input--error { border-color: #C2766F; }
 .input--error:focus { box-shadow: 0 0 0 3px rgba(167, 71, 64, .13); }
 .textarea { min-height: 78px; padding-top: 9px; resize: vertical; }
 .select-trigger { display: inline-flex; align-items: center; justify-content: space-between; text-align: left; cursor: pointer; }
-.select-trigger:disabled { color: #8E8B83; background: #F1F0EC; cursor: not-allowed; }
+.select-trigger:disabled { color: #6C6B64; background: #F1F0EC; cursor: not-allowed; }
+.select-trigger [data-placeholder] { color: var(--muted); }
 .select-content, .menu-content {
   z-index: 60;
   min-width: 180px;
@@ -515,7 +516,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
 .contacts-search { display: flex; align-items: center; gap: 8px; width: min(320px, 100%); height: 34px; padding: 0 9px; border: 1px solid var(--border); border-radius: 5px; color: var(--muted); background: var(--paper); }
 .contacts-search:focus-within { border-color: #B5C9DD; box-shadow: var(--focus-ring); }
 .contacts-search input { flex: 1; width: 100%; min-width: 0; border: 0; outline: 0; color: var(--ink); background: transparent; font-size: 11px; }
-.contacts-search input::placeholder { color: #85837C; }
+.contacts-search input::placeholder { color: #6C6B64; }
 .contacts-search .icon-button { width: 25px; height: 25px; }
 .contacts-toolbar__hint { color: var(--muted); font-size: 9px; }
 .contacts-table { min-width: 830px; }

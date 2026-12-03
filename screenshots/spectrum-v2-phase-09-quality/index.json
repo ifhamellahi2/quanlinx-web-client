@@ -1,0 +1,322 @@
+[
+  {
+    "file": "1440x900-dashboard.png",
+    "viewport": "1440x900",
+    "state": "page"
+  },
+  {
+    "file": "1440x900-universal-list.png",
+    "viewport": "1440x900",
+    "state": "page"
+  },
+  {
+    "file": "1440x900-universal-form.png",
+    "viewport": "1440x900",
+    "state": "page"
+  },
+  {
+    "file": "1440x900-kanban.png",
+    "viewport": "1440x900",
+    "state": "page"
+  },
+  {
+    "file": "1440x900-calendar.png",
+    "viewport": "1440x900",
+    "state": "page"
+  },
+  {
+    "file": "1440x900-graph.png",
+    "viewport": "1440x900",
+    "state": "page"
+  },
+  {
+    "file": "1440x900-pivot.png",
+    "viewport": "1440x900",
+    "state": "page"
+  },
+  {
+    "file": "1440x900-activity.png",
+    "viewport": "1440x900",
+    "state": "page"
+  },
+  {
+    "file": "1440x900-finance-ledger.png",
+    "viewport": "1440x900",
+    "state": "page"
+  },
+  {
+    "file": "1440x900-invoice-composition.png",
+    "viewport": "1440x900",
+    "state": "page"
+  },
+  {
+    "file": "1440x900-finance-reports.png",
+    "viewport": "1440x900",
+    "state": "page"
+  },
+  {
+    "file": "1440x900-reconciliation.png",
+    "viewport": "1440x900",
+    "state": "page"
+  },
+  {
+    "file": "1440x900-pos.png",
+    "viewport": "1440x900",
+    "state": "page"
+  },
+  {
+    "file": "1440x900-barcode.png",
+    "viewport": "1440x900",
+    "state": "page"
+  },
+  {
+    "file": "1440x900-settings.png",
+    "viewport": "1440x900",
+    "state": "page"
+  },
+  {
+    "file": "1440x900-roles-permissions.png",
+    "viewport": "1440x900",
+    "state": "page"
+  },
+  {
+    "file": "1440x900-auth-create-account.png",
+    "viewport": "1440x900",
+    "state": "page"
+  },
+  {
+    "file": "1440x900-application-center.png",
+    "viewport": "1440x900",
+    "state": "page"
+  },
+  {
+    "file": "1440x900-member-management.png",
+    "viewport": "1440x900",
+    "state": "page"
+  },
+  {
+    "file": "1440x900-invitations.png",
+    "viewport": "1440x900",
+    "state": "page"
+  },
+  {
+    "file": "1440x900-unknown-app-metadata.png",
+    "viewport": "1440x900",
+    "state": "page"
+  },
+  {
+    "file": "1440x900-unsupported-specialized.png",
+    "viewport": "1440x900",
+    "state": "page"
+  },
+  {
+    "file": "1440x900-document-browser.png",
+    "viewport": "1440x900",
+    "state": "page"
+  },
+  {
+    "file": "1440x900-discussion.png",
+    "viewport": "1440x900",
+    "state": "page"
+  },
+  {
+    "file": "1440x900-planning.png",
+    "viewport": "1440x900",
+    "state": "page"
+  },
+  {
+    "file": "1440x900-account-menu.png",
+    "viewport": "1440x900",
+    "state": "page"
+  },
+  {
+    "file": "1440x900-sidebar-collapsed.png",
+    "viewport": "1440x900",
+    "state": "page"
+  },
+  {
+    "file": "1440x900-search-palette.png",
+    "viewport": "1440x900",
+    "state": "page"
+  },
+  {
+    "file": "1440x900-notifications.png",
+    "viewport": "1440x900",
+    "state": "page"
+  },
+  {
+    "file": "1440x900-pos-cart.png",
+    "viewport": "1440x900",
+    "state": "page"
+  },
+  {
+    "file": "1440x900-pos-checkout.png",
+    "viewport": "1440x900",
+    "state": "page"
+  },
+  {
+    "file": "1440x900-barcode-scan.png",
+    "viewport": "1440x900",
+    "state": "page"
+  },
+  {
+    "file": "1440x900-manufacturing-progress.png",
+    "viewport": "1440x900",
+    "state": "page"
+  },
+  {
+    "file": "390x844-dashboard.png",
+    "viewport": "390x844",
+    "state": "page"
+  },
+  {
+    "file": "390x844-universal-list.png",
+    "viewport": "390x844",
+    "state": "page"
+  },
+  {
+    "file": "390x844-universal-form.png",
+    "viewport": "390x844",
+    "state": "page"
+  },
+  {
+    "file": "390x844-kanban.png",
+    "viewport": "390x844",
+    "state": "page"
+  },
+  {
+    "file": "390x844-finance-ledger.png",
+    "viewport": "390x844",
+    "state": "page"
+  },
+  {
+    "file": "390x844-invoice-composition.png",
+    "viewport": "390x844",
+    "state": "page"
+  },
+  {
+    "file": "390x844-finance-reports.png",
+    "viewport": "390x844",
+    "state": "page"
+  },
+  {
+    "file": "390x844-reconciliation.png",
+    "viewport": "390x844",
+    "state": "page"
+  },
+  {
+    "file": "390x844-pos.png",
+    "viewport": "390x844",
+    "state": "page"
+  },
+  {
+    "file": "390x844-barcode.png",
+    "viewport": "390x844",
+    "state": "page"
+  },
+  {
+    "file": "390x844-settings.png",
+    "viewport": "390x844",
+    "state": "page"
+  },
+  {
+    "file": "390x844-apps.png",
+    "viewport": "390x844",
+    "state": "page"
+  },
+  {
+    "file": "390x844-members.png",
+    "viewport": "390x844",
+    "state": "page"
+  },
+  {
+    "file": "390x844-unknown-app-metadata.png",
+    "viewport": "390x844",
+    "state": "page"
+  },
+  {
+    "file": "390x844-auth-create-account.png",
+    "viewport": "390x844",
+    "state": "page"
+  },
+  {
+    "file": "390x844-auth-sign-in.png",
+    "viewport": "390x844",
+    "state": "page"
+  },
+  {
+    "file": "390x844-more-menu.png",
+    "viewport": "390x844",
+    "state": "page"
+  },
+  {
+    "file": "390x844-search-palette.png",
+    "viewport": "390x844",
+    "state": "page"
+  },
+  {
+    "file": "390x844-notifications.png",
+    "viewport": "390x844",
+    "state": "page"
+  },
+  {
+    "file": "1920x1080-dashboard.png",
+    "viewport": "1920x1080",
+    "state": "page"
+  },
+  {
+    "file": "1920x1080-universal-list.png",
+    "viewport": "1920x1080",
+    "state": "page"
+  },
+  {
+    "file": "1280x800-dashboard.png",
+    "viewport": "1280x800",
+    "state": "page"
+  },
+  {
+    "file": "1024x768-universal-list.png",
+    "viewport": "1024x768",
+    "state": "page"
+  },
+  {
+    "file": "768x1024-pos.png",
+    "viewport": "768x1024",
+    "state": "page"
+  },
+  {
+    "file": "768x1024-barcode.png",
+    "viewport": "768x1024",
+    "state": "page"
+  },
+  {
+    "file": "768x1024-settings.png",
+    "viewport": "768x1024",
+    "state": "page"
+  },
+  {
+    "file": "360x800-dashboard.png",
+    "viewport": "360x800",
+    "state": "page"
+  },
+  {
+    "file": "320x640-pos.png",
+    "viewport": "320x640",
+    "state": "page"
+  },
+  {
+    "file": "844x390-dashboard-landscape.png",
+    "viewport": "844x390",
+    "state": "page"
+  },
+  {
+    "file": "390x520-search-palette-keyboard.png",
+    "viewport": "390x520",
+    "state": "page"
+  },
+  {
+    "file": "390x520-auth-forgot-password.png",
+    "viewport": "390x520",
+    "state": "page"
+  }
+]

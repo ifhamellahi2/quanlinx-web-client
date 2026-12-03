@@ -1,0 +1,585 @@
+{
+  "generatedAt": "2026-12-03T11:09:41.593Z",
+  "base": "http://127.0.0.1:4173",
+  "baseline": "5cf7f2a / spectrum-v2-phase-08-local",
+  "note": "DOM measurements are evidence, not human visual approval. Zoom emulation: 125% on 1440 is represented by the 720px audit viewport; 200% by 720/2=360px viewports in the audit.",
+  "audit": [
+    {
+      "label": "1440x900-dashboard",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "horizontalOverflow": 0,
+      "clipped": []
+    },
+    {
+      "label": "1440x900-universal-list",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "horizontalOverflow": 0,
+      "clipped": []
+    },
+    {
+      "label": "1440x900-universal-form",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "horizontalOverflow": 0,
+      "clipped": []
+    },
+    {
+      "label": "1440x900-kanban",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "horizontalOverflow": 0,
+      "clipped": []
+    },
+    {
+      "label": "1440x900-calendar",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "horizontalOverflow": 0,
+      "clipped": []
+    },
+    {
+      "label": "1440x900-graph",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "horizontalOverflow": 0,
+      "clipped": []
+    },
+    {
+      "label": "1440x900-pivot",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "horizontalOverflow": 0,
+      "clipped": []
+    },
+    {
+      "label": "1440x900-activity",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "horizontalOverflow": 0,
+      "clipped": []
+    },
+    {
+      "label": "1440x900-finance-ledger",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "horizontalOverflow": 0,
+      "clipped": []
+    },
+    {
+      "label": "1440x900-invoice-composition",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "horizontalOverflow": 0,
+      "clipped": []
+    },
+    {
+      "label": "1440x900-finance-reports",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "horizontalOverflow": 0,
+      "clipped": []
+    },
+    {
+      "label": "1440x900-reconciliation",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "horizontalOverflow": 0,
+      "clipped": []
+    },
+    {
+      "label": "1440x900-pos",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "horizontalOverflow": 0,
+      "clipped": []
+    },
+    {
+      "label": "1440x900-barcode",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "horizontalOverflow": 0,
+      "clipped": []
+    },
+    {
+      "label": "1440x900-settings",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "horizontalOverflow": 0,
+      "clipped": []
+    },
+    {
+      "label": "1440x900-roles-permissions",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "horizontalOverflow": 0,
+      "clipped": []
+    },
+    {
+      "label": "1440x900-auth-create-account",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "horizontalOverflow": 0,
+      "clipped": []
+    },
+    {
+      "label": "1440x900-application-center",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "horizontalOverflow": 0,
+      "clipped": []
+    },
+    {
+      "label": "1440x900-member-management",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "horizontalOverflow": 0,
+      "clipped": []
+    },
+    {
+      "label": "1440x900-invitations",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "horizontalOverflow": 0,
+      "clipped": []
+    },
+    {
+      "label": "1440x900-unknown-app-metadata",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "horizontalOverflow": 0,
+      "clipped": []
+    },
+    {
+      "label": "1440x900-unsupported-specialized",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "horizontalOverflow": 0,
+      "clipped": []
+    },
+    {
+      "label": "1440x900-document-browser",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "horizontalOverflow": 0,
+      "clipped": []
+    },
+    {
+      "label": "1440x900-discussion",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "horizontalOverflow": 0,
+      "clipped": []
+    },
+    {
+      "label": "1440x900-planning",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "horizontalOverflow": 0,
+      "clipped": []
+    },
+    {
+      "label": "1440x900-account-menu",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "horizontalOverflow": 0,
+      "clipped": []
+    },
+    {
+      "label": "1440x900-sidebar-collapsed",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "horizontalOverflow": 0,
+      "clipped": []
+    },
+    {
+      "label": "1440x900-search-palette",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "horizontalOverflow": 0,
+      "clipped": []
+    },
+    {
+      "label": "1440x900-notifications",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "horizontalOverflow": 0,
+      "clipped": []
+    },
+    {
+      "label": "1440x900-pos-cart",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "horizontalOverflow": 0,
+      "clipped": []
+    },
+    {
+      "label": "1440x900-pos-checkout",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "horizontalOverflow": 0,
+      "clipped": []
+    },
+    {
+      "label": "1440x900-barcode-scan",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "horizontalOverflow": 0,
+      "clipped": []
+    },
+    {
+      "label": "1440x900-manufacturing-progress",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "horizontalOverflow": 0,
+      "clipped": []
+    },
+    {
+      "label": "390x844-dashboard",
+      "viewport": {
+        "width": 407,
+        "height": 881
+      },
+      "horizontalOverflow": 0,
+      "clipped": []
+    },
+    {
+      "label": "390x844-universal-list",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "horizontalOverflow": 0,
+      "clipped": []
+    },
+    {
+      "label": "390x844-universal-form",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "horizontalOverflow": 0,
+      "clipped": []
+    },
+    {
+      "label": "390x844-kanban",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "horizontalOverflow": 0,
+      "clipped": []
+    },
+    {
+      "label": "390x844-finance-ledger",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "horizontalOverflow": 0,
+      "clipped": []
+    },
+    {
+      "label": "390x844-invoice-composition",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "horizontalOverflow": 0,
+      "clipped": []
+    },
+    {
+      "label": "390x844-finance-reports",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "horizontalOverflow": 0,
+      "clipped": []
+    },
+    {
+      "label": "390x844-reconciliation",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "horizontalOverflow": 0,
+      "clipped": []
+    },
+    {
+      "label": "390x844-pos",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "horizontalOverflow": 0,
+      "clipped": []
+    },
+    {
+      "label": "390x844-barcode",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "horizontalOverflow": 0,
+      "clipped": []
+    },
+    {
+      "label": "390x844-settings",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "horizontalOverflow": 0,
+      "clipped": []
+    },
+    {
+      "label": "390x844-apps",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "horizontalOverflow": 0,
+      "clipped": []
+    },
+    {
+      "label": "390x844-members",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "horizontalOverflow": 0,
+      "clipped": []
+    },
+    {
+      "label": "390x844-unknown-app-metadata",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "horizontalOverflow": 0,
+      "clipped": []
+    },
+    {
+      "label": "390x844-auth-create-account",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "horizontalOverflow": 0,
+      "clipped": []
+    },
+    {
+      "label": "390x844-auth-sign-in",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "horizontalOverflow": 0,
+      "clipped": []
+    },
+    {
+      "label": "390x844-more-menu",
+      "viewport": {
+        "width": 407,
+        "height": 881
+      },
+      "horizontalOverflow": 0,
+      "clipped": []
+    },
+    {
+      "label": "390x844-search-palette",
+      "viewport": {
+        "width": 391,
+        "height": 847
+      },
+      "horizontalOverflow": 0,
+      "clipped": []
+    },
+    {
+      "label": "390x844-notifications",
+      "viewport": {
+        "width": 407,
+        "height": 881
+      },
+      "horizontalOverflow": 0,
+      "clipped": []
+    },
+    {
+      "label": "1920x1080-dashboard",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "horizontalOverflow": 0,
+      "clipped": []
+    },
+    {
+      "label": "1920x1080-universal-list",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "horizontalOverflow": 0,
+      "clipped": []
+    },
+    {
+      "label": "1280x800-dashboard",
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "horizontalOverflow": 0,
+      "clipped": []
+    },
+    {
+      "label": "1024x768-universal-list",
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "horizontalOverflow": 0,
+      "clipped": []
+    },
+    {
+      "label": "768x1024-pos",
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "horizontalOverflow": 0,
+      "clipped": []
+    },
+    {
+      "label": "768x1024-barcode",
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "horizontalOverflow": 0,
+      "clipped": []
+    },
+    {
+      "label": "768x1024-settings",
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "horizontalOverflow": 0,
+      "clipped": []
+    },
+    {
+      "label": "360x800-dashboard",
+      "viewport": {
+        "width": 379,
+        "height": 843
+      },
+      "horizontalOverflow": 0,
+      "clipped": []
+    },
+    {
+      "label": "320x640-pos",
+      "viewport": {
+        "width": 320,
+        "height": 640
+      },
+      "horizontalOverflow": 0,
+      "clipped": []
+    },
+    {
+      "label": "844x390-dashboard-landscape",
+      "viewport": {
+        "width": 844,
+        "height": 390
+      },
+      "horizontalOverflow": 0,
+      "clipped": []
+    },
+    {
+      "label": "390x520-search-palette-keyboard",
+      "viewport": {
+        "width": 391,
+        "height": 522
+      },
+      "horizontalOverflow": 0,
+      "clipped": []
+    },
+    {
+      "label": "390x520-auth-forgot-password",
+      "viewport": {
+        "width": 390,
+        "height": 520
+      },
+      "horizontalOverflow": 0,
+      "clipped": []
+    }
+  ],
+  "issues": []
+}
