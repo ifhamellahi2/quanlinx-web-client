@@ -41,4 +41,14 @@ describe("mobile primary navigation", () => {
     expect(items.map((item) => item.id)).not.toContain("inventory");
     expect(items.length).toBeGreaterThan(0);
   });
+
+  it("gives a previously unknown application a primary slot without app-specific mobile code", () => {
+    const items = resolveMobilePrimaryItems([
+      app("dashboard", "/"),
+      app("field-service", "/data/field.service.job"),
+    ]);
+    expect(items.some((item) => item.id === "field-service")).toBe(true);
+    expect(items.find((item) => item.id === "field-service")?.path).toBe("/data/field.service.job");
+    expect(items.map((item) => item.id)).toContain("dashboard");
+  });
 });

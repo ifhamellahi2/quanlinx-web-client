@@ -1,6 +1,9 @@
 import { FieldControl } from "../engine/fields/FieldControl";
 import type { FieldDefinition } from "../engine/contracts";
 import { Badge, Button } from "../components/ui/Primitives";
+// Settings fields reuse the engine's FieldControl widgets, whose presentation
+// lives in engine.css; the engine view pages import it themselves.
+import "../engine/engine.css";
 import type { SettingDefinition, SettingValue } from "./contracts";
 import { scopeLabel } from "./contracts";
 import type { SettingEvaluation, SettingEvaluationContext } from "./dependencies";

@@ -73,3 +73,23 @@ button, a, input, textarea, select, summary { -webkit-tap-highlight-color: trans
 @media (prefers-reduced-motion: reduce) {
   .dialog-content, .transaction-dialog, .select-content, .menu-content, .toast { animation: none; }
 }
+
+/* Phase 08 — shared touch layer. Width covers phones and portrait tablets; the
+   pointer query additionally covers landscape phones wider than the width
+   breakpoint. Compact dense exceptions (POS cart rows, table-internal
+   checkboxes) keep their own scoped sizes. */
+@media (max-width: 820px), (pointer: coarse) {
+  .button { min-height: var(--touch-target); }
+  .input, .select { min-height: var(--touch-target); }
+  select { min-height: var(--touch-target); }
+  .command-trigger, .notification-trigger { min-width: var(--touch-target); min-height: var(--touch-target); }
+  .breadcrumbs a { display: inline-flex; align-items: center; min-height: var(--touch-target); }
+  .segmented__item, .chip { min-height: var(--touch-target); }
+  .select-trigger { min-height: var(--touch-target); }
+  .settings-back { display: inline-flex; align-items: center; min-height: var(--touch-target); }
+  .authv2-link { display: inline-flex; align-items: center; min-height: var(--touch-target); }
+  .fin-nav__link { min-height: var(--touch-target); }
+  .fin-toggle button { min-height: var(--touch-target); }
+  .fin-ref, .fin-row-action { display: inline-flex; align-items: center; min-height: var(--touch-target); }
+  .text-link { min-height: var(--touch-target); align-items: center; display: inline-flex; }
+}

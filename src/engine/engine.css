@@ -41,7 +41,7 @@
 .engine-table__selection { width: 34px; text-align: center; }
 .engine-table__selection input { width: 14px; height: 14px; accent-color: var(--action); }
 .engine-table__actions { display: flex; align-items: center; justify-content: flex-end; gap: 2px; white-space: nowrap; }
-.engine-table__actions .button { min-height: 30px; padding: 0 7px; font-size: 12px; }
+.engine-table__actions .button { min-height: 36px; padding: 0 7px; font-size: 12px; }
 .engine-status { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 550; }
 .engine-status__dot { width: 7px; height: 7px; flex: 0 0 7px; border-radius: 50%; background: var(--muted); }
 .engine-status--success .engine-status__dot { background: var(--sage-ink); }
@@ -53,7 +53,7 @@
 .engine-pagination { display: flex; align-items: center; justify-content: flex-end; gap: 12px; color: var(--muted); font-size: 12px; }
 .engine-pagination label { display: flex; align-items: center; gap: 6px; }
 .engine-pagination select { min-width: 58px; height: 32px; }
-.engine-pagination .button { min-height: 32px; }
+.engine-pagination .button { min-height: 36px; }
 .engine-state { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; min-height: 200px; padding: 24px; border: 1px solid var(--border); border-radius: 8px; background: var(--paper); text-align: center; }
 .engine-state strong { font-family: var(--font-display); font-size: 18px; font-weight: 550; }
 .engine-state p { margin: 0 0 4px; color: var(--muted); font-size: 13px; }
@@ -125,7 +125,7 @@
 .engine-kanban__cards { display: flex; flex-direction: column; gap: 8px; min-height: 220px; padding: 9px; }
 .engine-kanban-card { padding: 11px; border: 1px solid var(--border); border-radius: 6px; background: var(--paper); }
 .engine-kanban-card.is-dragging { opacity: .56; }
-.engine-kanban-card__title { padding: 0; border: 0; color: var(--ink); background: transparent; font-size: 12px; font-weight: 650; text-align: left; cursor: pointer; }
+.engine-kanban-card__title { min-height: 36px; padding: 0; border: 0; color: var(--ink); background: transparent; font-size: 12px; font-weight: 650; text-align: left; cursor: pointer; }
 .engine-kanban-card dl { display: flex; flex-direction: column; gap: 6px; margin: 9px 0 0; }
 .engine-kanban-card dl div { display: flex; justify-content: space-between; gap: 10px; }
 .engine-kanban-card dt { color: var(--muted); font-size: 11px; }
@@ -138,7 +138,7 @@
 .engine-calendar__tools > label { display: flex; align-items: center; gap: 7px; color: var(--muted); font-size: 10px; }
 .engine-calendar__tools select, .engine-activity__filters select, .engine-graph__date-range input, .engine-activity-row__reschedule input { height: 32px; padding: 0 8px; border: 1px solid var(--border); border-radius: 5px; color: var(--ink); background: var(--paper); font-size: 11px; }
 .engine-calendar__modes { padding: 2px; border: 1px solid var(--border); border-radius: 6px; background: var(--paper); }
-.engine-calendar__modes button { min-height: 27px; padding: 0 8px; border: 0; border-radius: 4px; color: var(--muted); background: transparent; font-size: 10px; cursor: pointer; }
+.engine-calendar__modes button { min-height: 32px; padding: 0 8px; border: 0; border-radius: 4px; color: var(--muted); background: transparent; font-size: 10px; cursor: pointer; }
 .engine-calendar__modes button[aria-pressed="true"] { color: var(--ink); background: var(--sidebar); font-weight: 600; }
 .engine-calendar-grid { display: grid; grid-template-columns: repeat(7,minmax(80px,1fr)); overflow-x: auto; border-top: 1px solid var(--border); border-left: 1px solid var(--border); background: var(--paper); }
 .engine-calendar-grid--month { grid-template-rows: 28px repeat(6,minmax(94px,auto)); }
@@ -204,12 +204,12 @@
 .engine-activity-row__main p { margin: 5px 0; color: var(--muted); font-size: 10px; }
 .engine-activity-row__meta { display: flex; flex-wrap: wrap; gap: 10px; color: var(--muted); font-size: 9px; }
 .engine-activity-row__actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 3px; }
-.engine-activity-row__actions .button { min-height: 30px; padding: 0 8px; font-size: 10px; }
+.engine-activity-row__actions .button { min-height: 36px; padding: 0 8px; font-size: 10px; }
 .engine-activity-row__reschedule { grid-column: 2/-1; display: flex; align-items: center; flex-wrap: wrap; gap: 7px; }
 .engine-activity-row__reschedule label { color: var(--muted); font-size: 10px; }
 .engine-view-switcher { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
 .engine-view-switcher > div { display: flex; align-items: center; gap: 3px; padding: 2px; border: 1px solid var(--border); border-radius: 6px; background: var(--paper); }
-.engine-view-switcher [role="tab"] { min-height: 30px; padding: 0 9px; border: 0; border-radius: 4px; color: var(--muted); background: transparent; font-size: 11px; cursor: pointer; }
+.engine-view-switcher [role="tab"] { min-height: 36px; padding: 0 9px; border: 0; border-radius: 4px; color: var(--muted); background: transparent; font-size: 11px; cursor: pointer; }
 .engine-view-switcher [role="tab"][aria-selected="true"] { color: var(--ink); background: var(--sidebar); font-weight: 600; }
 .engine-view-switcher > span { color: var(--muted); font-size: 10px; }
 .demo-banner { display: flex; align-items: center; gap: 9px; min-height: 38px; padding: 7px 10px; border: 1px solid var(--border); border-radius: 6px; background: rgba(255,254,250,.7); }
@@ -237,7 +237,7 @@
 .engine-widget__radios, .engine-widget__multi, .engine-widget__tags, .engine-widget__variants { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; }
 .engine-widget__radios label, .engine-widget__tags label { display: inline-flex; align-items: center; gap: 5px; color: var(--muted); font-size: 11px; }
 .engine-widget__chip { display: inline-flex; align-items: center; gap: 5px; max-width: 100%; padding: 3px 8px; border: 1px solid var(--border); border-radius: 999px; color: var(--ink); background: var(--sidebar); font-size: 10px; overflow-wrap: anywhere; }
-.engine-widget__chip button { padding: 0 2px; border: 0; color: var(--muted); background: transparent; cursor: pointer; }
+.engine-widget__chip button { min-width: 32px; min-height: 32px; padding: 0 2px; border: 0; color: var(--muted); background: transparent; cursor: pointer; font-size: 12px; }
 .engine-widget__range { display: flex; align-items: center; gap: 7px; }
 .engine-widget__range input { min-width: 0; }
 .engine-widget__status-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0; padding: 0; list-style: none; }
@@ -254,7 +254,7 @@
 .engine-relation__value, .engine-relation__recent { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
 .engine-relation__recent > span { color: var(--muted); font-size: 10px; }
 .engine-relation__pager { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: 10px; }
-.engine-relation__pager button, .engine-line-items__actions button { min-height: 30px; padding: 3px 7px; border: 1px solid var(--border); border-radius: 5px; color: var(--muted); background: var(--paper); cursor: pointer; }
+.engine-relation__pager button, .engine-line-items__actions button { min-height: 36px; padding: 3px 7px; border: 1px solid var(--border); border-radius: 5px; color: var(--muted); background: var(--paper); cursor: pointer; }
 .engine-relation__table { width: 100%; border-collapse: collapse; font-size: 11px; }
 .engine-relation__table th, .engine-relation__table td { padding: 6px 4px; border-bottom: 1px solid var(--border); text-align: left; }
 .engine-line-items__issues { margin: 0; color: var(--danger); font-size: 10px; }
@@ -289,6 +289,18 @@
   .engine-view-toolbar { flex-direction: column; }
   .engine-calendar__tools { justify-content: flex-start; }
   .engine-column-menu__panel { left: 0; right: auto; width: min(220px, calc(100vw - 32px)); min-width: 0; }
+}
+/* Tablet and touch: same 44px control targets as phones. Landscape phones are
+   wider than 820px, so the shared pointer query in responsive.css completes
+   this layer. */
+@media (max-width: 820px), (pointer: coarse) {
+  .engine-list .button, .engine-form .button, .engine-kanban .button, .engine-calendar .button,
+  .engine-activity .button, .engine-pivot .button, .engine-graph .button,
+  .engine-column-menu summary, .engine-form-tabs [role="tab"], .engine-view-switcher [role="tab"],
+  .engine-calendar__modes button, .engine-list select, .engine-form select, .engine-pivot__tools select,
+  .engine-calendar__tools select, .engine-kanban-card__stage select { min-height: 44px; }
+  .engine-kanban-card__title { min-height: 44px; }
+  .engine-widget__toggle, .engine-widget__chip button { min-height: 44px; }
 }
 @media (max-width: 600px) {
   .engine-filter-builder__controls { align-items: stretch; }
