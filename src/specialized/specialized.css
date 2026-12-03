@@ -653,3 +653,4 @@
   .connect-composer__row { grid-template-columns: minmax(0, 1fr); }
 }
 .record-pulse__composer { display: flex; flex-direction: column; gap: 8px; padding-top: 4px; }\n.record-pulse__actions { display: flex; flex-wrap: wrap; gap: 8px; }\n
+.connect-page { display: grid; grid-template-rows: auto minmax(0, 1fr); gap: 12px; height: calc(100dvh - 128px); min-height: 540px; padding: 0; }\n.connect-page .connect-layout { height: 100%; min-height: 0; }\n.connect-page .connect-nav, .connect-page .connect-main { height: 100%; min-height: 0; }\n.connect-page .connect-nav { overflow: hidden; }\n.connect-page .connect-nav .v2-card__body { max-height: calc(100% - 58px); overflow-y: auto; }\n.connect-page .connect-main { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; }\n.connect-page .connect-messages { max-height: none; min-height: 0; }\n@media (max-width: 900px) { .connect-page { height: auto; min-height: 0; } .connect-page .connect-main { display: flex; } }\n

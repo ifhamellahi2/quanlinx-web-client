@@ -5,7 +5,6 @@ import { ActionBar, ContentPanel, RecordList, RecordRow } from "../../components
 import type { MessageAttachment } from "../domain";
 import { useSpecializedContext } from "../SpecializedContext";
 import type { SpecializedPageProps } from "../contracts";
-import { SpecializedWorkspace } from "../components/Workspace";
 import { RecordReferenceCard } from "../components/RecordPulse";
 
 // Shared-record references travel as a presentation-only convention inside mock
@@ -87,11 +86,11 @@ export function DiscussWorkspacePage({ definition }: SpecializedPageProps) {
   const markRead = useMutation({ mutationFn: (id: string) => providers.specializedWorkspace.markConversationRead(id).then(invalidate) });
 
   return (
-    <SpecializedWorkspace
-      definition={definition}
-      description="Channels, direct messages and record threads in one business communication workspace. Nothing is delivered or notified."
-      meta={<Badge tone="warning">Mock conversations · no delivery</Badge>}
-    >
+    <div className="page connect-page">
+      <p className="specialized-note">
+        <span className="specialized-note__dot" aria-hidden="true" />
+        Simulated communication workspace · no messages are delivered
+      </p>
       <div className="connect-layout">
         <aside className="connect-nav" aria-label="Business inbox">
           <ContentPanel title="Business inbox" description="Updates that need attention." actions={<Badge tone={unreadTotal ? "iris" : "neutral"}>{unreadTotal} unread</Badge>} flush>
@@ -196,6 +195,6 @@ export function DiscussWorkspacePage({ definition }: SpecializedPageProps) {
           </div>
         </section>
       </div>
-    </SpecializedWorkspace>
+    </div>
   );
 }
