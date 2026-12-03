@@ -102,3 +102,37 @@ measured, not approved.
 - Connect mobile layout is a stacked responsive presentation pending Phase 09.3.
 - Provider-backed mentions aggregation loads messages client-side across the current company's conversations; fine for
   the mock scale, replaced by Odoo search later.
+
+## Connect visual polish (owner review)
+
+Targeted corrections on top of the closure checkpoint:
+
+1. **Global header** — `/work/discuss` now has a dedicated breadcrumb (Overview › Connect) instead of the generic
+   fallback page.
+2. **Rail de-duplication** — Business Inbox / Mentions / My activities / Following are now the main-panel views; the
+   middle "All conversations" duplicated list was removed. Channels, Direct messages and Record threads are always
+   listed from provider data, with outline icons. View buttons use `aria-pressed` (soft selected treatment) while a
+   conversation uses `aria-current` with the inset bar — no two indistinguishable active states.
+3. **Avatar root cause** — the stretched avatar came from the rail rule `.connect-row > span:first-child { flex: 1 }`,
+   which scored higher than `.avatar { flex: 0 0 auto }`. Labels now carry `.connect-row__label`, so avatars are fixed
+   at 28px in the rail, 34px in message history and 28px in Record Pulse (geometry-verified 26–30 / 32–36).
+4. **Human identities** — `src/specialized/identity.ts` resolves ids through the authorized mock user directory
+   (`administration.listUsers`), passes supplied human names through, shows email addresses as supplied, and falls
+   back to “Unknown participant” for technical ids. Used by Connect messages/mentions and Record Pulse actors.
+5. **Messages** — removed the stale first-generation bubble rules (border/background) that survived under the newer
+   layout; messages are flat rows with avatar, medium sender name, subtle time, 14px text and hover actions.
+6. **Header** — compact search icon toggles an inline message search; header measured ≤64px.
+7. **Composer** — one bordered surface: borderless multiline input, Attach / Mention / Link record tools, primary
+   Send, removable record and attachment chips, record selector opened only on request, single simulation line.
+8. **Scrollbars** — Spectrum thin scrollbars with hidden arrow buttons on the rail, message history and view panels.
+9. **Record Pulse** — relational objects and selection values now format via field metadata (`displayFieldValue`), so
+   owner objects render names and statuses render labels; no “[object Object]”; avatars sized and spacing tightened.
+
+Validation: typecheck ✓ · **248 tests / 51 files** ✓ (241 baseline preserved + identity, rail/selection, identity-in-
+conversation, composer record-selection and pulse-formatting regressions) · build ✓ · responsive smoke 9×20 ✓ ·
+workflows 12/12 ✓ (Connect scenario updated to select a conversation and use Send) · polish evidence 19 screens,
+20 geometry records, 0 issues.
+
+Evidence: `screenshots/spectrum-v2-connect-polish/before/` (previous-state captures copied from the closure run) and
+`after/` (19 populated states + `geometry.json` + `index.json`). Human visual inspection remains unavailable to the
+agent; these are measurements, not approval.

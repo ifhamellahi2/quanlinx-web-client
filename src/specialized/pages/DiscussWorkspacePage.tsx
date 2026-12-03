@@ -1,11 +1,21 @@
 import { useMemo, useState } from "react";
 import { useMutation, useQueries, useQuery } from "@tanstack/react-query";
 import { useNavigate } from "react-router-dom";
+import {
+  CheckmarkCircle01Icon,
+  Contact01Icon,
+  Notification01Icon,
+  Search01Icon,
+  UserCircle02Icon,
+  ArrowLeft01Icon,
+} from "@hugeicons/core-free-icons";
 import { Avatar, Badge, Button, EmptyState, SelectField, Skeleton, TextArea, TextInput } from "../../components/ui/Primitives";
+import { Icon } from "../../components/ui/Icon";
 import type { MessageAttachment } from "../domain";
 import { useSpecializedContext } from "../SpecializedContext";
 import type { SpecializedPageProps } from "../contracts";
 import { RecordReferenceCard } from "../components/RecordPulse";
+import { participantName, useParticipantNames } from "../identity";
 
 const SHARE_CHOICES = [
   { value: "sale.order|SO-2026-101", label: "Sales order SO-2026-101" },
@@ -13,13 +23,13 @@ const SHARE_CHOICES = [
   { value: "product.product|FAB-COT-040", label: "Cotton fabric · 40s" },
 ];
 
-type Section = "inbox" | "mentions" | "activities" | "following" | "channel" | "direct" | "record";
+type ViewId = "inbox" | "mentions" | "activities" | "following";
 
-const sections: Array<{ id: Section; label: string }> = [
-  { id: "inbox", label: "Business Inbox" },
-  { id: "mentions", label: "Mentions" },
-  { id: "activities", label: "My activities" },
-  { id: "following", label: "Following" },
+const viewDefinitions: Array<{ id: ViewId; label: string; icon: typeof Contact01Icon }> = [
+  { id: "inbox", label: "Business Inbox", icon: Notification01Icon },
+  { id: "mentions", label: "Mentions", icon: Contact01Icon },
+  { id: "activities", label: "My activities", icon: CheckmarkCircle01Icon },
+  { id: "following", label: "Following", icon: UserCircle02Icon },
 ];
 
 function MessageBody({ body, recordRef }: { body: string; recordRef?: { model: string; id: string; label: string; status?: string } }) {
@@ -34,13 +44,16 @@ function MessageBody({ body, recordRef }: { body: string; recordRef?: { model: s
 export function DiscussWorkspacePage({ definition }: SpecializedPageProps) {
   const { providers, companyId, userId, showToast, refresh } = useSpecializedContext(definition);
   const navigate = useNavigate();
+  const directory = useParticipantNames(companyId);
   const [conversationId, setConversationId] = useState("");
+  const [view, setView] = useState<ViewId | null>("inbox");
   const [draft, setDraft] = useState("");
   const [attachment, setAttachment] = useState<MessageAttachment | null>(null);
   const [query, setQuery] = useState("");
+  const [searchOpen, setSearchOpen] = useState(false);
   const [listQuery, setListQuery] = useState("");
-  const [section, setSection] = useState<Section>("inbox");
-  const [share, setShare] = useState("");
+  const [recordRefValue, setRecordRefValue] = useState("");
+  const [recordOpen, setRecordOpen] = useState(false);
   const [replyTo, setReplyTo] = useState<string | null>(null);
   const [error, setError] = useState("");
 
@@ -49,16 +62,15 @@ export function DiscussWorkspacePage({ definition }: SpecializedPageProps) {
   const conversations = conversationsQuery.data ?? [];
   const notifications = notificationsQuery.data ?? [];
 
-  const selected = conversations.find((conversation) => conversation.id === conversationId) ?? conversations[0];
+  const selected = conversations.find((conversation) => conversation.id === conversationId);
   const messagesQuery = useQuery({ queryKey: ["specialized", "messages", companyId, selected?.id], queryFn: () => providers.specializedWorkspace.listMessages(companyId, selected!.id), enabled: Boolean(selected) });
   const messages = messagesQuery.data ?? [];
   const visibleMessages = query
     ? messages.filter((message) => message.body.toLowerCase().includes(query.toLowerCase()) || message.mentions.some((mention) => mention.includes(query.toLowerCase())))
     : messages;
 
-  // Mentions are derived from the mock message store; no new provider capability is implied.
   const mentionQueries = useQueries({
-    queries: conversations.filter((conversation) => conversation.kind !== "direct" || conversation.unread > 0).map((conversation) => ({
+    queries: conversations.map((conversation) => ({
       queryKey: ["specialized", "messages", companyId, conversation.id],
       queryFn: () => providers.specializedWorkspace.listMessages(companyId, conversation.id),
     })),
@@ -73,38 +85,52 @@ export function DiscussWorkspacePage({ definition }: SpecializedPageProps) {
   const directs = conversations.filter((conversation) => conversation.kind === "direct");
   const records = conversations.filter((conversation) => conversation.kind === "record");
   const unreadTotal = conversations.reduce((total, conversation) => total + conversation.unread, 0);
-  const unreadNotifications = notifications.filter((notification) => !notification.read).length;
-
+  const unreadNotifications = notifications.filter((notification) => notification.read === false);
   const matches = (label: string) => !listQuery || label.toLowerCase().includes(listQuery.toLowerCase());
-  const sectionConversations = section === "following" || section === "record" ? records : section === "channel" ? channels : section === "direct" ? directs : conversations;
-  const visibleConversations = sectionConversations.filter((conversation) => matches(conversation.label));
+
+  const selectedShare = SHARE_CHOICES.find((choice) => choice.value === recordRefValue);
 
   function invalidate() { refresh(); void conversationsQuery.refetch(); void messagesQuery.refetch(); }
+
+  function openConversation(id: string) {
+    setConversationId(id);
+    setView(null);
+    setQuery("");
+    setSearchOpen(false);
+    const target = conversations.find((conversation) => conversation.id === id);
+    if (target && target.unread > 0) void markRead.mutate(id);
+  }
+
+  function openView(next: ViewId) {
+    setView(next);
+    setConversationId("");
+    setQuery("");
+    setSearchOpen(false);
+  }
 
   const send = useMutation({ mutationFn: () => {
     setError("");
     if (!selected) { setError("Select a conversation before writing a message."); return Promise.reject(new Error("No conversation.")); }
-    const [shareModel, shareId] = share.split("|");
-    const recordRef = shareModel && shareId
-      ? { model: shareModel, id: shareId, label: SHARE_CHOICES.find((choice) => choice.value === share)?.label ?? shareId }
-      : undefined;
+    const recordRef = selectedShare ? { model: selectedShare.value.split("|")[0], id: selectedShare.value.split("|")[1], label: selectedShare.label } : undefined;
     const body = draft.trim() ? (replyTo ? `↳ ${replyTo}: ${draft.trim()}` : draft.trim()) : "";
-    if (!body && !recordRef && !attachment) { setError("Write a message, share a record or attach file metadata."); return Promise.reject(new Error("Empty message.")); }
+    if (!body && !recordRef && !attachment) { setError("Write a message, link a record or attach file metadata."); return Promise.reject(new Error("Empty message.")); }
     return providers.specializedWorkspace.sendMessage({
       companyId, conversationId: selected.id, authorId: userId,
       body, mentions: [], attachments: attachment ? [attachment] : [], recordRef,
-    }).then(() => { setDraft(""); setAttachment(null); setShare(""); setReplyTo(null); showToast("Mock message added", "Nothing is delivered outside this browser."); invalidate(); })
+    }).then(() => { setDraft(""); setAttachment(null); setRecordRefValue(""); setReplyTo(null); showToast("Mock message added", "Nothing is delivered outside this browser."); invalidate(); })
       .catch((caught: unknown) => { setError(caught instanceof Error ? caught.message : "The message could not be added."); throw caught; });
   } });
   const markRead = useMutation({ mutationFn: (id: string) => providers.specializedWorkspace.markConversationRead(id).then(invalidate) });
 
-  function openConversation(id: string, kind?: Section) {
-    setConversationId(id);
-    setQuery("");
-    if (kind) setSection(kind);
-    const target = conversations.find((conversation) => conversation.id === id);
-    if (target && target.unread > 0) void markRead.mutate(id);
-  }
+  const conversationRow = (conversation: (typeof conversations)[number]) => (
+    <button key={conversation.id} type="button" className={`connect-row ${selected?.id === conversation.id ? "is-active" : ""}`} aria-current={selected?.id === conversation.id ? "true" : undefined} onClick={() => openConversation(conversation.id)}>
+      {conversation.kind === "direct" ? <Avatar name={participantName(conversation.memberIds.find((member) => member !== userId) ?? conversation.label, directory)} size="sm" /> : <span className="connect-row__mark" aria-hidden="true">{conversation.kind === "channel" ? "#" : conversation.label.slice(0, 1)}</span>}
+      <span className="connect-row__label">{conversation.label}</span>
+      {conversation.unread > 0 && <span className="connect-count">{conversation.unread}</span>}
+    </button>
+  );
+
+  const mentionRows = mentions.filter((entry) => matches(entry.conversation.label) || matches(entry.message.body));
 
   return (
     <div className="page connect-page">
@@ -121,90 +147,38 @@ export function DiscussWorkspacePage({ definition }: SpecializedPageProps) {
           <nav className="connect-rail__scroll" aria-label="Conversation groups">
             <div className="connect-group">
               <p className="connect-group__label">Business communication</p>
-              {sections.map((entry) => (
-                <button
-                  key={entry.id}
-                  type="button"
-                  className={`connect-row ${section === entry.id ? "is-active" : ""}`}
-                  aria-current={section === entry.id ? "true" : undefined}
-                  onClick={() => setSection(entry.id)}
-                >
-                  <span>{entry.label}</span>
+              {viewDefinitions.map((entry) => (
+                <button key={entry.id} type="button" className={`connect-row connect-row--view ${view === entry.id ? "is-view" : ""}`} aria-pressed={view === entry.id} onClick={() => openView(entry.id)}>
+                  <Icon icon={entry.icon} size={18} />
+                  <span className="connect-row__label">{entry.label}</span>
                   {entry.id === "inbox" && unreadTotal > 0 && <span className="connect-count">{unreadTotal}</span>}
                   {entry.id === "mentions" && mentions.length > 0 && <span className="connect-count">{mentions.length}</span>}
-                  {entry.id === "activities" && unreadNotifications > 0 && <span className="connect-count">{unreadNotifications}</span>}
+                  {entry.id === "activities" && unreadNotifications.length > 0 && <span className="connect-count">{unreadNotifications.length}</span>}
                   {entry.id === "following" && records.length > 0 && <span className="connect-count">{records.length}</span>}
                 </button>
               ))}
             </div>
 
-            {section === "activities" ? (
-              <div className="connect-group">
-                <p className="connect-group__label">Assigned activities</p>
-                {notifications.length ? notifications.slice(0, 8).map((notification) => (
-                  <button key={notification.id} type="button" className="connect-row connect-row--stack" onClick={() => { void providers.notifications.markRead(notification.id); if (notification.path) navigate(notification.path); }}>
-                    <span>{notification.title}</span>
-                    <small>{notification.message}</small>
-                  </button>
-                )) : <p className="connect-hint">No assigned activities were supplied for this workspace.</p>}
-              </div>
-            ) : section === "mentions" ? (
-              <div className="connect-group">
-                <p className="connect-group__label">Mentions</p>
-                {mentions.filter((entry) => matches(entry.conversation.label) || matches(entry.message.body)).length ? mentions
-                  .filter((entry) => matches(entry.conversation.label) || matches(entry.message.body))
-                  .map((entry) => (
-                    <button key={entry.message.id} type="button" className="connect-row connect-row--stack" onClick={() => openConversation(entry.conversation.id, entry.conversation.kind)}>
-                      <span>{entry.conversation.label}</span>
-                      <small>{entry.message.body.slice(0, 60)}</small>
-                    </button>
-                  )) : <p className="connect-hint">{listQuery ? `No mentions match “${listQuery}”.` : "No mentions were supplied for this workspace."}</p>}
-              </div>
-            ) : (
-              <>
-                {visibleConversations.length ? (
-                  <div className="connect-group">
-                    <p className="connect-group__label">{section === "direct" ? "Direct messages" : section === "channel" ? "Channels" : section === "record" || section === "following" ? "Record threads" : "All conversations"}</p>
-                    {visibleConversations.map((conversation) => (
-                      <button
-                        key={conversation.id}
-                        type="button"
-                        className={`connect-row ${selected?.id === conversation.id ? "is-active" : ""}`}
-                        onClick={() => openConversation(conversation.id, conversation.kind)}
-                      >
-                        {conversation.kind === "direct" ? <Avatar name={conversation.label} size="sm" /> : <span className="connect-row__mark" aria-hidden="true">{conversation.label.slice(0, 1)}</span>}
-                        <span className="connect-row__copy">
-                          <span>{conversation.label}</span>
-                        </span>
-                        {conversation.unread > 0 && <span className="connect-count">{conversation.unread}</span>}
-                      </button>
-                    ))}
-                  </div>
-                ) : <p className="connect-hint">{listQuery ? `No conversations match “${listQuery}”.` : "No conversations in this group yet."}</p>}
-              </>
-            )}
-
             <div className="connect-group">
               <p className="connect-group__label">Channels</p>
-              {channels.length ? channels.map((conversation) => (
-                <button key={conversation.id} type="button" className={`connect-row ${selected?.id === conversation.id ? "is-active" : ""}`} onClick={() => openConversation(conversation.id, "channel")}>
-                  <span className="connect-row__mark" aria-hidden="true">#</span>
-                  <span className="connect-row__copy"><span>{conversation.label}</span></span>
-                  {conversation.unread > 0 && <span className="connect-count">{conversation.unread}</span>}
-                </button>
-              )) : <p className="connect-hint">No channels supplied.</p>}
+              {channels.length ? channels.filter((conversation) => matches(conversation.label)).map(conversationRow) : <p className="connect-hint">No channels supplied.</p>}
             </div>
 
             <div className="connect-group">
               <p className="connect-group__label">Direct messages</p>
-              {directs.length ? directs.map((conversation) => (
-                <button key={conversation.id} type="button" className={`connect-row ${selected?.id === conversation.id ? "is-active" : ""}`} onClick={() => openConversation(conversation.id, "direct")}>
-                  <Avatar name={conversation.label} size="sm" />
-                  <span className="connect-row__copy"><span>{conversation.label}</span></span>
-                  {conversation.unread > 0 && <span className="connect-count">{conversation.unread}</span>}
-                </button>
-              )) : <p className="connect-hint">No direct messages supplied.</p>}
+              {directs.length ? directs.filter((conversation) => matches(conversation.label)).map(conversationRow) : <p className="connect-hint">No direct messages supplied.</p>}
             </div>
+
+            {records.length > 0 && (
+              <div className="connect-group">
+                <p className="connect-group__label">Record threads</p>
+                {records.filter((conversation) => matches(conversation.label)).map(conversationRow)}
+              </div>
+            )}
+
+            {listQuery && !conversations.some((conversation) => matches(conversation.label)) && (
+              <p className="connect-hint">No conversations match “{listQuery}”.</p>
+            )}
           </nav>
         </aside>
 
@@ -219,19 +193,26 @@ export function DiscussWorkspacePage({ definition }: SpecializedPageProps) {
             <div className="connect-state">
               <EmptyState title="No conversations in this workspace" description="Connect shows the channels and direct messages supplied for the active company. None are available here yet." />
             </div>
-          ) : !selected ? (
-            <div className="connect-state">
-              <EmptyState title="Select a conversation" description="Choose a channel or direct message from the rail to read its history." />
-            </div>
-          ) : (
+          ) : selected ? (
             <>
               <header className="connect-head">
                 <div>
-                  <h2>{selected.label}</h2>
+                  <h2><span className="connect-head__marker" aria-hidden="true">{selected.kind === "channel" ? "#" : selected.kind === "record" ? "◆" : "•"}</span>{selected.label}</h2>
                   <p>{selected.kind === "channel" ? `${selected.memberIds.length} participants` : selected.kind === "record" ? `Record thread · ${selected.relatedModel ?? "record"}` : "Direct message"} · mock history</p>
                 </div>
                 <div className="connect-head__actions">
-                  <TextInput label="Search in conversation" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search messages" />
+                  {searchOpen ? (
+                    <div className="connect-head__search">
+                      <TextInput label="Search in conversation" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search messages" autoFocus />
+                      <button type="button" className="connect-icon-button" aria-label="Close message search" onClick={() => { setSearchOpen(false); setQuery(""); }}>
+                        <Icon icon={ArrowLeft01Icon} size={16} />
+                      </button>
+                    </div>
+                  ) : (
+                    <button type="button" className="connect-icon-button" aria-label="Search in conversation" onClick={() => setSearchOpen(true)}>
+                      <Icon icon={Search01Icon} size={18} />
+                    </button>
+                  )}
                 </div>
               </header>
 
@@ -241,19 +222,20 @@ export function DiscussWorkspacePage({ definition }: SpecializedPageProps) {
                   const day = new Date(message.createdAt).toDateString();
                   const newDay = !previous || new Date(previous.createdAt).toDateString() !== day;
                   const grouped = previous && previous.authorId === message.authorId && !newDay;
+                  const author = participantName(message.authorId, directory);
                   return (
                     <div key={message.id}>
                       {newDay && <p className="connect-day">{new Date(message.createdAt).toLocaleDateString("en-PK", { weekday: "short", day: "numeric", month: "short" })}</p>}
                       <article className={`connect-message ${grouped ? "is-grouped" : ""} ${message.authorId === userId ? "is-own" : ""}`}>
-                        {!grouped ? <Avatar name={message.authorId} size="sm" /> : <span className="connect-message__gutter" aria-hidden="true" />}
+                        {!grouped ? <Avatar name={author} size="sm" /> : <span className="connect-message__gutter" aria-hidden="true" />}
                         <div className="connect-message__body">
-                          {!grouped && <header><strong>{message.authorId}</strong><small>{new Date(message.createdAt).toLocaleTimeString("en-PK", { hour: "2-digit", minute: "2-digit" })}</small></header>}
+                          {!grouped && <header><strong>{author}</strong><small>{new Date(message.createdAt).toLocaleTimeString("en-PK", { hour: "2-digit", minute: "2-digit" })}</small></header>}
                           <MessageBody body={message.body} recordRef={message.recordRef} />
-                          {message.mentions.length > 0 && <p className="connect-mention">Mentioned: {message.mentions.join(", ")}</p>}
+                          {message.mentions.length > 0 && <p className="connect-mention">Mentioned: {message.mentions.map((mention) => participantName(mention, directory)).join(", ")}</p>}
                           {message.attachments.map((item) => <Badge key={item.name} tone="info">Attachment metadata · {item.name} ({item.size} bytes)</Badge>)}
                           <div className="connect-message__actions">
-                            <button type="button" onClick={() => setReplyTo(message.authorId)}>Reply</button>
-                            <button type="button" onClick={() => setDraft((current) => `${current}@${message.authorId} `)}>Mention</button>
+                            <button type="button" onClick={() => setReplyTo(author)}>Reply</button>
+                            <button type="button" onClick={() => setDraft((current) => `${current}@${author} `)}>Mention</button>
                           </div>
                         </div>
                       </article>
@@ -271,22 +253,94 @@ export function DiscussWorkspacePage({ definition }: SpecializedPageProps) {
               </div>
 
               <div className="connect-composer">
-                {replyTo && <p className="connect-reply">Replying to {replyTo} · <button type="button" className="connect-link" onClick={() => setReplyTo(null)}>cancel</button></p>}
-                <TextArea label="Message" rows={3} value={draft} onChange={(event) => setDraft(event.target.value)} placeholder="Write a message, or type @Samira to mention a teammate" />
-                <div className="connect-composer__row">
-                  <SelectField label="Share a business record" value={share} onValueChange={setShare} options={[{ value: "", label: "No record" }, ...SHARE_CHOICES]} />
-                  <label className="button button--secondary" htmlFor="specialized-attachment">
-                    Attach metadata
-                    <input id="specialized-attachment" type="file" hidden onChange={(event) => { const file = event.target.files?.[0]; if (file) setAttachment({ name: file.name, mimeType: file.type || "application/octet-stream", size: file.size }); event.target.value = ""; }} />
-                  </label>
-                  <Button loading={send.isPending} onClick={() => send.mutate()}>Send mock message</Button>
-                  {attachment && <Badge tone="info">{attachment.name} · {attachment.size} bytes</Badge>}
+                <div className="connect-composer__surface">
+                  <TextArea label="Message" rows={2} value={draft} onChange={(event) => setDraft(event.target.value)} placeholder="Write a message…" />
+                  {(selectedShare || attachment) && (
+                    <div className="connect-composer__previews">
+                      {selectedShare && (
+                        <span className="connect-chip">
+                          Record · {selectedShare.label}
+                          <button type="button" aria-label={`Remove ${selectedShare.label}`} onClick={() => setRecordRefValue("")}>×</button>
+                        </span>
+                      )}
+                      {attachment && (
+                        <span className="connect-chip">
+                          File · {attachment.name}
+                          <button type="button" aria-label={`Remove ${attachment.name}`} onClick={() => setAttachment(null)}>×</button>
+                        </span>
+                      )}
+                    </div>
+                  )}
+                  {recordOpen && (
+                    <div className="connect-composer__record">
+                      <SelectField label="Link a business record" value={recordRefValue} onValueChange={setRecordRefValue} options={[{ value: "", label: "Choose a record" }, ...SHARE_CHOICES]} />
+                      <Button variant="ghost" onClick={() => setRecordOpen(false)}>Done</Button>
+                    </div>
+                  )}
+                  <div className="connect-composer__toolbar">
+                    <div className="connect-composer__tools">
+                      <label className="connect-tool" htmlFor="specialized-attachment">
+                        Attach
+                        <input id="specialized-attachment" type="file" hidden onChange={(event) => { const file = event.target.files?.[0]; if (file) setAttachment({ name: file.name, mimeType: file.type || "application/octet-stream", size: file.size }); event.target.value = ""; }} />
+                      </label>
+                      <button type="button" className="connect-tool" onClick={() => setDraft((current) => `${current}@`)}>Mention</button>
+                      <button type="button" className="connect-tool" aria-expanded={recordOpen} onClick={() => setRecordOpen((open) => !open)}>Link record</button>
+                    </div>
+                    <Button loading={send.isPending} onClick={() => send.mutate()}>Send</Button>
+                  </div>
+                  {replyTo && <p className="connect-reply">Replying to {replyTo} · <button type="button" className="connect-link" onClick={() => setReplyTo(null)}>cancel</button></p>}
+                  {error && <p className="specialized-error" role="alert">{error}</p>}
+                  <p className="connect-disclosure">Simulation only — messages, records and attachment metadata stay in this browser.</p>
                 </div>
-                {error && <p className="specialized-error" role="alert">{error}</p>}
-                <p className="connect-disclosure">Simulation only — messages and attachment metadata stay in this browser and are never delivered.</p>
               </div>
             </>
-          )}
+          ) : view ? (
+            <div className="connect-view">
+              <header className="connect-head">
+                <div>
+                  <h2>{viewDefinitions.find((entry) => entry.id === view)?.label}</h2>
+                  <p>{view === "inbox" ? "Unread conversations and assigned updates." : view === "mentions" ? "Messages that mention you." : view === "activities" ? "Assigned activities from the mock notification feed." : "Record threads you follow."}</p>
+                </div>
+              </header>
+              <div className="connect-view__body">
+                {view === "inbox" && (
+                  conversations.filter((conversation) => conversation.unread > 0).length || unreadNotifications.length ? (
+                    <>
+                      {conversations.filter((conversation) => conversation.unread > 0).map(conversationRow)}
+                      {unreadNotifications.map((notification) => (
+                        <button key={notification.id} type="button" className="connect-row connect-row--stack" onClick={() => { void providers.notifications.markRead(notification.id); if (notification.path) navigate(notification.path); }}>
+                          <span>{notification.title}</span>
+                          <small>{notification.message}</small>
+                        </button>
+                      ))}
+                    </>
+                  ) : <EmptyState title="You are caught up" description="No unread conversations or assigned updates in this workspace." />
+                )}
+                {view === "mentions" && (
+                  mentionRows.length ? mentionRows.map((entry) => (
+                    <button key={entry.message.id} type="button" className="connect-row connect-row--stack" onClick={() => openConversation(entry.conversation.id)}>
+                      <span>{entry.conversation.label} · {participantName(entry.message.authorId, directory)}</span>
+                      <small>{entry.message.body.slice(0, 90)}</small>
+                    </button>
+                  )) : <EmptyState title={listQuery ? "No matching mentions" : "No mentions"} description={listQuery ? `No mentions match “${listQuery}”.` : "Messages that mention you will appear here."} />
+                )}
+                {view === "activities" && (
+                  notificationsQuery.isPending ? <p className="connect-hint">Loading activities…</p>
+                  : notifications.length ? notifications.map((notification) => (
+                    <button key={notification.id} type="button" className="connect-row connect-row--stack" onClick={() => { void providers.notifications.markRead(notification.id); if (notification.path) navigate(notification.path); }}>
+                      <span>{notification.title}</span>
+                      <small>{notification.message}</small>
+                      <Badge tone={notification.read ? "neutral" : "iris"}>{notification.read ? "Read" : "Unread"}</Badge>
+                    </button>
+                  )) : <EmptyState title="No assigned activities" description="Assigned activities are supplied by the mock activity feed." />
+                )}
+                {view === "following" && (
+                  records.length ? records.filter((conversation) => matches(conversation.label)).map(conversationRow)
+                    : <EmptyState title="No followed records" description="Record threads supplied for this workspace will appear here." />
+                )}
+              </div>
+            </div>
+          ) : null}
         </section>
       </div>
     </div>

@@ -1,4 +1,5 @@
 import type { EngineRecord, ModelDefinition } from "../engine/contracts";
+import { formatFieldValue } from "../engine/format";
 
 /**
  * Record Pulse capability metadata. A real integration supplies this from the
@@ -53,7 +54,26 @@ export interface RecordPulseData {
   simulated: boolean;
 }
 
-const text = (value: unknown) => (value === null || value === undefined || value === "" ? undefined : String(value));
+const text = (value: unknown) => {
+  if (value === null || value === undefined || value === "") return undefined;
+  if (typeof value === "object") {
+    const relation = value as { name?: unknown; label?: unknown; id?: unknown };
+    return String(relation.name ?? relation.label ?? relation.id ?? "");
+  }
+  return String(value);
+};
+
+/** Human-readable value for a model field, including selection labels and relations. */
+export function displayFieldValue(model: ModelDefinition, fieldName: string, value: unknown): string | undefined {
+  if (value === null || value === undefined || value === "") return undefined;
+  const field = model.fields.find((entry) => entry.name === fieldName);
+  if (field?.options && typeof value === "string") {
+    return field.options.find((option) => option.value === value)?.label ?? value;
+  }
+  if (typeof value === "object") return text(value);
+  if (field) return formatFieldValue(field, value);
+  return String(value);
+}
 
 /**
  * Build pulse data for a record. Only supplied values are surfaced; missing
@@ -67,7 +87,9 @@ export function buildRecordPulse(model: ModelDefinition, record: EngineRecord): 
   const createdOn = capability.createdBy ? text(record.values.create_date) ?? text(record.values.created_on) : undefined;
   const updatedBy = text(record.values.write_uid) ?? text(record.values.updated_by);
   const updatedOn = text(record.values.write_date) ?? text(record.values.updated_on);
-  const assignedTo = text(record.values.owner) ?? text(record.values.assigned_to) ?? text(record.values.salesperson);
+  const assignedTo = displayFieldValue(model, "owner", record.values.owner)
+    ?? displayFieldValue(model, "assigned_to", record.values.assigned_to)
+    ?? displayFieldValue(model, "salesperson", record.values.salesperson);
 
   const events: PulseEvent[] = [
     {
@@ -85,7 +107,7 @@ export function buildRecordPulse(model: ModelDefinition, record: EngineRecord): 
 
   const changes: PulseChange[] = capability.trackedChanges ? [
     {
-      id: `${model.id}-${record.id}-change-status`, field: "Status", previous: "Draft", next: text(record.values.state) ?? "Confirmed",
+      id: `${model.id}-${record.id}-change-status`, field: "Status", previous: "Draft", next: displayFieldValue(model, "state", record.values.state) ?? displayFieldValue(model, "status", record.values.status) ?? "Confirmed",
       actor: updatedBy, at: updatedOn ?? "",
     },
   ] : [];

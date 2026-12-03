@@ -53,3 +53,20 @@ describe("Record Pulse", () => {
     expect(onOpenRelated).toHaveBeenCalledTimes(1);
   });
 });
+
+describe("Record Pulse value formatting", () => {
+  it("formats relations and selections without object artifacts", () => {
+    const model = {
+      ...partner,
+      fields: [
+        ...partner.fields,
+        { name: "owner", label: "Owner", type: "many2one" as const, relation: { model: "hr.employee", labelField: "name", cardinality: "one" as const } },
+        { name: "state", label: "Status", type: "selection" as const, options: [{ value: "confirmed", label: "Confirmed" }] },
+      ],
+    };
+    const data = buildRecordPulse(model, { id: "p-1", model: model.id, values: { name: "Northwind", owner: { id: "emp-1", name: "Amina Shah" }, state: "confirmed" } });
+    expect(data.accountability.assignedTo).toBe("Amina Shah");
+    expect(data.changes[0]?.next).toBe("Confirmed");
+    expect(JSON.stringify(data)).not.toContain("[object Object]");
+  });
+});

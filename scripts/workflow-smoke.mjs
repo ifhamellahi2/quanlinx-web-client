@@ -178,8 +178,9 @@ async function main() {
   await run("G discuss", async () => {
     const { context, page } = await pageFor("G discuss", { apps: true });
     await route(page, "/work/discuss");
+    await page.locator(".connect-rail__scroll").getByRole("button", { name: /Operations/ }).first().click();
     await page.getByRole("textbox", { name: "Message" }).fill("Phase 11 workflow check @Samira");
-    await page.getByRole("button", { name: "Send mock message" }).click();
+    await page.getByRole("button", { name: "Send", exact: true }).click();
     await toast(page, "Mock message added");
     await page.getByText("Phase 11 workflow check @Samira", { exact: false }).first().waitFor({ state: "visible" });
     return { context, note: "mock message visible in conversation" };

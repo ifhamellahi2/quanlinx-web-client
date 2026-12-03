@@ -1,0 +1,59 @@
+[
+  {
+    "file": "connect-inbox.png"
+  },
+  {
+    "file": "connect-mentions.png"
+  },
+  {
+    "file": "connect-activities.png"
+  },
+  {
+    "file": "connect-following.png"
+  },
+  {
+    "file": "connect-search.png"
+  },
+  {
+    "file": "connect-search-empty.png"
+  },
+  {
+    "file": "connect-channel.png"
+  },
+  {
+    "file": "connect-direct-message.png"
+  },
+  {
+    "file": "connect-conversation.png"
+  },
+  {
+    "file": "connect-message-search.png"
+  },
+  {
+    "file": "connect-record-selected.png"
+  },
+  {
+    "file": "connect-composer.png"
+  },
+  {
+    "file": "pulse-activity.png"
+  },
+  {
+    "file": "pulse-conversation.png"
+  },
+  {
+    "file": "pulse-changes.png"
+  },
+  {
+    "file": "pulse-files.png"
+  },
+  {
+    "file": "northstar-connect.png"
+  },
+  {
+    "file": "mobile-connect.png"
+  },
+  {
+    "file": "mobile-record-pulse.png"
+  }
+]

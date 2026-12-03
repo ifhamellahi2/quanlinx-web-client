@@ -5,6 +5,7 @@ import { Avatar, Badge, Button, TextArea } from "../../components/ui/Primitives"
 import { useProviders } from "../../app/AppProviders";
 import type { EngineRecord, ModelDefinition } from "../../engine/contracts";
 import { buildRecordPulse, type PulseEvent } from "../pulse";
+import { participantName, useParticipantNames } from "../identity";
 
 /** Shared business-record reference card, used by Connect and Record Pulse. */
 export function RecordReferenceCard({
@@ -65,8 +66,11 @@ export function RecordPulse({
   const [tab, setTab] = useState<PulseTab>("activity");
   const [note, setNote] = useState("");
   const providers = useProviders();
+  const companyIdForDirectory = record.values.companyId ? String(record.values.companyId) : "company-1";
+  const directory = useParticipantNames(companyIdForDirectory);
   const data = useMemo(() => buildRecordPulse(model, record), [model, record]);
-  const companyId = record.values.companyId ? String(record.values.companyId) : "company-1";
+  const companyId = companyIdForDirectory;
+  const resolveName = (value: string | undefined) => (value ? participantName(value, directory) : undefined);
   const notes = useQuery({
     queryKey: ["record-notes", companyId, model.id, record.id],
     queryFn: () => providers.specializedWorkspace.listRecordNotes(companyId, model.id, String(record.id)),
@@ -78,18 +82,18 @@ export function RecordPulse({
   const recordNotes = notes.data ?? [];
   const label = String(record.values[model.recordLabelField] ?? record.id);
   const accountability = [
-    ["Created by", data.accountability.createdBy],
+    ["Created by", resolveName(data.accountability.createdBy)],
     ["Created on", data.accountability.createdOn],
-    ["Last updated by", data.accountability.updatedBy],
+    ["Last updated by", resolveName(data.accountability.updatedBy)],
     ["Last updated on", data.accountability.updatedOn],
-    ["Assigned to", data.accountability.assignedTo],
-    ["Approved by", data.accountability.approvedBy],
+    ["Assigned to", resolveName(data.accountability.assignedTo)],
+    ["Approved by", resolveName(data.accountability.approvedBy)],
   ] as const;
 
   const activeEvents = tab === "activity" ? data.events : tab === "conversation" ? data.conversation : [];
   const timeline = [
-    ...activeEvents.map((event) => ({ id: event.id, actor: event.actor, at: event.at, title: event.summary, detail: event.detail, tone: eventTone(event) })),
-    ...(tab === "conversation" ? recordNotes.map((entry) => ({ id: entry.id, actor: entry.authorId, at: entry.createdAt, title: `${entry.authorId} added an internal note`, detail: entry.body, tone: "warning" })) : []),
+    ...activeEvents.map((event) => ({ id: event.id, actor: resolveName(event.actor), at: event.at, title: event.summary, detail: event.detail, tone: eventTone(event) })),
+    ...(tab === "conversation" ? recordNotes.map((entry) => ({ id: entry.id, actor: resolveName(entry.authorId), at: entry.createdAt, title: `${resolveName(entry.authorId)} added an internal note`, detail: entry.body, tone: "warning" })) : []),
   ];
 
   return (
@@ -116,7 +120,7 @@ export function RecordPulse({
         label={label}
         reference={String(record.id)}
         status={String(record.values.state ?? "") || undefined}
-        responsible={data.accountability.assignedTo}
+        responsible={resolveName(data.accountability.assignedTo)}
         amount={typeof record.values.amount_total === "number" ? `PKR ${record.values.amount_total.toLocaleString("en-PK")}` : undefined}
       />
 

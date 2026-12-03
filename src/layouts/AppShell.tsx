@@ -314,6 +314,13 @@ export function buildBreadcrumbs({
     ]);
   }
 
+  if (pathname === "/work/discuss") {
+    return dedupeBreadcrumbs([
+      { label: "Overview", path: "/" },
+      { label: "Connect" },
+    ]);
+  }
+
   if (pathname === "/apps") {
     return dedupeBreadcrumbs([
       { label: "Overview", path: "/" },

@@ -1,0 +1,1188 @@
+{
+  "generatedAt": "2026-12-03T15:53:50.138Z",
+  "audit": [
+    {
+      "label": "connect-inbox",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "horizontalOverflow": 0,
+      "railWidth": 292,
+      "headerHeight": 63,
+      "composerSurface": false,
+      "composerBottom": null,
+      "messagesOverflow": null,
+      "railAvatars": [
+        28
+      ],
+      "messageAvatars": [],
+      "viewButtons": [
+        {
+          "text": "Business Inbox3",
+          "pressed": "true"
+        },
+        {
+          "text": "Mentions1",
+          "pressed": "false"
+        },
+        {
+          "text": "My activities3",
+          "pressed": "false"
+        },
+        {
+          "text": "Following1",
+          "pressed": "false"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Business Inbox",
+          "height": 38,
+          "horizontal": true
+        },
+        {
+          "label": "Mentions",
+          "height": 38,
+          "horizontal": true
+        },
+        {
+          "label": "My activities",
+          "height": 38,
+          "horizontal": true
+        },
+        {
+          "label": "Following",
+          "height": 38,
+          "horizontal": true
+        },
+        {
+          "label": "Operations",
+          "height": 38,
+          "horizontal": true
+        },
+        {
+          "label": "Samira Hasan",
+          "height": 38,
+          "horizontal": true
+        },
+        {
+          "label": "INV-2026-084",
+          "height": 38,
+          "horizontal": true
+        },
+        {
+          "label": "Operations",
+          "height": 38,
+          "horizontal": true
+        },
+        {
+          "label": "INV-2026-084",
+          "height": 38,
+          "horizontal": true
+        }
+      ],
+      "duplicateChannels": 1,
+      "rawIdentifiers": false,
+      "clipped": []
+    },
+    {
+      "label": "connect-mentions",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "horizontalOverflow": 0,
+      "railWidth": 292,
+      "headerHeight": 63,
+      "composerSurface": false,
+      "composerBottom": null,
+      "messagesOverflow": null,
+      "railAvatars": [
+        28
+      ],
+      "messageAvatars": [],
+      "viewButtons": [
+        {
+          "text": "Business Inbox3",
+          "pressed": "false"
+        },
+        {
+          "text": "Mentions1",
+          "pressed": "true"
+        },
+        {
+          "text": "My activities3",
+          "pressed": "false"
+        },
+        {
+          "text": "Following1",
+          "pressed": "false"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Business Inbox",
+          "height": 38,
+          "horizontal": true
+        },
+        {
+          "label": "Mentions",
+          "height": 38,
+          "horizontal": true
+        },
+        {
+          "label": "My activities",
+          "height": 38,
+          "horizontal": true
+        },
+        {
+          "label": "Following",
+          "height": 38,
+          "horizontal": true
+        },
+        {
+          "label": "Operations",
+          "height": 38,
+          "horizontal": true
+        },
+        {
+          "label": "Samira Hasan",
+          "height": 38,
+          "horizontal": true
+        },
+        {
+          "label": "INV-2026-084",
+          "height": 38,
+          "horizontal": true
+        }
+      ],
+      "duplicateChannels": 1,
+      "rawIdentifiers": false,
+      "clipped": []
+    },
+    {
+      "label": "connect-activities",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "horizontalOverflow": 0,
+      "railWidth": 292,
+      "headerHeight": 63,
+      "composerSurface": false,
+      "composerBottom": null,
+      "messagesOverflow": null,
+      "railAvatars": [
+        28
+      ],
+      "messageAvatars": [],
+      "viewButtons": [
+        {
+          "text": "Business Inbox3",
+          "pressed": "false"
+        },
+        {
+          "text": "Mentions1",
+          "pressed": "false"
+        },
+        {
+          "text": "My activities3",
+          "pressed": "true"
+        },
+        {
+          "text": "Following1",
+          "pressed": "false"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Business Inbox",
+          "height": 38,
+          "horizontal": true
+        },
+        {
+          "label": "Mentions",
+          "height": 38,
+          "horizontal": true
+        },
+        {
+          "label": "My activities",
+          "height": 38,
+          "horizontal": true
+        },
+        {
+          "label": "Following",
+          "height": 38,
+          "horizontal": true
+        },
+        {
+          "label": "Operations",
+          "height": 38,
+          "horizontal": true
+        },
+        {
+          "label": "Samira Hasan",
+          "height": 38,
+          "horizontal": true
+        },
+        {
+          "label": "INV-2026-084",
+          "height": 38,
+          "horizontal": true
+        }
+      ],
+      "duplicateChannels": 1,
+      "rawIdentifiers": false,
+      "clipped": []
+    },
+    {
+      "label": "connect-following",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "horizontalOverflow": 0,
+      "railWidth": 292,
+      "headerHeight": 63,
+      "composerSurface": false,
+      "composerBottom": null,
+      "messagesOverflow": null,
+      "railAvatars": [
+        28
+      ],
+      "messageAvatars": [],
+      "viewButtons": [
+        {
+          "text": "Business Inbox3",
+          "pressed": "false"
+        },
+        {
+          "text": "Mentions1",
+          "pressed": "false"
+        },
+        {
+          "text": "My activities3",
+          "pressed": "false"
+        },
+        {
+          "text": "Following1",
+          "pressed": "true"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Business Inbox",
+          "height": 38,
+          "horizontal": true
+        },
+        {
+          "label": "Mentions",
+          "height": 38,
+          "horizontal": true
+        },
+        {
+          "label": "My activities",
+          "height": 38,
+          "horizontal": true
+        },
+        {
+          "label": "Following",
+          "height": 38,
+          "horizontal": true
+        },
+        {
+          "label": "Operations",
+          "height": 38,
+          "horizontal": true
+        },
+        {
+          "label": "Samira Hasan",
+          "height": 38,
+          "horizontal": true
+        },
+        {
+          "label": "INV-2026-084",
+          "height": 38,
+          "horizontal": true
+        },
+        {
+          "label": "INV-2026-084",
+          "height": 38,
+          "horizontal": true
+        }
+      ],
+      "duplicateChannels": 1,
+      "rawIdentifiers": false,
+      "clipped": []
+    },
+    {
+      "label": "connect-search",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "horizontalOverflow": 0,
+      "railWidth": 292,
+      "headerHeight": 63,
+      "composerSurface": false,
+      "composerBottom": null,
+      "messagesOverflow": null,
+      "railAvatars": [],
+      "messageAvatars": [],
+      "viewButtons": [
+        {
+          "text": "Business Inbox3",
+          "pressed": "false"
+        },
+        {
+          "text": "Mentions1",
+          "pressed": "false"
+        },
+        {
+          "text": "My activities3",
+          "pressed": "false"
+        },
+        {
+          "text": "Following1",
+          "pressed": "true"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Business Inbox",
+          "height": 38,
+          "horizontal": true
+        },
+        {
+          "label": "Mentions",
+          "height": 38,
+          "horizontal": true
+        },
+        {
+          "label": "My activities",
+          "height": 38,
+          "horizontal": true
+        },
+        {
+          "label": "Following",
+          "height": 38,
+          "horizontal": true
+        },
+        {
+          "label": "Operations",
+          "height": 38,
+          "horizontal": true
+        }
+      ],
+      "duplicateChannels": 1,
+      "rawIdentifiers": false,
+      "clipped": []
+    },
+    {
+      "label": "connect-search-empty",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "horizontalOverflow": 0,
+      "railWidth": 292,
+      "headerHeight": 63,
+      "composerSurface": false,
+      "composerBottom": null,
+      "messagesOverflow": null,
+      "railAvatars": [],
+      "messageAvatars": [],
+      "viewButtons": [
+        {
+          "text": "Business Inbox3",
+          "pressed": "false"
+        },
+        {
+          "text": "Mentions1",
+          "pressed": "false"
+        },
+        {
+          "text": "My activities3",
+          "pressed": "false"
+        },
+        {
+          "text": "Following1",
+          "pressed": "true"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Business Inbox",
+          "height": 38,
+          "horizontal": true
+        },
+        {
+          "label": "Mentions",
+          "height": 38,
+          "horizontal": true
+        },
+        {
+          "label": "My activities",
+          "height": 38,
+          "horizontal": true
+        },
+        {
+          "label": "Following",
+          "height": 38,
+          "horizontal": true
+        }
+      ],
+      "duplicateChannels": 1,
+      "rawIdentifiers": false,
+      "clipped": []
+    },
+    {
+      "label": "connect-channel",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "horizontalOverflow": 0,
+      "railWidth": 292,
+      "headerHeight": 63,
+      "composerSurface": true,
+      "composerBottom": 873,
+      "messagesOverflow": "auto",
+      "railAvatars": [
+        28
+      ],
+      "messageAvatars": [
+        34
+      ],
+      "viewButtons": [
+        {
+          "text": "Business Inbox2",
+          "pressed": "false"
+        },
+        {
+          "text": "Mentions1",
+          "pressed": "false"
+        },
+        {
+          "text": "My activities3",
+          "pressed": "false"
+        },
+        {
+          "text": "Following1",
+          "pressed": "false"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Business Inbox",
+          "height": 38,
+          "horizontal": true
+        },
+        {
+          "label": "Mentions",
+          "height": 38,
+          "horizontal": true
+        },
+        {
+          "label": "My activities",
+          "height": 38,
+          "horizontal": true
+        },
+        {
+          "label": "Following",
+          "height": 38,
+          "horizontal": true
+        },
+        {
+          "label": "Operations",
+          "height": 38,
+          "horizontal": true
+        },
+        {
+          "label": "Samira Hasan",
+          "height": 38,
+          "horizontal": true
+        },
+        {
+          "label": "INV-2026-084",
+          "height": 38,
+          "horizontal": true
+        }
+      ],
+      "duplicateChannels": 1,
+      "rawIdentifiers": false,
+      "clipped": []
+    },
+    {
+      "label": "connect-direct-message",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "horizontalOverflow": 0,
+      "railWidth": 292,
+      "headerHeight": 63,
+      "composerSurface": true,
+      "composerBottom": 873,
+      "messagesOverflow": "auto",
+      "railAvatars": [
+        28
+      ],
+      "messageAvatars": [],
+      "viewButtons": [
+        {
+          "text": "Business Inbox2",
+          "pressed": "false"
+        },
+        {
+          "text": "Mentions1",
+          "pressed": "false"
+        },
+        {
+          "text": "My activities3",
+          "pressed": "false"
+        },
+        {
+          "text": "Following1",
+          "pressed": "false"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Business Inbox",
+          "height": 38,
+          "horizontal": true
+        },
+        {
+          "label": "Mentions",
+          "height": 38,
+          "horizontal": true
+        },
+        {
+          "label": "My activities",
+          "height": 38,
+          "horizontal": true
+        },
+        {
+          "label": "Following",
+          "height": 38,
+          "horizontal": true
+        },
+        {
+          "label": "Operations",
+          "height": 38,
+          "horizontal": true
+        },
+        {
+          "label": "Samira Hasan",
+          "height": 38,
+          "horizontal": true
+        },
+        {
+          "label": "INV-2026-084",
+          "height": 38,
+          "horizontal": true
+        }
+      ],
+      "duplicateChannels": 1,
+      "rawIdentifiers": false,
+      "clipped": []
+    },
+    {
+      "label": "connect-conversation",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "horizontalOverflow": 0,
+      "railWidth": 292,
+      "headerHeight": 63,
+      "composerSurface": true,
+      "composerBottom": 873,
+      "messagesOverflow": "auto",
+      "railAvatars": [
+        28
+      ],
+      "messageAvatars": [
+        34
+      ],
+      "viewButtons": [
+        {
+          "text": "Business Inbox1",
+          "pressed": "false"
+        },
+        {
+          "text": "Mentions1",
+          "pressed": "false"
+        },
+        {
+          "text": "My activities3",
+          "pressed": "false"
+        },
+        {
+          "text": "Following1",
+          "pressed": "false"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Business Inbox",
+          "height": 38,
+          "horizontal": true
+        },
+        {
+          "label": "Mentions",
+          "height": 38,
+          "horizontal": true
+        },
+        {
+          "label": "My activities",
+          "height": 38,
+          "horizontal": true
+        },
+        {
+          "label": "Following",
+          "height": 38,
+          "horizontal": true
+        },
+        {
+          "label": "Operations",
+          "height": 38,
+          "horizontal": true
+        },
+        {
+          "label": "Samira Hasan",
+          "height": 38,
+          "horizontal": true
+        },
+        {
+          "label": "INV-2026-084",
+          "height": 38,
+          "horizontal": true
+        }
+      ],
+      "duplicateChannels": 1,
+      "rawIdentifiers": false,
+      "clipped": []
+    },
+    {
+      "label": "connect-message-search",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "horizontalOverflow": 0,
+      "railWidth": 292,
+      "headerHeight": 63,
+      "composerSurface": true,
+      "composerBottom": 873,
+      "messagesOverflow": "auto",
+      "railAvatars": [
+        28
+      ],
+      "messageAvatars": [
+        34
+      ],
+      "viewButtons": [
+        {
+          "text": "Business Inbox1",
+          "pressed": "false"
+        },
+        {
+          "text": "Mentions1",
+          "pressed": "false"
+        },
+        {
+          "text": "My activities3",
+          "pressed": "false"
+        },
+        {
+          "text": "Following1",
+          "pressed": "false"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Business Inbox",
+          "height": 38,
+          "horizontal": true
+        },
+        {
+          "label": "Mentions",
+          "height": 38,
+          "horizontal": true
+        },
+        {
+          "label": "My activities",
+          "height": 38,
+          "horizontal": true
+        },
+        {
+          "label": "Following",
+          "height": 38,
+          "horizontal": true
+        },
+        {
+          "label": "Operations",
+          "height": 38,
+          "horizontal": true
+        },
+        {
+          "label": "Samira Hasan",
+          "height": 38,
+          "horizontal": true
+        },
+        {
+          "label": "INV-2026-084",
+          "height": 38,
+          "horizontal": true
+        }
+      ],
+      "duplicateChannels": 1,
+      "rawIdentifiers": false,
+      "clipped": []
+    },
+    {
+      "label": "connect-record-selected",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "horizontalOverflow": 0,
+      "railWidth": 292,
+      "headerHeight": 63,
+      "composerSurface": true,
+      "composerBottom": 873,
+      "messagesOverflow": "auto",
+      "railAvatars": [
+        28
+      ],
+      "messageAvatars": [
+        34
+      ],
+      "viewButtons": [
+        {
+          "text": "Business Inbox1",
+          "pressed": "false"
+        },
+        {
+          "text": "Mentions1",
+          "pressed": "false"
+        },
+        {
+          "text": "My activities3",
+          "pressed": "false"
+        },
+        {
+          "text": "Following1",
+          "pressed": "false"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Business Inbox",
+          "height": 38,
+          "horizontal": true
+        },
+        {
+          "label": "Mentions",
+          "height": 38,
+          "horizontal": true
+        },
+        {
+          "label": "My activities",
+          "height": 38,
+          "horizontal": true
+        },
+        {
+          "label": "Following",
+          "height": 38,
+          "horizontal": true
+        },
+        {
+          "label": "Operations",
+          "height": 38,
+          "horizontal": true
+        },
+        {
+          "label": "Samira Hasan",
+          "height": 38,
+          "horizontal": true
+        },
+        {
+          "label": "INV-2026-084",
+          "height": 38,
+          "horizontal": true
+        }
+      ],
+      "duplicateChannels": 1,
+      "rawIdentifiers": false,
+      "clipped": []
+    },
+    {
+      "label": "connect-composer",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "horizontalOverflow": 0,
+      "railWidth": 292,
+      "headerHeight": 63,
+      "composerSurface": true,
+      "composerBottom": 873,
+      "messagesOverflow": "auto",
+      "railAvatars": [
+        28
+      ],
+      "messageAvatars": [
+        34,
+        34
+      ],
+      "viewButtons": [
+        {
+          "text": "Business Inbox1",
+          "pressed": "false"
+        },
+        {
+          "text": "Mentions1",
+          "pressed": "false"
+        },
+        {
+          "text": "My activities3",
+          "pressed": "false"
+        },
+        {
+          "text": "Following1",
+          "pressed": "false"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Business Inbox",
+          "height": 38,
+          "horizontal": true
+        },
+        {
+          "label": "Mentions",
+          "height": 38,
+          "horizontal": true
+        },
+        {
+          "label": "My activities",
+          "height": 38,
+          "horizontal": true
+        },
+        {
+          "label": "Following",
+          "height": 38,
+          "horizontal": true
+        },
+        {
+          "label": "Operations",
+          "height": 38,
+          "horizontal": true
+        },
+        {
+          "label": "Samira Hasan",
+          "height": 38,
+          "horizontal": true
+        },
+        {
+          "label": "INV-2026-084",
+          "height": 38,
+          "horizontal": true
+        }
+      ],
+      "duplicateChannels": 1,
+      "rawIdentifiers": false,
+      "clipped": []
+    },
+    {
+      "label": "pulse-activity",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "horizontalOverflow": 0,
+      "railWidth": null,
+      "headerHeight": null,
+      "composerSurface": false,
+      "composerBottom": null,
+      "messagesOverflow": null,
+      "railAvatars": [],
+      "messageAvatars": [],
+      "viewButtons": [],
+      "rows": [],
+      "duplicateChannels": 0,
+      "rawIdentifiers": false,
+      "clipped": []
+    },
+    {
+      "label": "pulse-conversation",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "horizontalOverflow": 0,
+      "railWidth": null,
+      "headerHeight": null,
+      "composerSurface": false,
+      "composerBottom": null,
+      "messagesOverflow": null,
+      "railAvatars": [],
+      "messageAvatars": [],
+      "viewButtons": [],
+      "rows": [],
+      "duplicateChannels": 0,
+      "rawIdentifiers": false,
+      "clipped": []
+    },
+    {
+      "label": "pulse-changes",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "horizontalOverflow": 0,
+      "railWidth": null,
+      "headerHeight": null,
+      "composerSurface": false,
+      "composerBottom": null,
+      "messagesOverflow": null,
+      "railAvatars": [],
+      "messageAvatars": [],
+      "viewButtons": [],
+      "rows": [],
+      "duplicateChannels": 0,
+      "rawIdentifiers": false,
+      "clipped": []
+    },
+    {
+      "label": "pulse-files",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "horizontalOverflow": 0,
+      "railWidth": null,
+      "headerHeight": null,
+      "composerSurface": false,
+      "composerBottom": null,
+      "messagesOverflow": null,
+      "railAvatars": [],
+      "messageAvatars": [],
+      "viewButtons": [],
+      "rows": [],
+      "duplicateChannels": 0,
+      "rawIdentifiers": false,
+      "clipped": []
+    },
+    {
+      "label": "pulse-metrics",
+      "rawObject": false,
+      "avatars": []
+    },
+    {
+      "label": "northstar-connect",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "horizontalOverflow": 0,
+      "railWidth": 292,
+      "headerHeight": 63,
+      "composerSurface": false,
+      "composerBottom": null,
+      "messagesOverflow": null,
+      "railAvatars": [
+        28
+      ],
+      "messageAvatars": [],
+      "viewButtons": [
+        {
+          "text": "Business Inbox3",
+          "pressed": "true"
+        },
+        {
+          "text": "Mentions1",
+          "pressed": "false"
+        },
+        {
+          "text": "My activities3",
+          "pressed": "false"
+        },
+        {
+          "text": "Following1",
+          "pressed": "false"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Business Inbox",
+          "height": 38,
+          "horizontal": true
+        },
+        {
+          "label": "Mentions",
+          "height": 38,
+          "horizontal": true
+        },
+        {
+          "label": "My activities",
+          "height": 38,
+          "horizontal": true
+        },
+        {
+          "label": "Following",
+          "height": 38,
+          "horizontal": true
+        },
+        {
+          "label": "General",
+          "height": 38,
+          "horizontal": true
+        },
+        {
+          "label": "Store sales",
+          "height": 38,
+          "horizontal": true
+        },
+        {
+          "label": "Daily operations",
+          "height": 38,
+          "horizontal": true
+        },
+        {
+          "label": "Samira Hasan",
+          "height": 38,
+          "horizontal": true
+        },
+        {
+          "label": "INV-2026-101",
+          "height": 38,
+          "horizontal": true
+        },
+        {
+          "label": "Store sales",
+          "height": 38,
+          "horizontal": true
+        },
+        {
+          "label": "Samira Hasan",
+          "height": 38,
+          "horizontal": true
+        }
+      ],
+      "duplicateChannels": 1,
+      "rawIdentifiers": false,
+      "clipped": []
+    },
+    {
+      "label": "mobile-connect",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "horizontalOverflow": 0,
+      "railWidth": 356,
+      "headerHeight": 63,
+      "composerSurface": false,
+      "composerBottom": null,
+      "messagesOverflow": null,
+      "railAvatars": [
+        28
+      ],
+      "messageAvatars": [],
+      "viewButtons": [
+        {
+          "text": "Business Inbox3",
+          "pressed": "true"
+        },
+        {
+          "text": "Mentions1",
+          "pressed": "false"
+        },
+        {
+          "text": "My activities3",
+          "pressed": "false"
+        },
+        {
+          "text": "Following1",
+          "pressed": "false"
+        }
+      ],
+      "rows": [
+        {
+          "label": "Business Inbox",
+          "height": 44,
+          "horizontal": true
+        },
+        {
+          "label": "Mentions",
+          "height": 44,
+          "horizontal": true
+        },
+        {
+          "label": "My activities",
+          "height": 44,
+          "horizontal": true
+        },
+        {
+          "label": "Following",
+          "height": 44,
+          "horizontal": true
+        },
+        {
+          "label": "Operations",
+          "height": 44,
+          "horizontal": true
+        },
+        {
+          "label": "Samira Hasan",
+          "height": 44,
+          "horizontal": true
+        },
+        {
+          "label": "INV-2026-084",
+          "height": 44,
+          "horizontal": true
+        },
+        {
+          "label": "Operations",
+          "height": 44,
+          "horizontal": true
+        },
+        {
+          "label": "INV-2026-084",
+          "height": 44,
+          "horizontal": true
+        }
+      ],
+      "duplicateChannels": 1,
+      "rawIdentifiers": false,
+      "clipped": []
+    },
+    {
+      "label": "mobile-record-pulse",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "horizontalOverflow": 0,
+      "railWidth": null,
+      "headerHeight": null,
+      "composerSurface": false,
+      "composerBottom": null,
+      "messagesOverflow": null,
+      "railAvatars": [],
+      "messageAvatars": [],
+      "viewButtons": [],
+      "rows": [],
+      "duplicateChannels": 0,
+      "rawIdentifiers": false,
+      "clipped": []
+    }
+  ],
+  "issues": []
+}

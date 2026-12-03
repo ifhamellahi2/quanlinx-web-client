@@ -58,7 +58,7 @@ describe("Connect workspace", () => {
     }));
     renderConnect();
     const user = userEvent.setup();
-    await user.click(await screen.findByRole("button", { name: /INV-2026-084/ }));
+    await user.click((await screen.findAllByRole("button", { name: /INV-2026-084/ }))[0]);
     expect(await screen.findByRole("article", { name: "Invoice INV-2026-084 reference" })).toBeInTheDocument();
   });
 
@@ -90,5 +90,48 @@ describe("universal accountability columns", () => {
     );
     expect(await screen.findByText("Supplier follow-up")).toBeInTheDocument();
     expect(screen.queryByRole("columnheader", { name: "Created by" })).not.toBeInTheDocument();
+  });
+});
+
+describe("Connect visual polish regressions", () => {
+  it("does not duplicate Channels or Direct messages in the rail", async () => {
+    renderConnect();
+    const rail = await screen.findByRole("complementary", { name: "Communication navigation" });
+    expect(within(rail).getAllByText("Channels", { exact: true })).toHaveLength(1);
+    expect(within(rail).getAllByText("Direct messages", { exact: true })).toHaveLength(1);
+    expect(within(rail).queryByText("All conversations")).not.toBeInTheDocument();
+  });
+
+  it("distinguishes the active view from the selected conversation", async () => {
+    const user = userEvent.setup();
+    renderConnect();
+    const inbox = await screen.findByRole("button", { name: /Business Inbox/ });
+    expect(inbox).toHaveAttribute("aria-pressed", "true");
+    const conversation = within(await screen.findByRole("complementary", { name: "Communication navigation" })).getAllByRole("button", { name: /Operations/ })[0];
+    await user.click(conversation);
+    expect(conversation).toHaveAttribute("aria-current", "true");
+    expect(inbox).toHaveAttribute("aria-pressed", "false");
+  });
+
+  it("resolves technical message authors to human names", async () => {
+    renderConnect();
+    const user = userEvent.setup();
+    await user.click((await screen.findAllByRole("button", { name: /INV-2026-084/ }))[0]);
+    expect(await screen.findByText("Ayesha Khan", { exact: false })).toBeInTheDocument();
+    expect(screen.queryByText("user-ayesha", { exact: false })).not.toBeInTheDocument();
+  });
+
+  it("opens the record selector only on request, previews the choice and sends it", async () => {
+    const user = userEvent.setup();
+    renderConnect();
+    await user.click((await screen.findAllByRole("button", { name: /INV-2026-084/ }))[0]);
+    expect(screen.queryByLabelText("Link a business record")).not.toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "Link record" }));
+    expect(screen.getByLabelText("Link a business record")).toBeInTheDocument();
+    await user.click(screen.getByRole("combobox", { name: /Link a business record/ }));
+    await user.click(await screen.findByRole("option", { name: /Invoice INV-2026-084/ }));
+    expect(screen.getByText(/Record · Invoice INV-2026-084/)).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: /^Send$/ }));
+    expect(await screen.findByRole("article", { name: "Invoice INV-2026-084 reference" })).toBeInTheDocument();
   });
 });
