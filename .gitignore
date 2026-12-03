@@ -13,3 +13,6 @@ playwright-report/
 .impeccable/
 .DS_Store
 Thumbs.db
+
+# Independent marketing website repository (do not track here)
+/quanlinx-website/
