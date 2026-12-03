@@ -1,4 +1,4 @@
-import type { SpecializedInterfaceDefinition } from "./contracts";
+﻿import type { SpecializedInterfaceDefinition } from "./contracts";
 import { parseSpecializedCatalog } from "./schema";
 
 export const specializedInterfaces: SpecializedInterfaceDefinition[] = parseSpecializedCatalog([
@@ -53,7 +53,7 @@ export const specializedInterfaces: SpecializedInterfaceDefinition[] = parseSpec
     deviceLayouts: ["desktop", "tablet", "mobile"], loadingBehavior: "inline", fallback: "explanation",
   },
   {
-    id: "discuss", moduleId: "discuss", label: "Discuss", description: "Shared mock channels, direct messages and record discussions.",
+    id: "discuss", moduleId: "discuss", label: "Connect", description: "Shared mock channels, direct messages and record discussions.",
     group: "Productivity", applicationId: "discuss", route: "/work/discuss",
     requiredApplications: ["discuss"], requiredFeatures: [],
     requiredPermissions: ["model.contact.read"],
@@ -126,3 +126,4 @@ export const specializedInterfaces: SpecializedInterfaceDefinition[] = parseSpec
 
 export const specializedInterfaceById = new Map(specializedInterfaces.map((item) => [item.id, item]));
 export const specializedRouteMap = new Map(specializedInterfaces.map((item) => [item.route, item]));
+

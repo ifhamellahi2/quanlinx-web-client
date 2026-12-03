@@ -54,7 +54,7 @@ const appIcons: Record<string, IconSvgElement> = {
   ...applicationNavIcons,
 };
 
-const EXCLUDED_SIDEBAR_APPS = new Set(["app-center", "settings", "administration", "studio"]);
+const EXCLUDED_SIDEBAR_APPS = new Set(["app-center", "settings", "administration", "studio", "discuss"]);
 
 const CANONICAL_ROUTE_OWNER: Record<string, string> = {
   "/": "dashboard",
@@ -1097,6 +1097,11 @@ export function AppShell() {
 
   const mobilePrimaryItems = useMemo(() => resolveMobilePrimaryItems(sidebarApps), [sidebarApps]);
 
+  const connectAvailable = useMemo(
+    () => navigation.some((application) => application.id === "discuss" && application.installed && application.enabled),
+    [navigation],
+  );
+
   const isMac = typeof navigator !== "undefined" && /Mac|iPhone|iPad|iPod/i.test(navigator.platform || navigator.userAgent);
 
   useEffect(() => {
@@ -1201,6 +1206,20 @@ export function AppShell() {
           />
 
           <div className="sidebar__utility">
+            {connectAvailable && (
+              <>
+                {!sidebarCollapsed && <p className="shell-nav__section">Communication</p>}
+                <NavLink
+                  to="/work/discuss"
+                  className={({ isActive }) => `shell-nav__link shell-connect ${isActive ? "is-active" : ""}`}
+                  aria-label={sidebarCollapsed ? "Connect" : undefined}
+                  onClick={() => setMobileMoreOpen(false)}
+                >
+                  <Icon icon={appIcons.discuss ?? MoreHorizontalIcon} size={20} />
+                  {!sidebarCollapsed && <span className="shell-nav__label">Connect</span>}
+                </NavLink>
+              </>
+            )}
             <DropdownMenu.Root
               open={accountMenuOpen}
               onOpenChange={(open) => {

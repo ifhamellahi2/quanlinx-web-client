@@ -10,6 +10,8 @@ import { useEngineProvider } from "./EngineProvider";
 import { createModelActionRegistry, executeBulkAction } from "./actions";
 import { ViewSwitcher } from "./views/ViewSwitcher";
 import { UniversalViewRenderer } from "./views/UniversalViewRenderer";
+import { RecordPulse } from "../specialized/components/RecordPulse";
+import { supportsRecordPulse } from "../specialized/pulse";
 import "./engine.css";
 
 type LoadState<T> = { status: "loading" } | { status: "ready"; value: T } | { status: "error"; message: string };
@@ -336,6 +338,9 @@ export function EngineModelPage({
           onBulkAction={(actionId, selected) => void runBulkAction(actionId, selected)}
         />
         </div>
+      )}
+      {currentRecord && supportsRecordPulse(model.id) && (
+        <RecordPulse model={model} record={currentRecord} onOpenRelated={() => openRecord(currentRecord)} />
       )}
       <Dialog.Root open={drilldownRecords.length > 0} onOpenChange={(open) => { if (!open) setDrilldownRecords([]); }}>
         <Dialog.Portal>
