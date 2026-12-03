@@ -1,10 +1,19 @@
 import { useState } from "react";
-import * as Dialog from "@radix-ui/react-dialog";
 import { useMutation, useQuery } from "@tanstack/react-query";
-import { Badge, Button, EmptyState, SelectField, Surface, TextInput } from "../../components/ui/Primitives";
+import { Badge, Button, EmptyState, SelectField, TextInput } from "../../components/ui/Primitives";
+import {
+  ActionBar,
+  ContentPanel,
+  DialogFrame,
+  FieldRow,
+  RecordList,
+  RecordRow,
+  SplitPane,
+} from "../../components/ui/Layout";
 import type { DocumentRecord } from "../domain";
-import { SpecializedPageFrame, useSpecializedContext } from "../SpecializedContext";
+import { useSpecializedContext } from "../SpecializedContext";
 import type { SpecializedPageProps } from "../contracts";
+import { SpecializedWorkspace } from "../components/Workspace";
 
 export function DocumentsWorkspacePage({ definition }: SpecializedPageProps) {
   const { providers, companyId, showToast, refresh } = useSpecializedContext(definition);
@@ -46,31 +55,48 @@ export function DocumentsWorkspacePage({ definition }: SpecializedPageProps) {
   const update = useMutation({ mutationFn: (input: { id: string; patch: Parameters<typeof providers.specializedWorkspace.updateDocument>[1] }) => providers.specializedWorkspace.updateDocument(input.id, input.patch).then(() => { invalidate(); }).catch((caught: unknown) => setError(caught instanceof Error ? caught.message : "Update failed.")) });
   const archive = useMutation({ mutationFn: (document: DocumentRecord) => providers.specializedWorkspace.updateDocument(document.id, { archived: !document.archived }).then(() => { showToast(document.archived ? "Document restored" : "Document archived", "Mock metadata only."); invalidate(); }).catch((caught: unknown) => setError(caught instanceof Error ? caught.message : "Update failed.")) });
 
-  return (
-    <SpecializedPageFrame definition={definition} actions={<Badge tone="warning">Metadata only · no file bytes are stored</Badge>}>
-      <div className="specialized-grid">
-        <Surface>
-          <h2 className="specialized-section-title">Folders</h2>
-          <button type="button" className={`specialized-conversation ${!folderId ? "specialized-conversation--active" : ""}`} onClick={() => setFolderId("")}>
-            <strong>All documents</strong><span className="specialized-subtle">{allDocuments.filter((document) => !document.archived).length} active</span>
-          </button>
-          <div className="specialized-conversation-list">
-            {folders.map((folder) => (
-              <button type="button" key={folder.id} className={`specialized-conversation ${folderId === folder.id ? "specialized-conversation--active" : ""}`} onClick={() => setFolderId(folder.id)}>
-                <strong>{folder.name}</strong>
-                <span className="specialized-subtle">{allDocuments.filter((document) => document.folderId === folder.id && !document.archived).length} documents</span>
-              </button>
-            ))}
-          </div>
-        </Surface>
+  const renameTarget = allDocuments.find((document) => document.id === renameId);
+  const moveTarget = allDocuments.find((document) => document.id === moveId);
 
-        <div className="specialized-stack">
-          <Surface>
-            <div className="specialized-toolbar">
-              <div>
-                <h2 className="specialized-section-title">Document library</h2>
-                <p className="specialized-subtle">Upload captures name, type and size only. Preview does not open file content.</p>
-              </div>
+  return (
+    <SpecializedWorkspace
+      definition={definition}
+      description="Folders, tags and metadata for mock documents. File bytes never leave this browser."
+      meta={<Badge tone="warning">Metadata only · no file bytes stored</Badge>}
+    >
+      <SplitPane
+        label="Document library"
+        side="start"
+        primary={
+          <ContentPanel
+            title="Folders"
+            description="Filter the library by folder."
+            actions={<Badge tone="neutral">{folders.length}</Badge>}
+          >
+            <RecordList label="Document folders">
+              <RecordRow
+                active={!folderId}
+                onSelect={() => setFolderId("")}
+                title="All documents"
+                meta={`${allDocuments.filter((document) => !document.archived).length} active`}
+              />
+              {folders.map((folder) => (
+                <RecordRow
+                  key={folder.id}
+                  active={folderId === folder.id}
+                  onSelect={() => setFolderId(folder.id)}
+                  title={folder.name}
+                  meta={`${allDocuments.filter((document) => document.folderId === folder.id && !document.archived).length} documents`}
+                />
+              ))}
+            </RecordList>
+          </ContentPanel>
+        }
+        secondary={
+          <ContentPanel
+            title="Document library"
+            description="Upload captures name, type and size only. Preview does not open file content."
+            actions={
               <label className="button button--primary" htmlFor="specialized-upload">
                 Simulate upload
                 <input
@@ -81,68 +107,92 @@ export function DocumentsWorkspacePage({ definition }: SpecializedPageProps) {
                   onChange={(event) => { const file = event.target.files?.[0]; if (file) void upload.mutate(file); event.target.value = ""; }}
                 />
               </label>
-            </div>
+            }
+          >
             <TextInput label="Search documents and tags" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Invoice, contract, posted..." />
             {error && <p className="specialized-error" role="alert">{error}</p>}
             {visible.length ? (
-              <div className="specialized-conversation-list">
+              <RecordList label="Documents">
                 {visible.map((document) => (
-                  <div className="specialized-conversation" key={document.id}>
-                    <div className="specialized-toolbar">
-                      <strong>{document.name}</strong>
-                      <div className="specialized-actions">
-                        <Badge tone={document.archived ? "neutral" : document.kind === "unsafe" ? "danger" : "info"}>{document.archived ? "Archived" : document.kind}</Badge>
-                        <Button variant="ghost" onClick={() => { setPreview(document); }}>Preview</Button>
+                  <RecordRow
+                    key={document.id}
+                    title={document.name}
+                    subtitle={`${document.fileName} · ${document.mimeType} · ${document.size.toLocaleString("en-PK")} bytes · ${document.origin}`}
+                    meta={`Tags: ${document.tags.join(", ") || "none"}${document.relatedModel ? ` · Related to ${document.relatedModel}` : ""}`}
+                    status={<Badge tone={document.archived ? "neutral" : document.kind === "unsafe" ? "danger" : "info"}>{document.archived ? "Archived" : document.kind}</Badge>}
+                    action={
+                      <ActionBar>
+                        <Button variant="ghost" onClick={() => setPreview(document)}>Preview</Button>
                         <Button variant="ghost" onClick={() => { setRenameId(document.id); setRenameValue(document.name); }}>Rename</Button>
                         <Button variant="ghost" onClick={() => setMoveId(document.id)}>Move</Button>
                         <Button variant="ghost" onClick={() => archive.mutate(document)}>{document.archived ? "Restore" : "Archive"}</Button>
                         <Button variant="ghost" onClick={() => showToast("Simulated download", "No file bytes are available in this demo.")}>Download</Button>
-                      </div>
-                    </div>
-                    <span className="specialized-subtle">{document.fileName} · {document.mimeType} · {document.size.toLocaleString("en-PK")} bytes · {document.origin}</span>
-                    <span className="specialized-subtle">Tags: {document.tags.join(", ") || "none"}{document.relatedModel ? ` · Related to ${document.relatedModel}` : ""}</span>
-                    {renameId === document.id && (
-                      <div className="specialized-actions">
-                        <TextInput label="New name" value={renameValue} onChange={(event) => setRenameValue(event.target.value)} />
-                        <Button disabled={!renameValue.trim()} loading={update.isPending} onClick={() => { update.mutate({ id: document.id, patch: { name: renameValue.trim() } }); setRenameId(""); }}>Save name</Button>
-                        <Button variant="ghost" onClick={() => setRenameId("")}>Cancel</Button>
-                      </div>
-                    )}
-                    {moveId === document.id && (
-                      <div className="specialized-actions">
-                        <SelectField label="Move to folder" value={document.folderId} onValueChange={(value) => { update.mutate({ id: document.id, patch: { folderId: value } }); setMoveId(""); }} options={folders.map((folder) => ({ value: folder.id, label: folder.name }))} />
-                        <Button variant="ghost" onClick={() => setMoveId("")}>Cancel</Button>
-                      </div>
-                    )}
-                  </div>
+                      </ActionBar>
+                    }
+                  />
                 ))}
-              </div>
+              </RecordList>
             ) : <EmptyState title="No documents found" description="Choose another folder or search term." />}
-          </Surface>
-        </div>
-      </div>
+          </ContentPanel>
+        }
+      />
 
-      <Dialog.Root open={Boolean(preview)} onOpenChange={(open) => { if (!open) setPreview(null); }}>
-        <Dialog.Portal>
-          <Dialog.Overlay className="dialog-overlay" />
-          <Dialog.Content className="dialog-content specialized-preview" aria-describedby={undefined}>
-            <div className="specialized-toolbar">
-              <Dialog.Title>{preview?.name}</Dialog.Title>
-              <Dialog.Close asChild><Button variant="ghost">Close</Button></Dialog.Close>
-            </div>
-            <p className="specialized-subtle">Simulated preview · metadata only, no file content is rendered.</p>
-            {preview && (
-              <Surface className="specialized-preview">
-                <h2>{preview.name}</h2>
-                <p>{preview.fileName} · {preview.mimeType} · {preview.size.toLocaleString("en-PK")} bytes</p>
-                <p>Folder: {folders.find((folder) => folder.id === preview.folderId)?.name ?? "Unknown"}</p>
-                <p>Tags: {preview.tags.join(", ") || "none"}</p>
-                <p>Origin: {preview.origin} · Kind: {preview.kind}</p>
-              </Surface>
-            )}
-          </Dialog.Content>
-        </Dialog.Portal>
-      </Dialog.Root>
-    </SpecializedPageFrame>
+      <DialogFrame
+        open={Boolean(preview)}
+        onOpenChange={(open) => { if (!open) setPreview(null); }}
+        title={preview?.name ?? "Document preview"}
+        description="Simulated preview · metadata only, no file content is rendered."
+        actions={<Button variant="secondary" onClick={() => setPreview(null)}>Close</Button>}
+      >
+        {preview && (
+          <dl className="v2-field-list">
+            <FieldRow label="File" value={preview.fileName} />
+            <FieldRow label="Type" value={preview.mimeType} />
+            <FieldRow label="Size" value={`${preview.size.toLocaleString("en-PK")} bytes`} numeric />
+            <FieldRow label="Folder" value={folders.find((folder) => folder.id === preview.folderId)?.name ?? "Unknown"} />
+            <FieldRow label="Tags" value={preview.tags.join(", ") || "none"} />
+            <FieldRow label="Origin" value={`${preview.origin} · ${preview.kind}`} />
+          </dl>
+        )}
+      </DialogFrame>
+
+      <DialogFrame
+        open={Boolean(renameTarget)}
+        onOpenChange={(open) => { if (!open) setRenameId(""); }}
+        title="Rename document"
+        description="Only the mock metadata name changes."
+        actions={
+          <>
+            <Button variant="ghost" onClick={() => setRenameId("")}>Cancel</Button>
+            <Button
+              disabled={!renameValue.trim()}
+              loading={update.isPending}
+              onClick={() => { if (renameTarget) update.mutate({ id: renameTarget.id, patch: { name: renameValue.trim() } }); setRenameId(""); }}
+            >
+              Save name
+            </Button>
+          </>
+        }
+      >
+        <TextInput label="New name" value={renameValue} onChange={(event) => setRenameValue(event.target.value)} />
+      </DialogFrame>
+
+      <DialogFrame
+        open={Boolean(moveTarget)}
+        onOpenChange={(open) => { if (!open) setMoveId(""); }}
+        title="Move document"
+        description="Choose another mock folder."
+        actions={<Button variant="ghost" onClick={() => setMoveId("")}>Cancel</Button>}
+      >
+        {moveTarget && (
+          <SelectField
+            label="Move to folder"
+            value={moveTarget.folderId}
+            onValueChange={(value) => { update.mutate({ id: moveTarget.id, patch: { folderId: value } }); setMoveId(""); }}
+            options={folders.map((folder) => ({ value: folder.id, label: folder.name }))}
+          />
+        )}
+      </DialogFrame>
+    </SpecializedWorkspace>
   );
 }

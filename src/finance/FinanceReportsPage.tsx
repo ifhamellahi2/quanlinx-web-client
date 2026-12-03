@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { Button, Skeleton } from "../components/ui/Primitives";
+import { ReportTable, type ReportRow } from "../specialized/components/ReportView";
 import { FinancePage } from "./FinanceLayout";
 import { useFinanceInvoices } from "./useFinanceData";
 import { invoiceCustomer, invoiceOutstanding, invoiceTotal, money, recordDate, textValue, downloadCsv } from "./finance-utils";
@@ -40,6 +41,17 @@ export function FinanceReportsPage() {
   }), { invoiced: 0, outstanding: 0, count: 0 });
   const max = Math.max(...groups.map((group) => group.outstanding), 1);
   const collectionRate = totals.invoiced > 0 ? ((totals.invoiced - totals.outstanding) / totals.invoiced) * 100 : 0;
+  const detailRows: ReportRow[] = groups.map((group) => ({
+    id: group.label,
+    cells: {
+      group: groupBy === "status"
+        ? <Link className="fin-ref" to={`/finance/invoices?status=${encodeURIComponent(group.label)}`}>{group.label}</Link>
+        : group.label,
+      count: group.count,
+      invoiced: money(group.invoiced),
+      outstanding: money(group.outstanding),
+    },
+  }));
 
   function exportReport() {
     downloadCsv("quanlinx-receivable-report.csv", [
@@ -120,22 +132,17 @@ export function FinanceReportsPage() {
             <section className="fin-panel" aria-label="Report detail">
               <div className="fin-panel__head"><div><h2>Detail</h2><p>{groupBy === "customer" ? "Customer" : "Status"} totals</p></div></div>
               <div className="fin-table-wrap">
-                <table className="fin-table fin-report-table">
-                  <thead>
-                    <tr><th>{groupBy}</th><th className="is-numeric">Invoices</th><th className="is-numeric">Invoiced</th><th className="is-numeric">Outstanding</th></tr>
-                  </thead>
-                  <tbody>
-                    {groups.map((group) => (
-                      <tr key={group.label}>
-                        <td>{groupBy === "status" ? <Link className="fin-ref" to={`/finance/invoices?status=${encodeURIComponent(group.label)}`}>{group.label}</Link> : group.label}</td>
-                        <td className="is-numeric">{group.count}</td>
-                        <td className="is-numeric">{money(group.invoiced)}</td>
-                        <td className="is-numeric">{money(group.outstanding)}</td>
-                      </tr>
-                    ))}
-                    {groups.length === 0 && <tr><td colSpan={4}>No records in the selected period.</td></tr>}
-                  </tbody>
-                </table>
+                <ReportTable
+                  label={`${groupBy} totals`}
+                  columns={[
+                    { key: "group", label: groupBy },
+                    { key: "count", label: "Invoices", numeric: true },
+                    { key: "invoiced", label: "Invoiced", numeric: true },
+                    { key: "outstanding", label: "Outstanding", numeric: true },
+                  ]}
+                  rows={detailRows}
+                  empty="No records in the selected period."
+                />
               </div>
               <p className="fin-panel__note">
                 Report values aggregate the mock invoice fields as of the latest recorded date, {recordDate("2026-12-02")}.

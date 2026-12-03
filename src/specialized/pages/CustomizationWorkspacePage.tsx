@@ -1,10 +1,12 @@
 import { useEffect, useState } from "react";
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { ADMIN_ROLES } from "../../administration/contracts";
-import { Badge, Button, Checkbox, SelectField, Surface, TextInput } from "../../components/ui/Primitives";
+import { Badge, Button, Checkbox, SelectField, TextInput } from "../../components/ui/Primitives";
+import { ActionBar, ContentPanel, FormGroup, SplitPane } from "../../components/ui/Layout";
 import { useSettingsDraft } from "../../settings/SettingsDraftContext";
-import { SpecializedPageFrame, useSpecializedContext } from "../SpecializedContext";
+import { useSpecializedContext } from "../SpecializedContext";
 import type { SpecializedPageProps } from "../contracts";
+import { SpecializedWorkspace } from "../components/Workspace";
 
 export function CustomizationWorkspacePage({ definition }: SpecializedPageProps) {
   const { providers, companyId, showToast, refresh } = useSpecializedContext(definition);
@@ -40,89 +42,111 @@ export function CustomizationWorkspacePage({ definition }: SpecializedPageProps)
     });
   }
 
-  const save = useMutation({ mutationFn: () => {
-    if (!draft) return Promise.reject(new Error("Configuration is not loaded."));
-    return providers.specializedWorkspace.saveCustomization(draft).then((result) => {
-      const clone = structuredClone(result);
-      setSaved(clone);
-      setDraft(structuredClone(clone));
-      setDirty(false);
-      refresh();
-      void config.refetch();
-      showToast("Customization saved", `Mock metadata stored for ${modelId} in this browser.`);
-    });
-  } });
-  const reset = useMutation({ mutationFn: () => providers.specializedWorkspace.resetCustomization(companyId, modelId).then((result) => {
+  function apply(result: Awaited<ReturnType<typeof providers.specializedWorkspace.getCustomization>>) {
     const clone = structuredClone(result);
     setSaved(clone);
     setDraft(structuredClone(clone));
     setDirty(false);
     refresh();
     void config.refetch();
+  }
+
+  const save = useMutation({ mutationFn: () => {
+    if (!draft) return Promise.reject(new Error("Configuration is not loaded."));
+    return providers.specializedWorkspace.saveCustomization(draft).then((result) => {
+      apply(result);
+      showToast("Customization saved", `Mock metadata stored for ${modelId} in this browser.`);
+    });
+  } });
+  const reset = useMutation({ mutationFn: () => providers.specializedWorkspace.resetCustomization(companyId, modelId).then((result) => {
+    apply(result);
     showToast("Defaults restored", "Saved mock customization for this model was removed.");
   }) });
 
-  return (
-    <SpecializedPageFrame definition={definition} actions={<Badge tone={isDirty ? "warning" : "success"}>{isDirty ? "Unsaved changes" : "Saved"}</Badge>}>
-      <div className="specialized-grid">
-        <Surface>
-          <div className="specialized-toolbar">
-            <div>
-              <h2 className="specialized-section-title">Metadata configuration</h2>
-              <p className="specialized-subtle">Preview only: these changes do not alter engine metadata or runtime behavior.</p>
-            </div>
-            <Button variant="ghost" loading={reset.isPending} onClick={() => guard(() => reset.mutate())}>Restore defaults</Button>
-          </div>
-          <SelectField label="Model" value={modelId} onValueChange={(value) => guard(() => { setModelId(value); setDraft(null); setSaved(null); })} options={(models.data ?? []).map((item) => ({ value: item.name, label: item.label }))} />
-          {draft && (
-            <>
-              <div className="specialized-field-list">
-                <TextInput label="Menu label" value={draft.menuLabel} onChange={(event) => patch({ menuLabel: event.target.value })} />
-                <TextInput label="Saved view name" value={draft.savedViewName} onChange={(event) => patch({ savedViewName: event.target.value })} />
-              </div>
-              <h3 className="specialized-section-title">Field controls</h3>
-              <div className="table-scroll">
-                <table className="data-table">
-                  <thead><tr><th>Field</th><th>Hidden column</th><th>Required</th><th>Read only</th><th>Hidden</th></tr></thead>
-                  <tbody>
-                    {(fields.data ?? []).map((field) => (
-                      <tr key={field.name}>
-                        <td>{field.label} <small>{field.name}</small></td>
-                        <td><Checkbox label="Hide column" checked={draft.hiddenColumns.includes(field.name)} onChange={() => toggle(field.name, "hiddenColumns")} /></td>
-                        <td><Checkbox label="Required" checked={draft.requiredFields.includes(field.name)} onChange={() => toggle(field.name, "requiredFields")} /></td>
-                        <td><Checkbox label="Read only" checked={draft.readOnlyFields.includes(field.name)} onChange={() => toggle(field.name, "readOnlyFields")} /></td>
-                        <td><Checkbox label="Hidden" checked={draft.hiddenFields.includes(field.name)} onChange={() => toggle(field.name, "hiddenFields")} /></td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-              <div className="specialized-actions">
-                <Button loading={save.isPending} disabled={!isDirty} onClick={() => save.mutate()}>Save metadata</Button>
-                <Button variant="secondary" disabled={!isDirty} onClick={() => guard(() => { if (saved) setDraft(structuredClone(saved)); setDirty(false); })}>Discard changes</Button>
-              </div>
-            </>
-          )}
-        </Surface>
+  const visibleFields = (fields.data ?? []).filter((field) => !draft?.hiddenColumns.includes(field.name));
 
-        <Surface>
-          <h2 className="specialized-section-title">Preview</h2>
-          {draft ? (
-            <>
-              <p className="specialized-subtle">Menu: {draft.menuLabel || "Untitled"} · View: {draft.savedViewName || "Default"}</p>
-              <div className="table-scroll">
-                <table className="data-table">
-                  <thead><tr>{(fields.data ?? []).filter((field) => !draft.hiddenColumns.includes(field.name)).map((field) => <th key={field.name}>{field.label}</th>)}</tr></thead>
-                  <tbody><tr>{(fields.data ?? []).filter((field) => !draft.hiddenColumns.includes(field.name)).map((field) => <td key={field.name}>{draft.requiredFields.includes(field.name) ? "Required" : draft.readOnlyFields.includes(field.name) ? "Read only" : "Editable"}</td>)}</tr></tbody>
-                </table>
-              </div>
-              <h3 className="specialized-section-title">Form sections</h3>
-              {draft.formSections.map((section) => <p className="specialized-message" key={section.id}><strong>{section.label}</strong><br />{section.fields.join(", ")}</p>)}
-            </>
-          ) : <p className="specialized-subtle">Loading configuration…</p>}
-          <p className="specialized-subtle">Preview uses roles from Administration: {ADMIN_ROLES.admin} in this demo. No conditions are evaluated here.</p>
-        </Surface>
-      </div>
-    </SpecializedPageFrame>
+  return (
+    <SpecializedWorkspace
+      definition={definition}
+      description="Limited frontend metadata configuration preview. Changes stay in this browser and never alter engine metadata."
+      meta={<Badge tone={isDirty ? "warning" : "success"}>{isDirty ? "Unsaved changes" : "Saved"}</Badge>}
+      actions={<Button variant="ghost" loading={reset.isPending} onClick={() => guard(() => reset.mutate())}>Restore defaults</Button>}
+    >
+      <SplitPane
+        label="Customization workspace"
+        side="start"
+        primary={
+          <ContentPanel
+            title="Metadata configuration"
+            description="Preview only: these changes do not alter engine metadata or runtime behavior."
+          >
+            <FormGroup columns={1}>
+              <SelectField label="Model" value={modelId} onValueChange={(value) => guard(() => { setModelId(value); setDraft(null); setSaved(null); })} options={(models.data ?? []).map((item) => ({ value: item.name, label: item.label }))} />
+            </FormGroup>
+            {draft ? (
+              <>
+                <FormGroup columns={2}>
+                  <TextInput label="Menu label" value={draft.menuLabel} onChange={(event) => patch({ menuLabel: event.target.value })} />
+                  <TextInput label="Saved view name" value={draft.savedViewName} onChange={(event) => patch({ savedViewName: event.target.value })} />
+                </FormGroup>
+                <div className="specialized-field-list">
+                  {(fields.data ?? []).map((field) => (
+                    <div className="specialized-field-controls" key={field.name}>
+                      <div className="specialized-cell-stack">
+                        <strong>{field.label}</strong>
+                        <small>{field.name}</small>
+                      </div>
+                      <div className="specialized-field-controls__checks">
+                        <Checkbox label="Hide column" checked={draft.hiddenColumns.includes(field.name)} onChange={() => toggle(field.name, "hiddenColumns")} />
+                        <Checkbox label="Required" checked={draft.requiredFields.includes(field.name)} onChange={() => toggle(field.name, "requiredFields")} />
+                        <Checkbox label="Read only" checked={draft.readOnlyFields.includes(field.name)} onChange={() => toggle(field.name, "readOnlyFields")} />
+                        <Checkbox label="Hidden" checked={draft.hiddenFields.includes(field.name)} onChange={() => toggle(field.name, "hiddenFields")} />
+                      </div>
+                    </div>
+                  ))}
+                </div>
+                <ActionBar align="start">
+                  <Button loading={save.isPending} disabled={!isDirty} onClick={() => save.mutate()}>Save metadata</Button>
+                  <Button variant="secondary" disabled={!isDirty} onClick={() => guard(() => { if (saved) setDraft(structuredClone(saved)); setDirty(false); })}>Discard changes</Button>
+                </ActionBar>
+              </>
+            ) : <p className="v2-hint">Loading configuration…</p>}
+          </ContentPanel>
+        }
+        secondary={
+          <div className="specialized-stack">
+            <ContentPanel title="Preview" description="A read-only summary of the current draft.">
+              {draft ? (
+                <>
+                  <p className="v2-hint">Menu: {draft.menuLabel || "Untitled"} · View: {draft.savedViewName || "Default"}</p>
+                  <div className="table-scroll">
+                    <table className="data-table">
+                      <thead><tr>{visibleFields.map((field) => <th key={field.name}>{field.label}</th>)}</tr></thead>
+                      <tbody>
+                        <tr>
+                          {visibleFields.map((field) => (
+                            <td key={field.name}>{draft.requiredFields.includes(field.name) ? "Required" : draft.readOnlyFields.includes(field.name) ? "Read only" : "Editable"}</td>
+                          ))}
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </>
+              ) : <p className="v2-hint">Loading configuration…</p>}
+            </ContentPanel>
+
+            <ContentPanel title="Form sections" description="Sections come from the stored mock metadata.">
+              {draft ? draft.formSections.map((section) => (
+                <div className="specialized-cell-stack" key={section.id}>
+                  <strong>{section.label}</strong>
+                  <small>{section.fields.join(", ")}</small>
+                </div>
+              )) : <p className="v2-hint">Loading sections…</p>}
+              <p className="v2-hint">Preview uses roles from Administration: {ADMIN_ROLES.admin} in this demo. No conditions are evaluated here.</p>
+            </ContentPanel>
+          </div>
+        }
+      />
+    </SpecializedWorkspace>
   );
 }

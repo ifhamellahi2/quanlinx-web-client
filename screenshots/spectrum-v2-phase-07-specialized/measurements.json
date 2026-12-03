@@ -1,0 +1,1481 @@
+{
+  "generatedAt": "2026-12-03T04:33:21.826Z",
+  "base": "http://127.0.0.1:4173",
+  "baseline": "68ab1b2 / spectrum-v2-phase-06-local",
+  "note": "Current-build after captures. Baseline before screenshots were not re-run; DOM measurements are evidence, not human visual approval.",
+  "audit": [
+    {
+      "label": "1440x900-pos",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "horizontalOverflow": 0,
+      "heading": {
+        "width": 653,
+        "height": 36,
+        "top": 116
+      },
+      "panel": {
+        "width": 732,
+        "height": 274,
+        "top": 241
+      },
+      "splitRatio": 0.649,
+      "controls": [
+        {
+          "label": "",
+          "height": 38
+        },
+        {
+          "label": "No open session",
+          "height": 38
+        },
+        {
+          "label": "Open session",
+          "height": 36
+        },
+        {
+          "label": "",
+          "height": 38
+        },
+        {
+          "label": "Walk-in customer",
+          "height": 38
+        },
+        {
+          "label": "Cash",
+          "height": 38
+        },
+        {
+          "label": "",
+          "height": 38
+        },
+        {
+          "label": "",
+          "height": 38
+        },
+        {
+          "label": "",
+          "height": 38
+        },
+        {
+          "label": "Checkout",
+          "height": 36
+        },
+        {
+          "label": "Hold order",
+          "height": 36
+        },
+        {
+          "label": "Clear cart",
+          "height": 36
+        },
+        {
+          "label": "Select order",
+          "height": 38
+        },
+        {
+          "label": "Select product",
+          "height": 38
+        },
+        {
+          "label": "",
+          "height": 38
+        },
+        {
+          "label": "Record simulated return",
+          "height": 36
+        }
+      ],
+      "clipped": [],
+      "note": "Simulated workspace · browser-local data · no external service is connected",
+      "navLinks": 12
+    },
+    {
+      "label": "1440x900-barcode",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "horizontalOverflow": 0,
+      "heading": {
+        "width": 636,
+        "height": 36,
+        "top": 116
+      },
+      "panel": {
+        "width": 648,
+        "height": 532,
+        "top": 241
+      },
+      "splitRatio": 0.574,
+      "controls": [
+        {
+          "label": "Incoming goods",
+          "height": 38
+        },
+        {
+          "label": "Karachi",
+          "height": 38
+        },
+        {
+          "label": "",
+          "height": 48
+        },
+        {
+          "label": "",
+          "height": 38
+        },
+        {
+          "label": "",
+          "height": 38
+        },
+        {
+          "label": "",
+          "height": 38
+        },
+        {
+          "label": "Capture simulated scan",
+          "height": 36
+        },
+        {
+          "label": "Undo last scan",
+          "height": 36
+        },
+        {
+          "label": "Complete operation",
+          "height": 36
+        }
+      ],
+      "clipped": [],
+      "note": "Simulated workspace · browser-local data · no external service is connected",
+      "navLinks": 12
+    },
+    {
+      "label": "1440x900-manufacturing",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "horizontalOverflow": 0,
+      "heading": {
+        "width": 660,
+        "height": 36,
+        "top": 116
+      },
+      "panel": {
+        "width": 480,
+        "height": 244,
+        "top": 241
+      },
+      "splitRatio": 0.426,
+      "controls": [
+        {
+          "label": "",
+          "height": 38
+        },
+        {
+          "label": "",
+          "height": 38
+        },
+        {
+          "label": "MO-2026-301 · WO-301-02",
+          "height": 38
+        },
+        {
+          "label": "Start operation",
+          "height": 36
+        },
+        {
+          "label": "Record quantities",
+          "height": 36
+        },
+        {
+          "label": "Request maintenance",
+          "height": 36
+        }
+      ],
+      "clipped": [],
+      "note": "Simulated workspace · browser-local data · no external service is connected",
+      "navLinks": 12
+    },
+    {
+      "label": "1440x900-reconciliation",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "horizontalOverflow": 0,
+      "heading": {
+        "width": 680,
+        "height": 36,
+        "top": 116
+      },
+      "panel": null,
+      "splitRatio": 0.574,
+      "controls": [],
+      "clipped": [],
+      "note": null,
+      "navLinks": 19
+    },
+    {
+      "label": "1440x900-documents",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "horizontalOverflow": 0,
+      "heading": {
+        "width": 561,
+        "height": 36,
+        "top": 116
+      },
+      "panel": {
+        "width": 480,
+        "height": 358,
+        "top": 241
+      },
+      "splitRatio": 0.426,
+      "controls": [
+        {
+          "label": "Simulate upload",
+          "height": 36
+        },
+        {
+          "label": "",
+          "height": 38
+        },
+        {
+          "label": "Preview",
+          "height": 36
+        },
+        {
+          "label": "Rename",
+          "height": 36
+        },
+        {
+          "label": "Move",
+          "height": 36
+        },
+        {
+          "label": "Archive",
+          "height": 36
+        },
+        {
+          "label": "Download",
+          "height": 36
+        },
+        {
+          "label": "Preview",
+          "height": 36
+        },
+        {
+          "label": "Rename",
+          "height": 36
+        },
+        {
+          "label": "Move",
+          "height": 36
+        },
+        {
+          "label": "Archive",
+          "height": 36
+        },
+        {
+          "label": "Download",
+          "height": 36
+        },
+        {
+          "label": "Preview",
+          "height": 36
+        },
+        {
+          "label": "Rename",
+          "height": 36
+        },
+        {
+          "label": "Move",
+          "height": 36
+        },
+        {
+          "label": "Archive",
+          "height": 36
+        },
+        {
+          "label": "Download",
+          "height": 36
+        }
+      ],
+      "clipped": [],
+      "note": "Simulated workspace · browser-local data · no external service is connected",
+      "navLinks": 10
+    },
+    {
+      "label": "1440x900-discuss",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "horizontalOverflow": 0,
+      "heading": {
+        "width": 507,
+        "height": 36,
+        "top": 116
+      },
+      "panel": {
+        "width": 480,
+        "height": 301,
+        "top": 241
+      },
+      "splitRatio": 0.426,
+      "controls": [
+        {
+          "label": "",
+          "height": 38
+        },
+        {
+          "label": "Add mock message",
+          "height": 36
+        },
+        {
+          "label": "Attach metadata",
+          "height": 36
+        },
+        {
+          "label": "Clear",
+          "height": 36
+        }
+      ],
+      "clipped": [],
+      "note": "Simulated workspace · browser-local data · no external service is connected",
+      "navLinks": 10
+    },
+    {
+      "label": "1440x900-planning",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "horizontalOverflow": 0,
+      "heading": {
+        "width": 643,
+        "height": 36,
+        "top": 116
+      },
+      "panel": {
+        "width": 480,
+        "height": 586,
+        "top": 241
+      },
+      "splitRatio": 0.426,
+      "controls": [
+        {
+          "label": "Clear",
+          "height": 36
+        },
+        {
+          "label": "",
+          "height": 38
+        },
+        {
+          "label": "Demo Workspace User",
+          "height": 38
+        },
+        {
+          "label": "",
+          "height": 38
+        },
+        {
+          "label": "",
+          "height": 38
+        },
+        {
+          "label": "Activity",
+          "height": 38
+        },
+        {
+          "label": "Add mock event",
+          "height": 36
+        },
+        {
+          "label": "Previous",
+          "height": 36
+        },
+        {
+          "label": "",
+          "height": 38
+        },
+        {
+          "label": "Next",
+          "height": 36
+        }
+      ],
+      "clipped": [],
+      "note": "Simulated workspace · browser-local data · no external service is connected",
+      "navLinks": 12
+    },
+    {
+      "label": "1440x900-import",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "horizontalOverflow": 0,
+      "heading": {
+        "width": 602,
+        "height": 36,
+        "top": 116
+      },
+      "panel": {
+        "width": 1152,
+        "height": 165,
+        "top": 241
+      },
+      "splitRatio": null,
+      "controls": [
+        {
+          "label": "Contact",
+          "height": 38
+        },
+        {
+          "label": "Next: file",
+          "height": 36
+        }
+      ],
+      "clipped": [],
+      "note": "Simulated workspace · browser-local data · no external service is connected",
+      "navLinks": 12
+    },
+    {
+      "label": "1440x900-export",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "horizontalOverflow": 0,
+      "heading": {
+        "width": 680,
+        "height": 36,
+        "top": 116
+      },
+      "panel": {
+        "width": 480,
+        "height": 614,
+        "top": 261
+      },
+      "splitRatio": 0.426,
+      "controls": [
+        {
+          "label": "Customer",
+          "height": 38
+        },
+        {
+          "label": "Select all fields",
+          "height": 36
+        },
+        {
+          "label": "",
+          "height": 38
+        },
+        {
+          "label": "Generate preview",
+          "height": 36
+        },
+        {
+          "label": "Download safe CSV",
+          "height": 36
+        }
+      ],
+      "clipped": [],
+      "note": "Simulated workspace · browser-local data · no external service is connected",
+      "navLinks": 12
+    },
+    {
+      "label": "1440x900-previews",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "horizontalOverflow": 0,
+      "heading": {
+        "width": 592,
+        "height": 36,
+        "top": 116
+      },
+      "panel": {
+        "width": 480,
+        "height": 406,
+        "top": 241
+      },
+      "splitRatio": 0.426,
+      "controls": [
+        {
+          "label": "Quotation",
+          "height": 38
+        },
+        {
+          "label": "SO-2026-101 — Mehran Trading Demo",
+          "height": 38
+        },
+        {
+          "label": "Print preview",
+          "height": 36
+        },
+        {
+          "label": "Download mock copy",
+          "height": 36
+        }
+      ],
+      "clipped": [],
+      "note": "Simulated workspace · browser-local data · no external service is connected",
+      "navLinks": 12
+    },
+    {
+      "label": "1440x900-customize",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "horizontalOverflow": 0,
+      "heading": {
+        "width": 559,
+        "height": 36,
+        "top": 98
+      },
+      "panel": null,
+      "splitRatio": null,
+      "controls": [],
+      "clipped": [],
+      "note": null,
+      "navLinks": 8
+    },
+    {
+      "label": "1440x900-unsupported-dispatch",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "horizontalOverflow": 0,
+      "heading": {
+        "width": 680,
+        "height": 36,
+        "top": 116
+      },
+      "panel": null,
+      "splitRatio": null,
+      "controls": [],
+      "clipped": [],
+      "note": null,
+      "navLinks": 10
+    },
+    {
+      "label": "1440x900-finance-reports",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "horizontalOverflow": 0,
+      "heading": {
+        "width": 632,
+        "height": 35,
+        "top": 113
+      },
+      "panel": null,
+      "splitRatio": null,
+      "controls": [],
+      "clipped": [],
+      "note": null,
+      "navLinks": 20
+    },
+    {
+      "label": "1920x1080-pos",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "horizontalOverflow": 0,
+      "heading": {
+        "width": 653,
+        "height": 36,
+        "top": 116
+      },
+      "panel": {
+        "width": 1044,
+        "height": 274,
+        "top": 241
+      },
+      "splitRatio": 0.649,
+      "controls": [
+        {
+          "label": "",
+          "height": 38
+        },
+        {
+          "label": "No open session",
+          "height": 38
+        },
+        {
+          "label": "Open session",
+          "height": 36
+        },
+        {
+          "label": "",
+          "height": 38
+        },
+        {
+          "label": "Walk-in customer",
+          "height": 38
+        },
+        {
+          "label": "Cash",
+          "height": 38
+        },
+        {
+          "label": "",
+          "height": 38
+        },
+        {
+          "label": "",
+          "height": 38
+        },
+        {
+          "label": "",
+          "height": 38
+        },
+        {
+          "label": "Checkout",
+          "height": 36
+        },
+        {
+          "label": "Hold order",
+          "height": 36
+        },
+        {
+          "label": "Clear cart",
+          "height": 36
+        },
+        {
+          "label": "Select order",
+          "height": 38
+        },
+        {
+          "label": "Select product",
+          "height": 38
+        },
+        {
+          "label": "",
+          "height": 38
+        },
+        {
+          "label": "Record simulated return",
+          "height": 36
+        }
+      ],
+      "clipped": [],
+      "note": "Simulated workspace · browser-local data · no external service is connected",
+      "navLinks": 12
+    },
+    {
+      "label": "1920x1080-barcode",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "horizontalOverflow": 0,
+      "heading": {
+        "width": 636,
+        "height": 36,
+        "top": 116
+      },
+      "panel": {
+        "width": 924,
+        "height": 515,
+        "top": 241
+      },
+      "splitRatio": 0.574,
+      "controls": [
+        {
+          "label": "Incoming goods",
+          "height": 38
+        },
+        {
+          "label": "Karachi",
+          "height": 38
+        },
+        {
+          "label": "",
+          "height": 48
+        },
+        {
+          "label": "",
+          "height": 38
+        },
+        {
+          "label": "",
+          "height": 38
+        },
+        {
+          "label": "",
+          "height": 38
+        },
+        {
+          "label": "Capture simulated scan",
+          "height": 36
+        },
+        {
+          "label": "Undo last scan",
+          "height": 36
+        },
+        {
+          "label": "Complete operation",
+          "height": 36
+        }
+      ],
+      "clipped": [],
+      "note": "Simulated workspace · browser-local data · no external service is connected",
+      "navLinks": 12
+    },
+    {
+      "label": "1280x800-pos",
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "horizontalOverflow": 0,
+      "heading": {
+        "width": 653,
+        "height": 36,
+        "top": 116
+      },
+      "panel": {
+        "width": 628,
+        "height": 274,
+        "top": 241
+      },
+      "splitRatio": 0.649,
+      "controls": [
+        {
+          "label": "",
+          "height": 38
+        },
+        {
+          "label": "No open session",
+          "height": 38
+        },
+        {
+          "label": "Open session",
+          "height": 36
+        },
+        {
+          "label": "",
+          "height": 38
+        },
+        {
+          "label": "Walk-in customer",
+          "height": 41
+        },
+        {
+          "label": "Cash",
+          "height": 38
+        },
+        {
+          "label": "",
+          "height": 38
+        },
+        {
+          "label": "",
+          "height": 38
+        },
+        {
+          "label": "",
+          "height": 38
+        },
+        {
+          "label": "Checkout",
+          "height": 36
+        },
+        {
+          "label": "Hold order",
+          "height": 36
+        },
+        {
+          "label": "Clear cart",
+          "height": 36
+        },
+        {
+          "label": "Select order",
+          "height": 38
+        },
+        {
+          "label": "Select product",
+          "height": 38
+        },
+        {
+          "label": "",
+          "height": 38
+        },
+        {
+          "label": "Record simulated return",
+          "height": 36
+        }
+      ],
+      "clipped": [],
+      "note": "Simulated workspace · browser-local data · no external service is connected",
+      "navLinks": 12
+    },
+    {
+      "label": "1280x800-barcode",
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "horizontalOverflow": 0,
+      "heading": {
+        "width": 636,
+        "height": 36,
+        "top": 116
+      },
+      "panel": {
+        "width": 556,
+        "height": 550,
+        "top": 241
+      },
+      "splitRatio": 0.574,
+      "controls": [
+        {
+          "label": "Incoming goods",
+          "height": 38
+        },
+        {
+          "label": "Karachi",
+          "height": 38
+        },
+        {
+          "label": "",
+          "height": 48
+        },
+        {
+          "label": "",
+          "height": 38
+        },
+        {
+          "label": "",
+          "height": 38
+        },
+        {
+          "label": "",
+          "height": 38
+        },
+        {
+          "label": "Capture simulated scan",
+          "height": 36
+        },
+        {
+          "label": "Undo last scan",
+          "height": 36
+        },
+        {
+          "label": "Complete operation",
+          "height": 36
+        }
+      ],
+      "clipped": [],
+      "note": "Simulated workspace · browser-local data · no external service is connected",
+      "navLinks": 12
+    },
+    {
+      "label": "1024x768-pos",
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "horizontalOverflow": 0,
+      "heading": {
+        "width": 629,
+        "height": 36,
+        "top": 116
+      },
+      "panel": {
+        "width": 748,
+        "height": 274,
+        "top": 261
+      },
+      "splitRatio": 0.5,
+      "controls": [
+        {
+          "label": "",
+          "height": 38
+        },
+        {
+          "label": "No open session",
+          "height": 38
+        },
+        {
+          "label": "Open session",
+          "height": 36
+        },
+        {
+          "label": "",
+          "height": 38
+        },
+        {
+          "label": "Walk-in customer",
+          "height": 38
+        },
+        {
+          "label": "Cash",
+          "height": 38
+        },
+        {
+          "label": "",
+          "height": 38
+        },
+        {
+          "label": "",
+          "height": 38
+        },
+        {
+          "label": "",
+          "height": 38
+        },
+        {
+          "label": "Checkout",
+          "height": 36
+        },
+        {
+          "label": "Hold order",
+          "height": 36
+        },
+        {
+          "label": "Clear cart",
+          "height": 36
+        },
+        {
+          "label": "Select order",
+          "height": 38
+        },
+        {
+          "label": "Select product",
+          "height": 38
+        },
+        {
+          "label": "",
+          "height": 38
+        },
+        {
+          "label": "Record simulated return",
+          "height": 36
+        }
+      ],
+      "clipped": [],
+      "note": "Simulated workspace · browser-local data · no external service is connected",
+      "navLinks": 12
+    },
+    {
+      "label": "1024x768-barcode",
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "horizontalOverflow": 0,
+      "heading": {
+        "width": 573,
+        "height": 36,
+        "top": 116
+      },
+      "panel": {
+        "width": 748,
+        "height": 515,
+        "top": 261
+      },
+      "splitRatio": 0.5,
+      "controls": [
+        {
+          "label": "Incoming goods",
+          "height": 38
+        },
+        {
+          "label": "Karachi",
+          "height": 38
+        },
+        {
+          "label": "",
+          "height": 48
+        },
+        {
+          "label": "",
+          "height": 38
+        },
+        {
+          "label": "",
+          "height": 38
+        },
+        {
+          "label": "",
+          "height": 38
+        },
+        {
+          "label": "Capture simulated scan",
+          "height": 36
+        },
+        {
+          "label": "Undo last scan",
+          "height": 36
+        },
+        {
+          "label": "Complete operation",
+          "height": 36
+        }
+      ],
+      "clipped": [],
+      "note": "Simulated workspace · browser-local data · no external service is connected",
+      "navLinks": 12
+    },
+    {
+      "label": "768x1024-pos",
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "horizontalOverflow": 0,
+      "heading": {
+        "width": 601,
+        "height": 36,
+        "top": 107
+      },
+      "panel": {
+        "width": 720,
+        "height": 288,
+        "top": 252
+      },
+      "splitRatio": 0.5,
+      "controls": [
+        {
+          "label": "",
+          "height": 44
+        },
+        {
+          "label": "No open session",
+          "height": 44
+        },
+        {
+          "label": "Open session",
+          "height": 44
+        },
+        {
+          "label": "",
+          "height": 44
+        },
+        {
+          "label": "Walk-in customer",
+          "height": 44
+        },
+        {
+          "label": "Cash",
+          "height": 44
+        },
+        {
+          "label": "",
+          "height": 44
+        },
+        {
+          "label": "",
+          "height": 44
+        },
+        {
+          "label": "",
+          "height": 44
+        },
+        {
+          "label": "Checkout",
+          "height": 44
+        },
+        {
+          "label": "Hold order",
+          "height": 44
+        },
+        {
+          "label": "Clear cart",
+          "height": 44
+        },
+        {
+          "label": "Select order",
+          "height": 44
+        },
+        {
+          "label": "Select product",
+          "height": 44
+        },
+        {
+          "label": "",
+          "height": 44
+        },
+        {
+          "label": "Record simulated return",
+          "height": 44
+        }
+      ],
+      "clipped": [],
+      "note": "Simulated workspace · browser-local data · no external service is connected",
+      "navLinks": 12
+    },
+    {
+      "label": "768x1024-barcode",
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "horizontalOverflow": 0,
+      "heading": {
+        "width": 545,
+        "height": 36,
+        "top": 107
+      },
+      "panel": {
+        "width": 720,
+        "height": 535,
+        "top": 252
+      },
+      "splitRatio": 0.5,
+      "controls": [
+        {
+          "label": "Incoming goods",
+          "height": 44
+        },
+        {
+          "label": "Karachi",
+          "height": 44
+        },
+        {
+          "label": "",
+          "height": 48
+        },
+        {
+          "label": "",
+          "height": 44
+        },
+        {
+          "label": "",
+          "height": 44
+        },
+        {
+          "label": "",
+          "height": 44
+        },
+        {
+          "label": "Capture simulated scan",
+          "height": 44
+        },
+        {
+          "label": "Undo last scan",
+          "height": 44
+        },
+        {
+          "label": "Complete operation",
+          "height": 44
+        }
+      ],
+      "clipped": [],
+      "note": "Simulated workspace · browser-local data · no external service is connected",
+      "navLinks": 12
+    },
+    {
+      "label": "390x844-pos",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "horizontalOverflow": 0,
+      "heading": {
+        "width": 358,
+        "height": 32,
+        "top": 103
+      },
+      "panel": {
+        "width": 358,
+        "height": 398,
+        "top": 283
+      },
+      "splitRatio": 0.5,
+      "controls": [
+        {
+          "label": "",
+          "height": 44
+        },
+        {
+          "label": "No open session",
+          "height": 44
+        },
+        {
+          "label": "Open session",
+          "height": 44
+        },
+        {
+          "label": "",
+          "height": 44
+        },
+        {
+          "label": "Walk-in customer",
+          "height": 44
+        },
+        {
+          "label": "Cash",
+          "height": 44
+        },
+        {
+          "label": "",
+          "height": 44
+        },
+        {
+          "label": "",
+          "height": 44
+        },
+        {
+          "label": "",
+          "height": 44
+        },
+        {
+          "label": "Checkout",
+          "height": 44
+        },
+        {
+          "label": "Hold order",
+          "height": 44
+        },
+        {
+          "label": "Clear cart",
+          "height": 44
+        },
+        {
+          "label": "Select order",
+          "height": 44
+        },
+        {
+          "label": "Select product",
+          "height": 44
+        },
+        {
+          "label": "",
+          "height": 44
+        },
+        {
+          "label": "Record simulated return",
+          "height": 44
+        }
+      ],
+      "clipped": [],
+      "note": "Simulated workspace · browser-local data · no external service is connected",
+      "navLinks": 12
+    },
+    {
+      "label": "390x844-barcode",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "horizontalOverflow": 0,
+      "heading": {
+        "width": 358,
+        "height": 32,
+        "top": 103
+      },
+      "panel": {
+        "width": 358,
+        "height": 881,
+        "top": 283
+      },
+      "splitRatio": 0.5,
+      "controls": [
+        {
+          "label": "Incoming goods",
+          "height": 44
+        },
+        {
+          "label": "Karachi",
+          "height": 44
+        },
+        {
+          "label": "",
+          "height": 48
+        },
+        {
+          "label": "",
+          "height": 44
+        },
+        {
+          "label": "",
+          "height": 44
+        },
+        {
+          "label": "",
+          "height": 44
+        },
+        {
+          "label": "Capture simulated scan",
+          "height": 44
+        },
+        {
+          "label": "Undo last scan",
+          "height": 44
+        },
+        {
+          "label": "Complete operation",
+          "height": 44
+        }
+      ],
+      "clipped": [],
+      "note": "Simulated workspace · browser-local data · no external service is connected",
+      "navLinks": 12
+    },
+    {
+      "label": "320x640-pos",
+      "viewport": {
+        "width": 320,
+        "height": 640
+      },
+      "horizontalOverflow": 0,
+      "heading": {
+        "width": 288,
+        "height": 32,
+        "top": 103
+      },
+      "panel": {
+        "width": 288,
+        "height": 416,
+        "top": 303
+      },
+      "splitRatio": 0.5,
+      "controls": [
+        {
+          "label": "",
+          "height": 44
+        },
+        {
+          "label": "No open session",
+          "height": 44
+        },
+        {
+          "label": "Open session",
+          "height": 44
+        },
+        {
+          "label": "",
+          "height": 44
+        },
+        {
+          "label": "Walk-in customer",
+          "height": 44
+        },
+        {
+          "label": "Cash",
+          "height": 44
+        },
+        {
+          "label": "",
+          "height": 44
+        },
+        {
+          "label": "",
+          "height": 44
+        },
+        {
+          "label": "",
+          "height": 44
+        },
+        {
+          "label": "Checkout",
+          "height": 44
+        },
+        {
+          "label": "Hold order",
+          "height": 44
+        },
+        {
+          "label": "Clear cart",
+          "height": 44
+        },
+        {
+          "label": "Select order",
+          "height": 44
+        },
+        {
+          "label": "Select product",
+          "height": 44
+        },
+        {
+          "label": "",
+          "height": 44
+        },
+        {
+          "label": "Record simulated return",
+          "height": 44
+        }
+      ],
+      "clipped": [],
+      "note": "Simulated workspace · browser-local data · no external service is connected",
+      "navLinks": 12
+    },
+    {
+      "label": "320x640-barcode",
+      "viewport": {
+        "width": 320,
+        "height": 640
+      },
+      "horizontalOverflow": 0,
+      "heading": {
+        "width": 288,
+        "height": 32,
+        "top": -245
+      },
+      "panel": {
+        "width": 288,
+        "height": 968,
+        "top": -45
+      },
+      "splitRatio": 0.5,
+      "controls": [
+        {
+          "label": "Incoming goods",
+          "height": 44
+        },
+        {
+          "label": "Karachi",
+          "height": 44
+        },
+        {
+          "label": "",
+          "height": 48
+        },
+        {
+          "label": "",
+          "height": 44
+        },
+        {
+          "label": "",
+          "height": 44
+        },
+        {
+          "label": "",
+          "height": 44
+        },
+        {
+          "label": "Capture simulated scan",
+          "height": 44
+        },
+        {
+          "label": "Undo last scan",
+          "height": 44
+        },
+        {
+          "label": "Complete operation",
+          "height": 44
+        }
+      ],
+      "clipped": [],
+      "note": "Simulated workspace · browser-local data · no external service is connected",
+      "navLinks": 12
+    }
+  ],
+  "issues": []
+}

@@ -1,10 +1,12 @@
 import { useState } from "react";
 import { useMutation, useQuery } from "@tanstack/react-query";
-import { Badge, Button, EmptyState, SelectField, Surface, TextInput } from "../../components/ui/Primitives";
+import { Badge, Button, EmptyState, SelectField, TextInput } from "../../components/ui/Primitives";
+import { ActionBar, ContentPanel, FormGroup, RecordList, RecordRow, SplitPane } from "../../components/ui/Layout";
 import type { BarcodeOperationKind } from "../domain";
 import { resolveBarcode } from "../operations";
-import { SpecializedPageFrame, useSpecializedContext } from "../SpecializedContext";
+import { useSpecializedContext } from "../SpecializedContext";
 import type { SpecializedPageProps } from "../contracts";
+import { CatalogGrid, SpecializedWorkspace } from "../components/Workspace";
 
 const operations = [
   { value: "incoming", label: "Incoming goods" },
@@ -34,6 +36,10 @@ export function BarcodeWorkspacePage({ definition }: SpecializedPageProps) {
     void snapshot.refetch();
   }
 
+  function focusScanInput() {
+    document.getElementById("barcode-sku")?.focus();
+  }
+
   const capture = useMutation({ mutationFn: () => {
     setError("");
     if (!product) { setError("Unknown barcode. No mock product matched this code."); return Promise.reject(new Error("Unknown barcode.")); }
@@ -41,69 +47,102 @@ export function BarcodeWorkspacePage({ definition }: SpecializedPageProps) {
       companyId, barcode, productId: product.id, productName: product.name,
       quantity: Number(quantity), operation, location,
       batch: batch.trim() || undefined, serial: serial.trim() || undefined,
-    }).then((scan) => { showToast("Scan captured", `${scan.productName} · ${scan.operation} · simulated only`); setBarcode(""); setQuantity("1"); setBatch(""); setSerial(""); invalidate(); return scan; })
+    }).then((scan) => { showToast("Scan captured", `${scan.productName} · ${scan.operation} · simulated only`); setBarcode(""); setQuantity("1"); setBatch(""); setSerial(""); invalidate(); focusScanInput(); return scan; })
       .catch((caught: unknown) => { setError(caught instanceof Error ? caught.message : "The scan could not be captured."); throw caught; });
   } });
   const undo = useMutation({ mutationFn: () => providers.specializedWorkspace.undoLastScan(companyId, operation).then(invalidate).catch((caught: unknown) => setError(caught instanceof Error ? caught.message : "Undo failed.")) });
   const complete = useMutation({ mutationFn: () => providers.specializedWorkspace.completeScanOperation(companyId, operation).then((count) => { showToast("Operation completed", `${count} simulated scan${count === 1 ? "" : "s"} captured`); invalidate(); return count; }).catch((caught: unknown) => setError(caught instanceof Error ? caught.message : "Completion failed.")) });
 
   return (
-    <SpecializedPageFrame definition={definition} actions={<Badge tone="warning">Keyboard wedge simulation</Badge>}>
-      <div className="specialized-grid">
-        <Surface>
-          <h2 className="specialized-section-title">Capture scan</h2>
-          <p className="specialized-subtle">Enter a SKU or product name as if a keyboard-wedge scanner sent it. No camera or scanner device is accessed.</p>
-          <div className="specialized-field-list">
-            <SelectField label="Operation" value={operation} onValueChange={(value) => { setOperation(value as BarcodeOperationKind); setError(""); }} options={operations} />
-            <TextInput className="specialized-scan-input" label="Barcode / SKU" value={barcode} onChange={(event) => setBarcode(event.target.value)} placeholder="FAB-COT-040" />
-            <TextInput label="Quantity" type="number" min="1" value={quantity} onChange={(event) => setQuantity(event.target.value)} />
-            <SelectField label="Location" value={location} onValueChange={setLocation} options={locations.map((item) => ({ value: item, label: item }))} />
-            <TextInput label="Batch (optional)" value={batch} onChange={(event) => setBatch(event.target.value)} />
-            <TextInput label="Serial (optional)" value={serial} onChange={(event) => setSerial(event.target.value)} />
-          </div>
-          <div className="specialized-toolbar">
-            <div>
-              <strong>{product ? product.name : "Awaiting a valid code"}</strong>
-              {product && <p className="specialized-subtle">{product.sku} · {product.stock} units in stock · PKR {product.price.toLocaleString("en-PK")}</p>}
-            </div>
-            <Badge tone={product ? "success" : "warning"}>{product ? "Product matched" : "Unmatched"}</Badge>
-          </div>
-          {error && <p className="specialized-error" role="alert">{error}</p>}
-          <div className="specialized-actions">
-            <Button loading={capture.isPending} onClick={() => capture.mutate()}>Capture simulated scan</Button>
-            <Button variant="secondary" disabled={!scans.length} loading={undo.isPending} onClick={() => undo.mutate()}>Undo last scan</Button>
-            <Button variant="secondary" disabled={!scans.length} loading={complete.isPending} onClick={() => complete.mutate()}>Complete operation</Button>
-          </div>
-        </Surface>
+    <SpecializedWorkspace
+      definition={definition}
+      description="Fast manual or keyboard-wedge capture for simulated receipts, transfers, deliveries and counts."
+      meta={<Badge tone="warning">Keyboard-wedge simulation</Badge>}
+    >
+      <SplitPane
+        label="Barcode workspace"
+        primary={
+          <ContentPanel
+            title="Capture scan"
+            description="Type or send a SKU, then press Enter. No camera or scanner hardware is accessed."
+            actions={<Badge tone={product ? "success" : "neutral"}>{product ? "Product matched" : "Awaiting code"}</Badge>}
+            footer={
+              <ActionBar>
+                <Button loading={capture.isPending} onClick={() => capture.mutate()}>Capture simulated scan</Button>
+                <Button variant="secondary" disabled={!scans.length} loading={undo.isPending} onClick={() => undo.mutate()}>Undo last scan</Button>
+                <Button variant="secondary" disabled={!scans.length} loading={complete.isPending} onClick={() => complete.mutate()}>Complete operation</Button>
+              </ActionBar>
+            }
+          >
+            <FormGroup columns={2}>
+              <SelectField label="Operation" value={operation} onValueChange={(value) => { setOperation(value as BarcodeOperationKind); setError(""); }} options={operations} />
+              <SelectField label="Location" value={location} onValueChange={setLocation} options={locations.map((item) => ({ value: item, label: item }))} />
+              <TextInput
+                id="barcode-sku"
+                className="specialized-scan-input"
+                label="Barcode / SKU"
+                value={barcode}
+                autoFocus
+                onChange={(event) => setBarcode(event.target.value)}
+                onKeyDown={(event) => {
+                  if (event.key !== "Enter") return;
+                  event.preventDefault();
+                  if (product) capture.mutate();
+                }}
+                placeholder="FAB-COT-040"
+                hint="Press Enter to capture, like a keyboard-wedge scanner."
+              />
+              <TextInput label="Quantity" type="number" min="1" value={quantity} onChange={(event) => setQuantity(event.target.value)} />
+              <TextInput label="Batch (optional)" value={batch} onChange={(event) => setBatch(event.target.value)} />
+              <TextInput label="Serial (optional)" value={serial} onChange={(event) => setSerial(event.target.value)} />
+            </FormGroup>
 
-        <div className="specialized-stack">
-          <Surface>
-            <h2 className="specialized-section-title">Captured scans · {operation}</h2>
-            {scans.length ? (
-              <div className="specialized-conversation-list">
-                {scans.map((scan) => (
-                  <div className="specialized-conversation" key={scan.id}>
-                    <strong>{scan.productName}</strong>
-                    <span className="specialized-subtle">{scan.barcode} · ×{scan.quantity}</span>
-                    <span className="specialized-subtle">{scan.location}{scan.batch ? ` · Batch ${scan.batch}` : ""}{scan.serial ? ` · Serial ${scan.serial}` : ""}</span>
-                  </div>
-                ))}
-              </div>
-            ) : <EmptyState title="No scans captured" description="Scans are stored only in this browser for the demonstration." />}
-          </Surface>
-          <Surface>
-            <h2 className="specialized-section-title">Scan-ready products</h2>
-            <div className="specialized-product-list">
-              {(products.data ?? []).map((item) => (
-                <button type="button" className="specialized-product" key={item.id} onClick={() => setBarcode(item.sku)}>
-                  <span className="specialized-cell-stack"><strong>{item.name}</strong><small>{item.sku}</small></span>
-                  <span className="specialized-cell-stack"><small>Click to fill</small><small>{item.stock} in stock</small></span>
-                </button>
-              ))}
+            <div className="specialized-cell-stack" aria-live="polite">
+              <strong>{product ? product.name : "Awaiting a valid code"}</strong>
+              <small>{product ? `${product.sku} · ${product.stock} units in stock · PKR ${product.price.toLocaleString("en-PK")}` : "Manual entry and keyboard-wedge input behave the same."}</small>
             </div>
-          </Surface>
-        </div>
-      </div>
-    </SpecializedPageFrame>
+            {error && <p className="specialized-error" role="alert">{error}</p>}
+          </ContentPanel>
+        }
+        secondary={
+          <div className="specialized-stack">
+            <ContentPanel
+              title={`Captured scans · ${operation}`}
+              description="Scan history is stored only in this browser."
+              actions={<Badge tone="neutral">{scans.length}</Badge>}
+            >
+              {scans.length ? (
+                <RecordList label={`Captured scans for ${operation}`}>
+                  {scans.map((scan) => (
+                    <RecordRow
+                      key={scan.id}
+                      title={scan.productName}
+                      subtitle={`${scan.barcode} · ×${scan.quantity}`}
+                      meta={`${scan.location}${scan.batch ? ` · Batch ${scan.batch}` : ""}${scan.serial ? ` · Serial ${scan.serial}` : ""}`}
+                    />
+                  ))}
+                </RecordList>
+              ) : <EmptyState title="No scans captured" description="Use the scan field or select a scan-ready product." />}
+            </ContentPanel>
+
+            <ContentPanel
+              title="Scan-ready products"
+              description="Select a mock SKU to fill the scan field."
+            >
+              <CatalogGrid
+                label="Scan-ready products"
+                onSelect={setBarcode}
+                items={(products.data ?? []).map((item) => ({
+                  id: item.id,
+                  title: item.name,
+                  subtitle: item.sku,
+                  meta: `${item.stock} in stock`,
+                }))}
+              />
+            </ContentPanel>
+          </div>
+        }
+      />
+    </SpecializedWorkspace>
   );
 }

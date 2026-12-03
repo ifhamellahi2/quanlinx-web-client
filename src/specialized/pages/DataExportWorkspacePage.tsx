@@ -1,11 +1,13 @@
 import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { ADMIN_ROLES } from "../../administration/contracts";
-import { Badge, Button, Checkbox, EmptyState, SelectField, Surface } from "../../components/ui/Primitives";
+import { Badge, Button, Checkbox, EmptyState, SelectField } from "../../components/ui/Primitives";
+import { ActionBar, ContentPanel, FormGroup, SplitPane } from "../../components/ui/Layout";
 import { useEngineProvider } from "../../engine/EngineProvider";
 import { sanitizeCsvCell, toSafeCsv } from "../csv";
-import { SpecializedPageFrame, useSpecializedContext } from "../SpecializedContext";
+import { useSpecializedContext } from "../SpecializedContext";
 import type { SpecializedPageProps } from "../contracts";
+import { SpecializedWorkspace } from "../components/Workspace";
 
 export function DataExportWorkspacePage({ definition }: SpecializedPageProps) {
   const { companyId, showToast } = useSpecializedContext(definition);
@@ -25,19 +27,17 @@ export function DataExportWorkspacePage({ definition }: SpecializedPageProps) {
     queryFn: () => engine.list(model, { page: 1, pageSize: 200, companyId, role: ADMIN_ROLES.admin }),
   });
 
+  const filteredRows = () => (records.data?.records ?? [])
+    .map((record) => selected.map((field) => record.values[field]))
+    .filter((row) => !filter || row.some((value) => String(value ?? "").toLowerCase().includes(filter.toLowerCase())));
+
   function buildPreview() {
-    const rows = (records.data?.records ?? [])
-      .map((record) => selected.map((field) => record.values[field]))
-      .filter((row) => !filter || row.some((value) => String(value ?? "").toLowerCase().includes(filter.toLowerCase())));
-    setPreview(rows.slice(0, 10).map((row) => row.map((value) => String(value ?? ""))));
-    return rows;
+    setPreview(filteredRows().slice(0, 10).map((row) => row.map((value) => String(value ?? ""))));
   }
 
   function download() {
-    const rows = (records.data?.records ?? [])
-      .map((record) => selected.map((field) => record.values[field]))
-      .filter((row) => !filter || row.some((value) => String(value ?? "").toLowerCase().includes(filter.toLowerCase())));
     if (!selected.length) { showToast("Select at least one field"); return; }
+    const rows = filteredRows();
     const csv = toSafeCsv(selected, rows);
     const url = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" }));
     const link = document.createElement("a");
@@ -49,30 +49,52 @@ export function DataExportWorkspacePage({ definition }: SpecializedPageProps) {
   }
 
   return (
-    <SpecializedPageFrame definition={definition} actions={<Badge tone="success">Formula-safe CSV</Badge>}>
-      <div className="specialized-grid">
-        <Surface>
-          <h2 className="specialized-section-title">Export setup</h2>
-          <SelectField label="Model" value={model} onValueChange={(value) => { setModel(value); setSelected([]); setPreview([]); }} options={(models.data ?? []).map((item) => ({ value: item.id, label: item.label }))} />
-          <h3 className="specialized-section-title">Fields</h3>
-          <div className="specialized-field-list">
-            {(fields.data ?? []).map((field) => (
-              <label className="specialized-field-row" key={field.name}>
-                <Checkbox
-                  label={field.label}
-                  checked={selected.includes(field.name)}
-                  onChange={(checked) => setSelected((current) => checked ? [...current, field.name] : current.filter((name) => name !== field.name))}
-                />
-              </label>
-            ))}
-          </div>
-          <Button variant="secondary" onClick={() => setSelected((fields.data ?? []).map((field) => field.name))}>Select all fields</Button>
-        </Surface>
-
-        <div className="specialized-stack">
-          <Surface>
-            <h2 className="specialized-section-title">Preview</h2>
-            <p className="specialized-subtle">Preview and download use the same formula-safe serializer. Values beginning with =, +, -, @ or whitespace are escaped.</p>
+    <SpecializedWorkspace
+      definition={definition}
+      description="Choose model fields, preview mock records and download a formula-safe CSV generated in the browser."
+      meta={<Badge tone="success">Formula-safe CSV</Badge>}
+    >
+      <SplitPane
+        label="Data export workspace"
+        side="start"
+        primary={
+          <ContentPanel
+            title="Export setup"
+            description="Selecting a model resets the field selection."
+            footer={
+              <ActionBar align="start">
+                <Button variant="secondary" onClick={() => setSelected((fields.data ?? []).map((field) => field.name))}>Select all fields</Button>
+              </ActionBar>
+            }
+          >
+            <FormGroup columns={1}>
+              <SelectField label="Model" value={model} onValueChange={(value) => { setModel(value); setSelected([]); setPreview([]); }} options={(models.data ?? []).map((item) => ({ value: item.id, label: item.label }))} />
+            </FormGroup>
+            <div className="specialized-field-list">
+              {(fields.data ?? []).map((field) => (
+                <label className="specialized-field-row" key={field.name}>
+                  <Checkbox
+                    label={field.label}
+                    checked={selected.includes(field.name)}
+                    onChange={(checked) => setSelected((current) => checked ? [...current, field.name] : current.filter((name) => name !== field.name))}
+                  />
+                </label>
+              ))}
+            </div>
+          </ContentPanel>
+        }
+        secondary={
+          <ContentPanel
+            title="Preview"
+            description="Preview and download use the same serializer. Values beginning with =, +, -, @ or whitespace are escaped."
+            actions={<Badge tone="neutral">{preview.length} preview rows</Badge>}
+            footer={
+              <ActionBar>
+                <Button variant="secondary" disabled={!selected.length} onClick={buildPreview}>Generate preview</Button>
+                <Button disabled={!selected.length} onClick={download}>Download safe CSV</Button>
+              </ActionBar>
+            }
+          >
             <div className="table-scroll">
               <table className="data-table">
                 <thead><tr>{selected.map((field) => <th key={field}>{field}</th>)}</tr></thead>
@@ -83,20 +105,16 @@ export function DataExportWorkspacePage({ definition }: SpecializedPageProps) {
                 </tbody>
               </table>
             </div>
-            <div className="specialized-actions">
-              <Button variant="secondary" disabled={!selected.length} onClick={buildPreview}>Generate preview</Button>
-              <Button disabled={!selected.length} onClick={download}>Download safe CSV</Button>
-            </div>
-          </Surface>
-          <Surface>
-            <h2 className="specialized-section-title">Filter preview</h2>
-            <div className="specialized-field-list">
-              <div className="field"><label className="field__label" htmlFor="specialized-export-filter">Contains</label><input id="specialized-export-filter" className="input" value={filter} onChange={(event) => setFilter(event.target.value)} placeholder="Filter mock records" /></div>
-            </div>
+            <FormGroup columns={1}>
+              <label className="field">
+                <span className="field__label">Contains</span>
+                <input className="input" value={filter} onChange={(event) => setFilter(event.target.value)} placeholder="Filter mock records" />
+              </label>
+            </FormGroup>
             {(records.data?.records ?? []).length ? <Badge tone="info">{(records.data?.records ?? []).length} company records available</Badge> : <EmptyState title="No records" description="This company has no records for the selected model." />}
-          </Surface>
-        </div>
-      </div>
-    </SpecializedPageFrame>
+          </ContentPanel>
+        }
+      />
+    </SpecializedWorkspace>
   );
 }

@@ -269,14 +269,16 @@ export function SplitPane({
   secondary,
   side = "end",
   label,
+  className = "",
 }: {
   primary: ReactNode;
   secondary: ReactNode;
   side?: "start" | "end";
   label?: string;
+  className?: string;
 }) {
   return (
-    <div className={`v2-split v2-split--secondary-${side}`} role="group" aria-label={label}>
+    <div className={`v2-split v2-split--secondary-${side} ${className}`.trim()} role="group" aria-label={label}>
       <div className="v2-split__primary">{primary}</div>
       <div className="v2-split__secondary">{secondary}</div>
     </div>

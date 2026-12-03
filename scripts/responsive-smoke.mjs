@@ -30,6 +30,14 @@ const checks = [
   ["/apps", /Application Center/i],
   ["/settings", /settings/i],
   ["/work/pos", /Point of Sale/i],
+  ["/work/barcode", /Barcode operations/i],
+  ["/work/manufacturing", /Manufacturing workstation/i],
+  ["/work/documents", /^Documents$/im],
+  ["/work/discuss", /Discuss/i],
+  ["/work/planning", /Planning/i],
+  ["/work/previews", /Document previews/i],
+  ["/work/import", /Data import/i],
+  ["/work/export", /Data export/i],
 ];
 
 const failures = [];
@@ -59,6 +67,12 @@ async function installSession(context) {
     localStorage.setItem("quanlinx.settings.v1", JSON.stringify({ version: 1, values: {
       "i:inventory:inventory.barcode.enabled": true,
       "c:company-1:manufacturing:manufacturing.workOrders.enabled": true,
+    } }));
+    localStorage.setItem("quanlinx.mock-applications.v1", JSON.stringify({ version: 1, companies: {
+      "company-1": {
+        documents: { state: "installed", installedVersion: "2.4.0", companyEnabled: true },
+        discuss: { state: "installed", installedVersion: "2.5.0", companyEnabled: true },
+      },
     } }));
   });
 }

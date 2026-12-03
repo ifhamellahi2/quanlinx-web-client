@@ -1,10 +1,20 @@
 import { useState } from "react";
 import { useMutation, useQuery } from "@tanstack/react-query";
-import { Badge, Button, Checkbox, EmptyState, SelectField, Surface, TextInput } from "../../components/ui/Primitives";
+import { Badge, Button, Checkbox, EmptyState, SelectField, TextInput } from "../../components/ui/Primitives";
+import {
+  ActionBar,
+  ContentPanel,
+  FinancialSummary,
+  FormGroup,
+  RecordList,
+  RecordRow,
+  SplitPane,
+} from "../../components/ui/Layout";
 import type { POSLine, POSOrder, POSPayment } from "../domain";
 import { calculatePOS, validatePOSCheckout } from "../operations";
-import { SpecializedPageFrame, useSpecializedContext } from "../SpecializedContext";
+import { useSpecializedContext } from "../SpecializedContext";
 import type { SpecializedPageProps } from "../contracts";
+import { CatalogGrid, SpecializedWorkspace } from "../components/Workspace";
 
 const paymentOptions = [
   { value: "cash", label: "Cash" },
@@ -12,6 +22,10 @@ const paymentOptions = [
   { value: "bank-transfer", label: "Bank transfer" },
   { value: "split", label: "Split tender" },
 ];
+
+function money(value: number) {
+  return `PKR ${value.toLocaleString("en-PK")}`;
+}
 
 export function PosWorkspacePage({ definition }: SpecializedPageProps) {
   const { providers, companyId, showToast, refresh } = useSpecializedContext(definition);
@@ -100,109 +114,156 @@ export function PosWorkspacePage({ definition }: SpecializedPageProps) {
   const returnOrder = completedOrders.find((order) => order.id === returnOrderId);
 
   return (
-    <SpecializedPageFrame definition={definition} actions={<Badge tone={activeSessions.length ? "success" : "warning"}>{activeSessions.length ? "Session open" : "No open session"}</Badge>}>
-      <div className="specialized-grid">
-        <div className="specialized-stack">
-          <Surface className="pos-session">
-            <div className="specialized-toolbar">
-              <div>
-                <h2 className="specialized-section-title">Register session</h2>
-                <p className="specialized-subtle">Sessions are mock records. No cash drawer or payment terminal is connected.</p>
-              </div>
-              {activeSessions.length ? (
-                <TextInput label="Closing cash (PKR)" type="number" min="0" value={closingCash} onChange={(event) => setClosingCash(event.target.value)} />
-              ) : (
-                <TextInput label="Opening cash (PKR)" type="number" min="0" value={openingCash} onChange={(event) => setOpeningCash(event.target.value)} />
-              )}
-            </div>
-            <div className="specialized-actions">
-              {activeSessions.length ? (
-                <Button variant="secondary" loading={closeSession.isPending} onClick={() => closeSession.mutate()}>Close session</Button>
-              ) : (
-                <Button loading={openSession.isPending} onClick={() => openSession.mutate()}>Open session</Button>
-              )}
-              <SelectField label="Active session" value={effectiveSessionId} onValueChange={setSessionId} options={activeSessions.map((session) => ({ value: session.id, label: `${session.registerName} · ${session.id.slice(-6)}` }))} placeholder="No open session" disabled={!activeSessions.length} />
-            </div>
-          </Surface>
+    <SpecializedWorkspace
+      definition={definition}
+      description="Retail register for browsing the mock catalog, building a cart and completing a simulated checkout."
+      meta={<Badge tone={activeSessions.length ? "success" : "warning"}>{activeSessions.length ? "Session open" : "No open session"}</Badge>}
+    >
+      <SplitPane
+        label="Point of sale workspace"
+        className="specialized-split--pos"
+        primary={
+          <div className="specialized-stack">
+            <ContentPanel
+              title="Register session"
+              description="Sessions are mock records. No cash drawer or payment terminal is connected."
+              actions={<Badge tone={activeSessions.length ? "success" : "neutral"}>{activeSessions.length ? "Open" : "Closed"}</Badge>}
+              footer={
+                <ActionBar>
+                  {activeSessions.length ? (
+                    <Button variant="secondary" loading={closeSession.isPending} onClick={() => closeSession.mutate()}>Close session</Button>
+                  ) : (
+                    <Button loading={openSession.isPending} onClick={() => openSession.mutate()}>Open session</Button>
+                  )}
+                </ActionBar>
+              }
+            >
+              <FormGroup columns={2}>
+                {activeSessions.length ? (
+                  <TextInput label="Closing cash (PKR)" type="number" min="0" value={closingCash} onChange={(event) => setClosingCash(event.target.value)} />
+                ) : (
+                  <TextInput label="Opening cash (PKR)" type="number" min="0" value={openingCash} onChange={(event) => setOpeningCash(event.target.value)} />
+                )}
+                <SelectField label="Active session" value={effectiveSessionId} onValueChange={setSessionId} options={activeSessions.map((session) => ({ value: session.id, label: `${session.registerName} · ${session.id.slice(-6)}` }))} placeholder="No open session" disabled={!activeSessions.length} />
+              </FormGroup>
+            </ContentPanel>
 
-          <Surface className="pos-products">
-            <h2 className="specialized-section-title">Products</h2>
-            <TextInput label="Search by name or SKU" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Cotton, GRN-WHT-020..." />
-            {products.isPending ? <p className="specialized-subtle">Loading mock products…</p> : products.data?.length ? (
-              <div className="specialized-product-list">
-                {products.data.map((product) => (
-                  <button type="button" className="specialized-product" key={product.id} onClick={() => addProduct(product.id)} disabled={!effectiveSessionId || product.stock <= 0}>
-                    <span className="specialized-cell-stack"><strong>{product.name}</strong><small>{product.sku} · {product.category}</small></span>
-                    <span className="specialized-cell-stack"><strong>PKR {product.price.toLocaleString("en-PK")}</strong><small>{product.stock} in stock</small></span>
-                  </button>
-                ))}
-              </div>
-            ) : <EmptyState title="No products found" description="Try a different name, SKU or category." />}
-          </Surface>
+            <ContentPanel
+              title="Products"
+              description="Select a product to add it to the current order."
+              actions={<Badge tone="neutral">{products.data?.length ?? 0} items</Badge>}
+            >
+              <TextInput label="Search by name or SKU" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Cotton, GRN-WHT-020..." />
+              {products.isPending ? <p className="v2-hint">Loading mock products…</p> : products.data?.length ? (
+                <CatalogGrid
+                  label="Products"
+                  onSelect={addProduct}
+                  items={products.data.map((product) => ({
+                    id: product.id,
+                    title: product.name,
+                    subtitle: `${product.sku} · ${product.category}`,
+                    value: money(product.price),
+                    meta: `${product.stock} in stock`,
+                    disabled: !effectiveSessionId || product.stock <= 0,
+                  }))}
+                />
+              ) : <EmptyState title="No products found" description="Try a different name, SKU or category." />}
+            </ContentPanel>
 
-          <Surface className="pos-held">
-            <h2 className="specialized-section-title">Held orders</h2>
-            {heldOrders.length ? heldOrders.map((order) => (
-              <div className="specialized-toolbar" key={order.id}>
-                <span><strong>{order.reference}</strong> · {order.customerName} · PKR {order.total.toLocaleString("en-PK")}</span>
-                <Button variant="secondary" loading={resumeOrder.isPending && heldId === order.id} onClick={() => resumeOrder.mutate(order)}>Resume</Button>
-              </div>
-            )) : <p className="specialized-subtle">No held orders. Use “Hold order” to park the current cart.</p>}
-          </Surface>
-        </div>
-
-        <div className="specialized-stack">
-          <Surface className="pos-order">
-            <h2 className="specialized-section-title">Current order</h2>
-            {cart.length ? (
-              <div className="table-scroll"><table className="specialized-cart">
-                <thead><tr><th>Product</th><th>Qty</th><th>Price</th><th>Disc.</th><th>Tax %</th></tr></thead>
-                <tbody>
-                  {cart.map((line) => (
-                    <tr key={line.productId}>
-                      <td>{line.name}</td>
-                      <td><TextInput label="Qty" type="number" min="1" value={line.quantity} onChange={(event) => updateLine(line.productId, { quantity: Number(event.target.value) })} /></td>
-                      <td>PKR {line.unitPrice.toLocaleString("en-PK")}</td>
-                      <td><TextInput label="Disc." type="number" min="0" value={line.discount} onChange={(event) => updateLine(line.productId, { discount: Number(event.target.value) })} /></td>
-                      <td><TextInput label="Tax %" type="number" min="0" value={line.taxRate} onChange={(event) => updateLine(line.productId, { taxRate: Number(event.target.value) })} /></td>
-                    </tr>
+            <ContentPanel
+              title="Held orders"
+              description="Parked mock carts can be resumed without losing their lines."
+              actions={<Badge tone="neutral">{heldOrders.length}</Badge>}
+            >
+              {heldOrders.length ? (
+                <RecordList label="Held orders">
+                  {heldOrders.map((order) => (
+                    <RecordRow
+                      key={order.id}
+                      title={order.reference}
+                      subtitle={order.customerName}
+                      meta={`${order.lines.length} line${order.lines.length === 1 ? "" : "s"}`}
+                      value={money(order.total)}
+                      action={<Button variant="secondary" loading={resumeOrder.isPending && heldId === order.id} onClick={() => resumeOrder.mutate(order)}>Resume</Button>}
+                    />
                   ))}
-                </tbody>
-              </table></div>
-            ) : <EmptyState title="Cart is empty" description="Select a product to begin a mock sale." />}
-            <div className="specialized-field-list">
-              <SelectField label="Customer" value={customerId} onValueChange={setCustomerId} options={(customers.data ?? []).map((customer) => ({ value: customer.id, label: customer.name }))} placeholder="Walk-in customer" />
-              <TextInput label="Order discount (PKR)" type="number" min="0" value={discount} onChange={(event) => setDiscount(event.target.value)} />
-              <TextInput label="Tax rate (%)" type="number" min="0" value={taxRate} onChange={(event) => setTaxRate(event.target.value)} />
-              <SelectField label="Payment method" value={paymentMethod} onValueChange={setPaymentMethod} options={paymentOptions} />
-              <TextInput label="Amount received (PKR)" type="number" min="0" value={received} onChange={(event) => setReceived(event.target.value)} />
-              <Checkbox label="Simulate payment terminal failure" checked={failure} onChange={setFailure} />
-            </div>
-            <div className="specialized-total">
-              <div><span>Subtotal</span><span>PKR {totals.subtotal.toLocaleString("en-PK")}</span></div>
-              <div><span>Tax</span><span>PKR {totals.tax.toLocaleString("en-PK")}</span></div>
-              <div><span>Total</span><strong>PKR {totals.total.toLocaleString("en-PK")}</strong></div>
-              <div><span>Change</span><span>PKR {totals.change.toLocaleString("en-PK")}</span></div>
-              {totals.shortfall > 0 && <div><span>Shortfall</span><span className="specialized-error">PKR {totals.shortfall.toLocaleString("en-PK")}</span></div>}
-            </div>
-            {error && <p className="specialized-error" role="alert">{error}</p>}
-            <div className="specialized-actions">
-              <Button loading={saveOrder.isPending} disabled={!effectiveSessionId} onClick={() => saveOrder.mutate(false)}>Checkout</Button>
-              <Button variant="secondary" disabled={!effectiveSessionId || !cart.length} onClick={() => saveOrder.mutate(true)}>Hold order</Button>
-              <Button variant="ghost" onClick={() => { setCart([]); setReceived(""); setDiscount("0"); setError(""); setHeldId(""); }}>Clear cart</Button>
-            </div>
-          </Surface>
+                </RecordList>
+              ) : <EmptyState title="No held orders" description="Use “Hold order” to park the current cart." />}
+            </ContentPanel>
+          </div>
+        }
+        secondary={
+          <div className="specialized-stack">
+            <ContentPanel
+              title="Current order"
+              description={effectiveSessionId ? "Amounts update as lines and payment values change." : "Open a register session to start a mock sale."}
+              actions={<Badge tone={cart.length ? "iris" : "neutral"}>{cart.length} line{cart.length === 1 ? "" : "s"}</Badge>}
+              footer={
+                <ActionBar>
+                  <Button loading={saveOrder.isPending} disabled={!effectiveSessionId} onClick={() => saveOrder.mutate(false)}>Checkout</Button>
+                  <Button variant="secondary" disabled={!effectiveSessionId || !cart.length} onClick={() => saveOrder.mutate(true)}>Hold order</Button>
+                  <Button variant="ghost" onClick={() => { setCart([]); setReceived(""); setDiscount("0"); setError(""); setHeldId(""); }}>Clear cart</Button>
+                </ActionBar>
+              }
+            >
+              {cart.length ? (
+                <div className="table-scroll">
+                  <table className="specialized-cart">
+                    <thead><tr><th>Product</th><th>Qty</th><th>Price</th><th>Disc.</th><th>Tax %</th></tr></thead>
+                    <tbody>
+                      {cart.map((line) => (
+                        <tr key={line.productId}>
+                          <td>{line.name}</td>
+                          <td><TextInput label="Qty" type="number" min="1" value={line.quantity} onChange={(event) => updateLine(line.productId, { quantity: Number(event.target.value) })} /></td>
+                          <td>{money(line.unitPrice)}</td>
+                          <td><TextInput label="Disc." type="number" min="0" value={line.discount} onChange={(event) => updateLine(line.productId, { discount: Number(event.target.value) })} /></td>
+                          <td><TextInput label="Tax %" type="number" min="0" value={line.taxRate} onChange={(event) => updateLine(line.productId, { taxRate: Number(event.target.value) })} /></td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              ) : <EmptyState title="Cart is empty" description="Select a product to begin a mock sale." />}
 
-          <Surface className="pos-returns">
-            <h2 className="specialized-section-title">Returns</h2>
-            <p className="specialized-subtle">Only completed mock orders can be returned. No inventory movement is posted.</p>
-            <SelectField label="Completed order" value={returnOrderId} onValueChange={(value) => { setReturnOrderId(value); setReturnProductId(""); }} options={completedOrders.map((order) => ({ value: order.id, label: `${order.reference} · ${order.customerName}` }))} placeholder="Select order" />
-            <SelectField label="Product" value={returnProductId} onValueChange={setReturnProductId} options={(returnOrder?.lines ?? []).map((line) => ({ value: line.productId, label: line.name }))} placeholder="Select product" disabled={!returnOrder} />
-            <TextInput label="Return quantity" type="number" min="1" value={returnQuantity} onChange={(event) => setReturnQuantity(event.target.value)} />
-            <Button variant="secondary" loading={createReturn.isPending} onClick={() => createReturn.mutate()}>Record simulated return</Button>
-          </Surface>
-        </div>
-      </div>
-    </SpecializedPageFrame>
+              <FormGroup columns={2}>
+                <SelectField label="Customer" value={customerId} onValueChange={setCustomerId} options={(customers.data ?? []).map((customer) => ({ value: customer.id, label: customer.name }))} placeholder="Walk-in customer" />
+                <SelectField label="Payment method" value={paymentMethod} onValueChange={setPaymentMethod} options={paymentOptions} />
+                <TextInput label="Order discount (PKR)" type="number" min="0" value={discount} onChange={(event) => setDiscount(event.target.value)} />
+                <TextInput label="Tax rate (%)" type="number" min="0" value={taxRate} onChange={(event) => setTaxRate(event.target.value)} />
+                <TextInput label="Amount received (PKR)" type="number" min="0" value={received} onChange={(event) => setReceived(event.target.value)} />
+                <Checkbox label="Simulate payment terminal failure" checked={failure} onChange={setFailure} />
+              </FormGroup>
+
+              <FinancialSummary
+                items={[
+                  { label: "Subtotal", value: money(totals.subtotal) },
+                  { label: "Tax", value: money(totals.tax) },
+                  { label: "Total", value: money(totals.total), emphasis: true },
+                  { label: "Change", value: money(totals.change) },
+                  ...(totals.shortfall > 0 ? [{ label: "Shortfall", value: money(totals.shortfall) }] : []),
+                ]}
+                footer="No payment is processed and no stock movement is posted."
+              />
+
+              {error && <p className="specialized-error" role="alert">{error}</p>}
+            </ContentPanel>
+
+            <ContentPanel
+              title="Returns"
+              description="Only completed mock orders can be returned. No inventory movement is posted."
+            >
+              <SelectField label="Completed order" value={returnOrderId} onValueChange={(value) => { setReturnOrderId(value); setReturnProductId(""); }} options={completedOrders.map((order) => ({ value: order.id, label: `${order.reference} · ${order.customerName}` }))} placeholder="Select order" />
+              <SelectField label="Product" value={returnProductId} onValueChange={setReturnProductId} options={(returnOrder?.lines ?? []).map((line) => ({ value: line.productId, label: line.name }))} placeholder="Select product" disabled={!returnOrder} />
+              <FormGroup columns={2}>
+                <TextInput label="Return quantity" type="number" min="1" value={returnQuantity} onChange={(event) => setReturnQuantity(event.target.value)} />
+              </FormGroup>
+              <ActionBar align="start">
+                <Button variant="secondary" loading={createReturn.isPending} onClick={() => createReturn.mutate()}>Record simulated return</Button>
+              </ActionBar>
+            </ContentPanel>
+          </div>
+        }
+      />
+    </SpecializedWorkspace>
   );
 }

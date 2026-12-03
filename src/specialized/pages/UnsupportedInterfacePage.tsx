@@ -8,6 +8,7 @@ import {
 } from "../../components/ui/Layout";
 import { Badge } from "../../components/ui/Primitives";
 import type { SpecializedPageProps } from "../contracts";
+import { specializedRegistry } from "../registry";
 import "../../spectrum/layout.css";
 
 /**
@@ -58,13 +59,24 @@ export function UnsupportedInterfacePage({ definition }: SpecializedPageProps) {
         </div>
       </ContentPanel>
 
-      <ContentPanel title="What still works" description="Standard views generated from the same metadata are unaffected.">
+      <ContentPanel
+        title="Renderer contract"
+        description="A specialized workspace needs a registered renderer for its layout type. Interface metadata is never rewritten to fit a renderer."
+      >
         <p className="v2-hint">
-          The service records for this application remain available through their generated list, form, board and
-          schedule views. Only this specialized workspace is unavailable.
+          This build registers the layout renderers below. A new interface can reuse any of them by declaring the same
+          layout type, or ship with its own registered renderer. Standard list, form, board, calendar, graph and pivot
+          views generated from the same metadata remain available while a specialized layout is pending.
+        </p>
+        <ActionBar align="start" label="Registered layout renderers">
+          {specializedRegistry.listLayouts().map((layout) => <Badge key={layout} tone="neutral">{layout}</Badge>)}
+        </ActionBar>
+        <p className="v2-hint">
+          Recognized but unrendered layout: <strong>{definition.layoutType}</strong>. Actions, data requirements and
+          device layouts stay preserved above so no capability is lost or invented.
         </p>
         <ActionBar>
-          <Link className="button button--secondary" to="/data/field.service.job">Open service jobs</Link>
+          <Link className="button button--secondary" to={`/apps/${definition.applicationId}/configure`}>Configure application</Link>
           <Link className="button button--ghost" to="/apps">Application Center</Link>
         </ActionBar>
       </ContentPanel>

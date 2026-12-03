@@ -1,5 +1,6 @@
 import { beforeEach, describe, expect, it } from "vitest";
-import { render, screen } from "@testing-library/react";
+import { render, screen, waitFor } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
 import { MemoryRouter, Route, Routes } from "react-router-dom";
 import { AppProviders, queryClient } from "../app/AppProviders";
 import { resetAdministrationState } from "../administration/state";
@@ -32,6 +33,17 @@ describe("specialized lazy routes", () => {
     expect(await screen.findAllByText(/Point of Sale/)).not.toHaveLength(0);
     expect(await screen.findByText(/Simulated workspace/)).toBeTruthy();
     expect(await screen.findByRole("button", { name: "Open session" })).toBeTruthy();
+  });
+
+  it("opens a mock POS session and builds a cart from the catalog", async () => {
+    const user = userEvent.setup();
+    renderRoute("/work/pos");
+    await user.click(await screen.findByRole("button", { name: "Open session" }));
+    const product = await screen.findByRole("button", { name: /Cotton fabric/ });
+    await waitFor(() => expect(product).toBeEnabled());
+    await user.click(product);
+    expect((await screen.findAllByText(/1 line/)).length).toBeGreaterThan(0);
+    expect(await screen.findByRole("button", { name: "Checkout" })).toBeEnabled();
   });
 
   it("shows a reason when a required feature is disabled", async () => {

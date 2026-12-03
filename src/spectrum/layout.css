@@ -64,8 +64,8 @@
 .v2-record-row__button:focus-visible { outline: 2px solid var(--v2-information); outline-offset: -2px; }
 .v2-record-row__copy { display: flex; min-width: 0; flex-direction: column; gap: 2px; }
 .v2-record-row__copy strong { overflow: hidden; font-size: 13px; font-weight: 600; line-height: 18px; text-overflow: ellipsis; white-space: nowrap; }
-.v2-record-row__copy span { color: var(--v2-secondary); font-size: 12px; line-height: 16px; }
-.v2-record-row__copy small { color: var(--v2-secondary); font-size: 11px; line-height: 16px; }
+.v2-record-row__copy span { color: var(--v2-secondary); font-size: 12px; line-height: 16px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.v2-record-row__copy small { display: block; min-width: 0; color: var(--v2-secondary); font-size: 11px; line-height: 16px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .v2-record-row__status,
 .v2-record-row__value,
 .v2-record-row__action { flex: 0 0 auto; }

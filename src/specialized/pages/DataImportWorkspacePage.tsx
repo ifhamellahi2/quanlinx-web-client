@@ -1,9 +1,11 @@
 import { useState } from "react";
 import { useMutation, useQuery } from "@tanstack/react-query";
-import { Badge, Button, EmptyState, SelectField, Surface } from "../../components/ui/Primitives";
+import { Badge, Button, EmptyState, SelectField } from "../../components/ui/Primitives";
+import { ActionBar, ContentPanel, FormGroup } from "../../components/ui/Layout";
 import { parseCsv, sanitizeCsvCell } from "../csv";
-import { SpecializedPageFrame, useSpecializedContext } from "../SpecializedContext";
+import { useSpecializedContext } from "../SpecializedContext";
 import type { SpecializedPageProps } from "../contracts";
+import { SpecializedWorkspace } from "../components/Workspace";
 
 const steps = ["Model", "File", "Mapping", "Validate", "Simulated import"];
 
@@ -38,100 +40,111 @@ export function DataImportWorkspacePage({ definition }: SpecializedPageProps) {
   } });
 
   return (
-    <SpecializedPageFrame definition={definition} actions={<Badge tone="warning">No records are created</Badge>}>
-      <Surface>
-        <div className="specialized-wizard">
-          {steps.map((label, index) => <div className={`specialized-wizard-step ${index === step ? "specialized-wizard-step--active" : ""}`} key={label}>{index + 1}. {label}</div>)}
+    <SpecializedWorkspace
+      definition={definition}
+      description="Safe CSV preview, field mapping, validation and a simulated import. No records are written."
+      meta={<Badge tone="warning">No records are created</Badge>}
+    >
+      <ContentPanel title="Import steps" description="The file is read in this browser; at most 500 rows are previewed.">
+        <div className="specialized-wizard" role="list" aria-label="Import steps">
+          {steps.map((label, index) => (
+            <div className={`specialized-wizard-step ${index === step ? "specialized-wizard-step--active" : ""}`} key={label} role="listitem" aria-current={index === step ? "step" : undefined}>
+              {index + 1}. {label}
+            </div>
+          ))}
         </div>
-      </Surface>
+      </ContentPanel>
       {error && <p className="specialized-error" role="alert">{error}</p>}
-      <div className="specialized-grid specialized-grid--single">
-        {step === 0 && (
-          <Surface>
-            <h2 className="specialized-section-title">Select a model</h2>
+
+      {step === 0 && (
+        <ContentPanel title="Select a model" description="Only metadata is used; records are never written.">
+          <FormGroup columns={1}>
             <SelectField label="Target model" value={model} onValueChange={(value) => { setModel(value); setParsed(null); setMapping({}); }} options={(models.data ?? []).map((item) => ({ value: item.name, label: item.label }))} />
-            <p className="specialized-subtle">{fields.data?.length ?? 0} fields are available for mapping. Only metadata is used; records are never written.</p>
-            <Button disabled={!model} onClick={() => setStep(1)}>Next: file</Button>
-          </Surface>
-        )}
-        {step === 1 && (
-          <Surface>
-            <h2 className="specialized-section-title">Choose a CSV file</h2>
-            <p className="specialized-subtle">The file is read in your browser. At most 500 rows are previewed and no upload occurs.</p>
-            <label className="button button--primary" htmlFor="specialized-import-file">Choose CSV file</label>
-            <input
-              id="specialized-import-file"
-              type="file"
-              accept=".csv,text/csv"
-              hidden
-              onChange={(event) => {
-                const file = event.target.files?.[0];
-                if (!file) return;
-                setFileName(file.name);
-                void file.text().then((text) => { setParsed(parseCsv(text)); setMapping({}); setError(""); setStep(2); });
-                event.target.value = "";
-              }}
-            />
-            {parsed && <Badge tone="info">{fileName} · {parsed.rows.length} rows</Badge>}
-            <Button variant="ghost" onClick={() => setStep(0)}>Back</Button>
-          </Surface>
-        )}
-        {step === 2 && parsed && (
-          <Surface>
-            <h2 className="specialized-section-title">Map columns</h2>
-            <div className="specialized-field-list">
-              {parsed.headers.map((header) => (
-                <SelectField
-                  key={header}
-                  label={`CSV column: ${header}`}
-                  value={mapping[header] ?? ""}
-                  onValueChange={(value) => setMapping((current) => ({ ...current, [header]: value }))}
-                  options={(fields.data ?? []).map((field) => ({ value: field.name, label: `${field.label}${field.required ? " *" : ""}` }))}
-                  placeholder="Do not import"
-                />
-              ))}
-            </div>
-            <div className="specialized-actions">
-              <Button variant="ghost" onClick={() => setStep(1)}>Back</Button>
-              <Button onClick={() => setStep(3)}>Next: validate</Button>
-            </div>
-          </Surface>
-        )}
-        {step === 3 && parsed && (
-          <Surface>
-            <h2 className="specialized-section-title">Validation preview</h2>
-            {parsed.errors.length ? parsed.errors.map((issue) => <p className="specialized-error" key={issue}>{issue}</p>) : <Badge tone="success">No structural CSV errors detected</Badge>}
-            <p className="specialized-subtle">Formula-like cell values are neutralized with an apostrophe in this preview to keep exports safe.</p>
-            <div className="table-scroll">
-              <table className="data-table">
-                <thead><tr>{parsed.headers.map((header) => <th key={header}>{mapping[header] || header}</th>)}</tr></thead>
-                <tbody>
-                  {parsed.rows.slice(0, 5).map((row, index) => (
-                    <tr key={index}>{row.map((value, cellIndex) => <td key={cellIndex}>{sanitizeCsvCell(value)}</td>)}</tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-            <div className="specialized-actions">
-              <Button variant="ghost" onClick={() => setStep(2)}>Back</Button>
-              <Button loading={record.isPending} onClick={() => record.mutate()}>Record simulated import</Button>
-            </div>
-          </Surface>
-        )}
-        {step === 4 && (
-          <Surface>
-            <h2 className="specialized-section-title">Import history</h2>
-            <EmptyState title="Simulated import recorded" description="No records were created and no file was uploaded." />
-            {(results.data ?? []).map((result) => (
-              <div className="specialized-conversation" key={result.id}>
-                <strong>{result.fileName} · {result.model}</strong>
-                <span className="specialized-subtle">{result.total} rows · {result.imported} would be imported · {result.errors} errors · {new Date(result.createdAt).toLocaleString("en-PK")}</span>
-              </div>
+          </FormGroup>
+          <p className="v2-hint">{fields.data?.length ?? 0} fields are available for mapping.</p>
+          <ActionBar align="start"><Button disabled={!model} onClick={() => setStep(1)}>Next: file</Button></ActionBar>
+        </ContentPanel>
+      )}
+
+      {step === 1 && (
+        <ContentPanel
+          title="Choose a CSV file"
+          description="The file is read in your browser. No upload occurs."
+          actions={<label className="button button--primary" htmlFor="specialized-import-file">Choose CSV file</label>}
+          footer={<ActionBar align="between"><Button variant="ghost" onClick={() => setStep(0)}>Back</Button>{parsed && <Badge tone="info">{fileName} · {parsed.rows.length} rows</Badge>}</ActionBar>}
+        >
+          <input
+            id="specialized-import-file"
+            type="file"
+            accept=".csv,text/csv"
+            hidden
+            onChange={(event) => {
+              const file = event.target.files?.[0];
+              if (!file) return;
+              setFileName(file.name);
+              void file.text().then((text) => { setParsed(parseCsv(text)); setMapping({}); setError(""); setStep(2); });
+              event.target.value = "";
+            }}
+          />
+        </ContentPanel>
+      )}
+
+      {step === 2 && parsed && (
+        <ContentPanel title="Map columns" description="Match CSV columns to model fields.">
+          <FormGroup columns={2}>
+            {parsed.headers.map((header) => (
+              <SelectField
+                key={header}
+                label={`CSV column: ${header}`}
+                value={mapping[header] ?? ""}
+                onValueChange={(value) => setMapping((current) => ({ ...current, [header]: value }))}
+                options={(fields.data ?? []).map((field) => ({ value: field.name, label: `${field.label}${field.required ? " *" : ""}` }))}
+                placeholder="Do not import"
+              />
             ))}
-            <Button variant="ghost" onClick={() => { setStep(0); setParsed(null); setMapping({}); setFileName(""); }}>Start another simulation</Button>
-          </Surface>
-        )}
-      </div>
-    </SpecializedPageFrame>
+          </FormGroup>
+          <ActionBar>
+            <Button variant="ghost" onClick={() => setStep(1)}>Back</Button>
+            <Button onClick={() => setStep(3)}>Next: validate</Button>
+          </ActionBar>
+        </ContentPanel>
+      )}
+
+      {step === 3 && parsed && (
+        <ContentPanel
+          title="Validation preview"
+          description="Formula-like cell values are neutralized with an apostrophe."
+          footer={<ActionBar><Button variant="ghost" onClick={() => setStep(2)}>Back</Button><Button loading={record.isPending} onClick={() => record.mutate()}>Record simulated import</Button></ActionBar>}
+        >
+          {parsed.errors.length ? parsed.errors.map((issue) => <p className="specialized-error" key={issue}>{issue}</p>) : <Badge tone="success">No structural CSV errors detected</Badge>}
+          <div className="table-scroll">
+            <table className="data-table">
+              <thead><tr>{parsed.headers.map((header) => <th key={header}>{mapping[header] || header}</th>)}</tr></thead>
+              <tbody>
+                {parsed.rows.slice(0, 5).map((row, index) => (
+                  <tr key={index}>{row.map((value, cellIndex) => <td key={cellIndex}>{sanitizeCsvCell(value)}</td>)}</tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </ContentPanel>
+      )}
+
+      {step === 4 && (
+        <ContentPanel
+          title="Import history"
+          description="Simulated imports are recorded for this browser only."
+          footer={<Button variant="ghost" onClick={() => { setStep(0); setParsed(null); setMapping({}); setFileName(""); }}>Start another simulation</Button>}
+        >
+          <EmptyState title="Simulated import recorded" description="No records were created and no file was uploaded." />
+          {(results.data ?? []).map((result) => (
+            <div className="specialized-conversation" key={result.id}>
+              <strong>{result.fileName} · {result.model}</strong>
+              <span className="specialized-cell-stack"><small>{result.total} rows · {result.imported} would be imported · {result.errors} errors · {new Date(result.createdAt).toLocaleString("en-PK")}</small></span>
+            </div>
+          ))}
+        </ContentPanel>
+      )}
+    </SpecializedWorkspace>
   );
 }

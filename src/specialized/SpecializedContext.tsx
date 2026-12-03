@@ -1,7 +1,5 @@
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import type { ReactNode } from "react";
 import { useProviders, useToast } from "../app/AppProviders";
-import { PageTitle } from "../layouts/AppShell";
 import type { SpecializedAvailability, SpecializedInterfaceDefinition } from "./contracts";
 
 export function useSpecializedContext(definition: SpecializedInterfaceDefinition) {
@@ -23,19 +21,4 @@ export function useSpecializedContext(definition: SpecializedInterfaceDefinition
   }
 
   return { providers, showToast, queryClient, companyId, userId, availability, isPending, refresh };
-}
-
-export function SpecializedPageFrame({ definition, description, actions, children }: {
-  definition: SpecializedInterfaceDefinition;
-  description?: string;
-  actions?: ReactNode;
-  children: ReactNode;
-}) {
-  return (
-    <div className="page specialized-page">
-      <PageTitle title={definition.label} description={description ?? definition.description} actions={actions} />
-      <p className="specialized-banner">Simulated workspace · browser-local data · no external service is connected</p>
-      {children}
-    </div>
-  );
 }

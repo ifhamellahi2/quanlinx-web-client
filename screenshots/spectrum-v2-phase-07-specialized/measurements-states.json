@@ -1,0 +1,129 @@
+{
+  "generatedAt": "2026-12-03T05:57:44.332Z",
+  "base": "http://127.0.0.1:4173",
+  "baseline": "68ab1b2 / spectrum-v2-phase-06-local",
+  "note": "Interaction-state captures. DOM measurements are evidence, not human visual approval.",
+  "audit": [
+    {
+      "label": "1440x900-pos-session-open",
+      "state": true,
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "horizontalOverflow": 0,
+      "clipped": []
+    },
+    {
+      "label": "1440x900-pos-cart",
+      "state": true,
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "horizontalOverflow": 0,
+      "clipped": []
+    },
+    {
+      "label": "1440x900-pos-held",
+      "state": true,
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "horizontalOverflow": 0,
+      "clipped": []
+    },
+    {
+      "label": "1440x900-pos-checkout-complete",
+      "state": true,
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "horizontalOverflow": 0,
+      "clipped": []
+    },
+    {
+      "label": "1440x900-pos-returns",
+      "state": true,
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "horizontalOverflow": 0,
+      "clipped": []
+    },
+    {
+      "label": "1440x900-barcode-scanned",
+      "state": true,
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "horizontalOverflow": 0,
+      "clipped": []
+    },
+    {
+      "label": "1440x900-manufacturing-progress",
+      "state": true,
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "horizontalOverflow": 0,
+      "clipped": []
+    },
+    {
+      "label": "1440x900-import-mapping",
+      "state": true,
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "horizontalOverflow": 0,
+      "clipped": []
+    },
+    {
+      "label": "1440x900-import-validation",
+      "state": true,
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "horizontalOverflow": 0,
+      "clipped": []
+    },
+    {
+      "label": "1440x900-export-preview",
+      "state": true,
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "horizontalOverflow": 0,
+      "clipped": []
+    },
+    {
+      "label": "1440x900-universal-sale-order-list",
+      "state": true,
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "horizontalOverflow": 0,
+      "clipped": []
+    },
+    {
+      "label": "390x844-universal-sale-order-list",
+      "state": true,
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "horizontalOverflow": 0,
+      "clipped": []
+    }
+  ],
+  "issues": []
+}
