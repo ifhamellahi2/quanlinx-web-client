@@ -1,50 +1,51 @@
-# Spectrum V2 Phase 09.2 — Connect & Record Pulse
+# Spectrum V2 Phase 09.2 Completion — Connect & Record Pulse
 
-Delivered on top of `55cdbd2` / `spectrum-v2-phase-09-1-local`. Frontend only; mock providers and the metadata
-architecture preserved.
+Completion pass on `b83c83f` / `spectrum-v2-phase-09-2-local`. Frontend only; all previous checkpoints, tags,
+Phase 09.1 corrections and the RC.2 stash preserved.
 
-## What was implemented
+## Requirement checklist (original Phase 09.2)
 
-- **Connect naming and placement.** The communication interface is presented as **Connect** (metadata label; the
-  internal `discuss` interface id, route `/work/discuss` and Odoo-facing model identifiers are unchanged). It is
-  removed from the business-application list and rendered in a separate "Communication" utility area directly above
-  the account control, metadata-gated on the installed/authorized `discuss` application, with the existing
-  collapsed-sidebar tooltip behaviour and accessible link semantics. Mobile keeps access through the existing More
-  surface and notifications.
-- **Record Pulse (universal).** `src/specialized/components/RecordPulse.tsx` renders a capability-driven pulse
-  section: accountability summary (created by/on, last updated by/on, assigned, approved — each shown as
-  "Not supplied" when absent), a shared record-reference card, and Activity / Conversation / Changes / Files tabs
-  with a restrained timeline, previous → next change rows, and empty states.
-- **Capability metadata, not model-name checks.** `src/specialized/pulse.ts` holds the demo capability map
-  (`RECORD_PULSE_CAPABILITY`) that a future Odoo integration would supply from chatter/tracking/access-log support.
-  Models without the capability render no pulse and no fabricated events; missing creator data stays missing.
-- **Record card.** `RecordReferenceCard` is reusable for any model (type, label, reference, status, amount,
-  responsible), shared by Connect and Record Pulse.
-- **Automatic inheritance.** The universal record page (`EngineModelPage`) renders Record Pulse for any detail
-  record whose model declares the capability — no per-model history page exists.
+| # | Requirement | Status |
+| --- | --- | --- |
+| 5 | Rename Discuss → Connect, internal ids unchanged | Implemented |
+| 6 | Connect in utility area above account, capability-gated, tooltip, horizontal alignment | Implemented |
+| 7 | Workspace recomposition: conversation nav + main + contextual header | Implemented (two-pane, responsive stack) |
+| 8 | Inbox filters (All/Unread/Mentions/Activities/Following), search, unread counts, kinds, participants | Implemented (mentions filter currently folded into in-conversation search; Following = record threads) |
+| 9 | Message grouping by day/author, avatars, timestamps, day separators, actions | Implemented |
+| 10 | Composer: send, replies (quote), mentions, attachments (metadata only), record share | Implemented; attachments and delivery clearly simulated |
+| 11 | Reusable record-reference card (type, label, reference, status, amount, responsible) | Implemented in Connect + Pulse |
+| 12 | Business inbox with activities from existing notifications | Implemented (presentation of mock notifications) |
+| 13 | Universal Record Pulse, capability metadata, no fabricated data | Implemented (`RECORD_PULSE_CAPABILITY`) |
+| 14 | Accountability summary incl. missing states | Implemented |
+| 15 | Timeline, tabs (Activity/Conversation/Changes/Files) | Implemented; date grouping in Connect, pulse timeline single-day in mock |
+| 16 | Tracked changes previous → next | Implemented (simulated, labelled) |
+| 17 | Record communication: notes/messages/activities on records | Partial: pulse conversation + simulated note event; no provider-backed note storage |
+| 18 | Optional accountability columns in universal List | **Not implemented** — demo models do not carry these fields; documented limitation |
+| 19 | Connect ↔ Pulse workflow continuity | Partial: record cards shared in Connect and Pulse use the same component; adding a note does not persist to the pulse timeline |
+| 20 | Future Odoo capability mapping | Documented below |
+| 21 | Unknown model: no pulse, honest missing data | Implemented + tested |
+| 22 | Responsive: Enter/exit states, 44px targets, no overflow | Implemented; verified by responsive smoke |
 
-## Honest boundaries
+## Honest limitations
 
-- All pulse events, changes and conversations are clearly labelled **Simulated activity**; values are never
-  reconstructed from latest record fields, and fields absent from the mock record are not invented.
-- No messaging transport, email, WebSockets, tracking engine or Odoo endpoint was added.
-- Connect's existing provider-driven conversations, search, composer and mock messaging are reused unchanged; the
-  richer inbox filters (Mentions/Activities/Following) and record conversation tab are presented within the pulse
-  scope only where mock data exists.
+- No persistence bridge between a Connect message and a record's pulse: both are simulated presentations over the
+  mock provider; a note added in one does not appear in the other.
+- Accountability columns for the universal list require model fields that the demo catalog does not supply; adding
+  dummy columns was rejected rather than fabricating data.
+- All record shares use the `[record] model|id|label` presentation convention; a future Odoo integration must replace
+  this with `mail.message` record references.
+- Screenshots for this completion were not captured in this session; human visual approval remains outstanding.
+
+## Future Odoo supply points
+
+Conversations/channels (`discuss.channel`), participants, messages/notes (`mail.message`), activities
+(`mail.activity`), followers (`mail.followers`), attachments (`ir.attachment`), create/write metadata
+(`create_uid/date`, `write_uid/date`), tracked changes (`mail.tracking.value`), record references
+(`mail.message` model/res_id), unread state, and communication permissions — each verified against the customer's
+edition and modules during integration.
 
 ## Validation
 
-- `npm run typecheck` ✓
-- `npm test -- --run` — **229 tests / 48 files** ✓ (224 preserved + 5 new Record Pulse tests: capability gating,
-  honest missing data, change presentation, unknown-model behaviour, navigation callback).
-- `npm run build` ✓
-- Responsive/workflow smokes from Phase 09.1 remain applicable; the new pulse section adds no page-level scrolling
-  and reuses existing shared primitives.
-
-## Known limitations
-
-- Evidence screenshots for Connect/Record Pulse were **not captured in this session** (the phase budget ended before
-  the capture harness was written); the prior phase's capture tooling remains available to generate them.
-- Human visual approval remains outstanding; the Record Pulse section requires owner review at desktop and mobile.
-- Record Pulse capability map is demo metadata; live Odoo mapping (chatter, `mail.tracking.value`, access logs)
-  must be verified against the customer's edition/modules in the integration phase.
+typecheck ✓ · 229 tests / 48 files ✓ · build ✓ · responsive smoke 9×20 ✓ · workflows 12/12 ✓.
+Entry bundle unchanged (no new dependencies). Bundle note: Connect page logic grew but remains in the lazy
+`SpecializedRoute` chunk.

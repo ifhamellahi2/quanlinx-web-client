@@ -611,3 +611,44 @@
   .record-pulse__changes li { grid-template-columns: minmax(0, 1fr); }
   .record-pulse__changes small { grid-column: 1; }
 }
+.connect-layout { display: grid; grid-template-columns: minmax(260px, 320px) minmax(0, 1fr); gap: var(--v2-space-6, 24px); align-items: start; }
+.connect-nav { min-width: 0; }
+.connect-filters { display: flex; flex-wrap: wrap; gap: 2px; padding: 8px 12px; border-bottom: 1px solid var(--v2-border, #e7e4de); }
+.connect-filters button { min-height: 32px; padding: 0 10px; border: 0; border-radius: 4px; color: var(--v2-secondary, #77766f); background: transparent; font-size: 12px; cursor: pointer; }
+.connect-filters button.is-active { color: var(--v2-text, #292923); background: var(--v2-canvas, #f5f3ef); font-weight: 600; }
+.connect-search { padding: 10px 12px 0; }
+.connect-inbox { display: flex; flex-direction: column; gap: 8px; margin: 0; padding: 12px; list-style: none; }
+.connect-inbox li { display: grid; gap: 2px; padding: 10px 12px; border: 1px solid var(--v2-border, #e7e4de); border-radius: 6px; }
+.connect-inbox small { color: var(--v2-secondary, #77766f); font-size: 12px; }
+.connect-empty { margin: 0; padding: 18px 14px; color: var(--v2-secondary, #77766f); font-size: 13px; }
+.connect-main { display: flex; min-width: 0; flex-direction: column; gap: 0; border: 1px solid var(--v2-border, #e7e4de); border-radius: var(--v2-radius-8, 8px); background: var(--v2-paper, #fffefa); }
+.connect-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; padding: 16px 18px; border-bottom: 1px solid var(--v2-border, #e7e4de); }
+.connect-kind { margin: 0; color: var(--v2-secondary, #77766f); font-size: 11px; font-weight: 650; letter-spacing: .06em; text-transform: uppercase; }
+.connect-head h2 { margin: 3px 0 0; font-family: "Space Grotesk Variable", "Space Grotesk", sans-serif; font-size: 19px; font-weight: 560; letter-spacing: -0.02em; }
+.connect-members { margin: 3px 0 0; color: var(--v2-secondary, #77766f); font-size: 12px; }
+.connect-messages { display: flex; min-height: 320px; max-height: 56vh; overflow-y: auto; flex-direction: column; gap: 4px; padding: 16px 18px; }
+.connect-day { margin: 10px 0 4px; color: var(--v2-secondary, #77766f); font-size: 11px; font-weight: 650; letter-spacing: .04em; text-align: center; text-transform: uppercase; }
+.connect-message { display: flex; max-width: 82%; gap: 10px; padding: 4px 0; }
+.connect-message.is-own { align-self: flex-end; flex-direction: row-reverse; text-align: right; }
+.connect-message__body { display: flex; min-width: 0; flex-direction: column; gap: 4px; padding: 8px 12px; border: 1px solid var(--v2-border, #e7e4de); border-radius: 8px; background: var(--v2-canvas, #f5f3ef); }
+.connect-message.is-own .connect-message__body { background: var(--v2-sky-tint, #e6edf6); }
+.connect-message.is-grouped { padding-top: 0; }
+.connect-message header { display: flex; align-items: baseline; gap: 8px; }
+.connect-message header strong { font-size: 13px; }
+.connect-message header small { color: var(--v2-secondary, #77766f); font-size: 11px; }
+.connect-message p { margin: 0; font-size: 13px; line-height: 19px; overflow-wrap: anywhere; white-space: pre-wrap; }
+.connect-message__actions { display: flex; gap: 10px; opacity: 0; transition: opacity .12s ease; }
+.connect-message:hover .connect-message__actions, .connect-message:focus-within .connect-message__actions { opacity: 1; }
+.connect-message__actions button, .connect-link { padding: 0; border: 0; color: var(--v2-information, #4c7097); background: transparent; font-size: 11px; cursor: pointer; }
+.connect-composer { display: flex; flex-direction: column; gap: 10px; padding: 14px 18px 16px; border-top: 1px solid var(--v2-border, #e7e4de); }
+.connect-composer__row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; align-items: end; }
+@media (max-width: 900px) {
+  .connect-layout { grid-template-columns: minmax(0, 1fr); }
+  .connect-messages { max-height: none; }
+  .connect-message { max-width: 100%; }
+  .connect-head { flex-direction: column; }
+}
+@media (max-width: 820px), (pointer: coarse) {
+  .connect-filters button, .connect-message__actions button, .connect-link { min-height: 44px; }
+  .connect-composer__row { grid-template-columns: minmax(0, 1fr); }
+}

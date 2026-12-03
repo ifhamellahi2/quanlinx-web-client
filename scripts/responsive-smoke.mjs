@@ -1,4 +1,4 @@
-import assert from "node:assert/strict";
+﻿import assert from "node:assert/strict";
 import { existsSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { chromium } from "playwright";
@@ -33,7 +33,7 @@ const checks = [
   ["/work/barcode", /Barcode operations/i],
   ["/work/manufacturing", /Manufacturing workstation/i],
   ["/work/documents", /^Documents$/im],
-  ["/work/discuss", /Discuss/i],
+  ["/work/discuss", /Connect/i],
   ["/work/planning", /Planning/i],
   ["/work/previews", /Document previews/i],
   ["/work/import", /Data import/i],
@@ -133,3 +133,4 @@ if (failures.length) {
 } else {
   console.log(`Responsive smoke passed: ${viewports.length} viewports, ${checks.length} checks each, no page/console/HTTP errors.`);
 }
+
