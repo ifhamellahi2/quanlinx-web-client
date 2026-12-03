@@ -1,7 +1,7 @@
 import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { MemoryRouter } from "react-router-dom";
-import { beforeEach, describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { AppProviders, queryClient } from "../app/AppProviders";
 import { WorkspaceProvider } from "../features/workspace/WorkspaceProvider";
 import { AuthSessionProvider } from "../features/auth/AuthSessionProvider";
@@ -133,5 +133,34 @@ describe("Connect visual polish regressions", () => {
     expect(screen.getByText(/Record · Invoice INV-2026-084/)).toBeInTheDocument();
     await user.click(screen.getByRole("button", { name: /^Send$/ }));
     expect(await screen.findByRole("article", { name: "Invoice INV-2026-084 reference" })).toBeInTheDocument();
+  });
+});
+
+describe("compact Connect navigation and drafts", () => {
+  const setWidth = (width: number) => Object.defineProperty(window, "innerWidth", { configurable: true, value: width });
+  afterEach(() => setWidth(1024));
+
+  it("switches from the conversation list to one focused conversation and back", async () => {
+    setWidth(390);
+    const user = userEvent.setup();
+    renderConnect();
+    const page = document.querySelector(".connect-page")!;
+    expect(page.className).not.toContain("connect-page--detail");
+    await user.click((await within(await screen.findByRole("complementary", { name: "Communication navigation" })).findAllByRole("button", { name: /Operations/ }))[0]);
+    expect(document.querySelector(".connect-page")!.className).toContain("connect-page--detail");
+    await user.click(screen.getByRole("button", { name: "Back to conversations" }));
+    expect(document.querySelector(".connect-page")!.className).not.toContain("connect-page--detail");
+  });
+
+  it("keeps an independent draft per conversation", async () => {
+    const user = userEvent.setup();
+    renderConnect();
+    const rail = await screen.findByRole("complementary", { name: "Communication navigation" });
+    await user.click((await within(rail).findAllByRole("button", { name: /Operations/ }))[0]);
+    await user.type(screen.getByRole("textbox", { name: "Message" }), "Operations draft");
+    await user.click((await within(rail).findAllByRole("button", { name: /Samira Hasan/ }))[0]);
+    await user.type(screen.getByRole("textbox", { name: "Message" }), "Direct draft");
+    await user.click((await within(rail).findAllByRole("button", { name: /Operations/ }))[0]);
+    expect(screen.getByRole("textbox", { name: "Message" })).toHaveValue("Operations draft");
   });
 });

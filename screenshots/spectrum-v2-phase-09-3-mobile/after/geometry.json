@@ -1,0 +1,729 @@
+{
+  "generatedAt": "2026-12-03T18:51:29.917Z",
+  "phase": "after",
+  "audit": [
+    {
+      "label": "desktop-dashboard",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "horizontalOverflow": 0,
+      "navLinks": [
+        "Home",
+        "Apps",
+        "Connect",
+        "You"
+      ],
+      "railVisible": null,
+      "composer": null,
+      "pulse": null,
+      "smallControls": [
+        {
+          "tag": "SELECT",
+          "label": "Dashboard period",
+          "height": 34
+        },
+        {
+          "tag": "A",
+          "label": "Finance overview",
+          "height": 34
+        },
+        {
+          "tag": "A",
+          "label": "New invoice",
+          "height": 34
+        },
+        {
+          "tag": "A",
+          "label": "Invoices",
+          "height": 32
+        },
+        {
+          "tag": "A",
+          "label": "View all",
+          "height": 32
+        }
+      ],
+      "clipped": []
+    },
+    {
+      "label": "desktop-universal-list",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "horizontalOverflow": 0,
+      "navLinks": [
+        "Home",
+        "Apps",
+        "Connect",
+        "You"
+      ],
+      "railVisible": null,
+      "composer": null,
+      "pulse": null,
+      "smallControls": [
+        {
+          "tag": "BUTTON",
+          "label": "List",
+          "height": 36
+        },
+        {
+          "tag": "BUTTON",
+          "label": "Form",
+          "height": 36
+        },
+        {
+          "tag": "BUTTON",
+          "label": "Kanban",
+          "height": 36
+        },
+        {
+          "tag": "BUTTON",
+          "label": "Revenue graph",
+          "height": 36
+        },
+        {
+          "tag": "BUTTON",
+          "label": "Sales pivot",
+          "height": 36
+        },
+        {
+          "tag": "SELECT",
+          "label": "Filter field",
+          "height": 36
+        }
+      ],
+      "clipped": []
+    },
+    {
+      "label": "desktop-finance",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "horizontalOverflow": 0,
+      "navLinks": [
+        "Home",
+        "Apps",
+        "Connect",
+        "You"
+      ],
+      "railVisible": null,
+      "composer": null,
+      "pulse": null,
+      "smallControls": [
+        {
+          "tag": "A",
+          "label": "New invoice",
+          "height": 34
+        },
+        {
+          "tag": "A",
+          "label": "Overview",
+          "height": 38
+        },
+        {
+          "tag": "A",
+          "label": "Customer invoices",
+          "height": 38
+        },
+        {
+          "tag": "A",
+          "label": "Vendor bills",
+          "height": 38
+        },
+        {
+          "tag": "A",
+          "label": "Payments",
+          "height": 38
+        },
+        {
+          "tag": "A",
+          "label": "Transactions",
+          "height": 38
+        }
+      ],
+      "clipped": []
+    },
+    {
+      "label": "desktop-pos",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "horizontalOverflow": 0,
+      "navLinks": [
+        "Home",
+        "Apps",
+        "Connect",
+        "You"
+      ],
+      "railVisible": null,
+      "composer": null,
+      "pulse": null,
+      "smallControls": [
+        {
+          "tag": "INPUT",
+          "label": "",
+          "height": 38
+        },
+        {
+          "tag": "BUTTON",
+          "label": "No open session",
+          "height": 38
+        },
+        {
+          "tag": "BUTTON",
+          "label": "Open session",
+          "height": 36
+        },
+        {
+          "tag": "INPUT",
+          "label": "",
+          "height": 38
+        },
+        {
+          "tag": "BUTTON",
+          "label": "Walk-in customer",
+          "height": 38
+        },
+        {
+          "tag": "BUTTON",
+          "label": "Cash",
+          "height": 38
+        }
+      ],
+      "clipped": []
+    },
+    {
+      "label": "desktop-connect",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "horizontalOverflow": 0,
+      "navLinks": [
+        "Home",
+        "Apps",
+        "Connect",
+        "You"
+      ],
+      "railVisible": true,
+      "composer": {
+        "width": 858,
+        "height": 199,
+        "top": 674,
+        "bottom": 873
+      },
+      "pulse": null,
+      "smallControls": [
+        {
+          "tag": "INPUT",
+          "label": "",
+          "height": 38
+        },
+        {
+          "tag": "BUTTON",
+          "label": "Business Inbox2",
+          "height": 38
+        },
+        {
+          "tag": "BUTTON",
+          "label": "Mentions1",
+          "height": 38
+        },
+        {
+          "tag": "BUTTON",
+          "label": "My activities3",
+          "height": 38
+        },
+        {
+          "tag": "BUTTON",
+          "label": "Following1",
+          "height": 38
+        },
+        {
+          "tag": "BUTTON",
+          "label": "#Operations",
+          "height": 38
+        }
+      ],
+      "clipped": []
+    },
+    {
+      "label": "tablet-landscape-dashboard",
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "horizontalOverflow": 0,
+      "navLinks": [
+        "Home",
+        "Apps",
+        "Connect",
+        "You"
+      ],
+      "railVisible": null,
+      "composer": null,
+      "pulse": null,
+      "smallControls": [
+        {
+          "tag": "SELECT",
+          "label": "Dashboard period",
+          "height": 34
+        },
+        {
+          "tag": "A",
+          "label": "Finance overview",
+          "height": 34
+        },
+        {
+          "tag": "A",
+          "label": "New invoice",
+          "height": 34
+        },
+        {
+          "tag": "A",
+          "label": "Invoices",
+          "height": 32
+        },
+        {
+          "tag": "A",
+          "label": "View all",
+          "height": 32
+        }
+      ],
+      "clipped": []
+    },
+    {
+      "label": "tablet-landscape-connect",
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "horizontalOverflow": 0,
+      "navLinks": [
+        "Home",
+        "Apps",
+        "Connect",
+        "You"
+      ],
+      "railVisible": true,
+      "composer": null,
+      "pulse": null,
+      "smallControls": [
+        {
+          "tag": "INPUT",
+          "label": "",
+          "height": 38
+        },
+        {
+          "tag": "BUTTON",
+          "label": "Business Inbox3",
+          "height": 38
+        },
+        {
+          "tag": "BUTTON",
+          "label": "Mentions1",
+          "height": 38
+        },
+        {
+          "tag": "BUTTON",
+          "label": "My activities3",
+          "height": 38
+        },
+        {
+          "tag": "BUTTON",
+          "label": "Following1",
+          "height": 38
+        },
+        {
+          "tag": "BUTTON",
+          "label": "#Operations1",
+          "height": 38
+        }
+      ],
+      "clipped": []
+    },
+    {
+      "label": "tablet-portrait-connect",
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "horizontalOverflow": 0,
+      "navLinks": [
+        "Home",
+        "Apps",
+        "Connect",
+        "You"
+      ],
+      "railVisible": true,
+      "composer": null,
+      "pulse": null,
+      "smallControls": [],
+      "clipped": []
+    },
+    {
+      "label": "mobile-home",
+      "viewport": {
+        "width": 407,
+        "height": 881
+      },
+      "horizontalOverflow": 0,
+      "navLinks": [
+        "Home",
+        "Apps",
+        "Connect",
+        "You"
+      ],
+      "railVisible": null,
+      "composer": null,
+      "pulse": null,
+      "smallControls": [],
+      "clipped": []
+    },
+    {
+      "label": "mobile-apps",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "horizontalOverflow": 0,
+      "navLinks": [
+        "Home",
+        "Apps",
+        "Connect",
+        "You"
+      ],
+      "railVisible": null,
+      "composer": null,
+      "pulse": null,
+      "smallControls": [],
+      "clipped": []
+    },
+    {
+      "label": "mobile-connect-list",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "horizontalOverflow": 0,
+      "navLinks": [
+        "Home",
+        "Apps",
+        "Connect",
+        "You"
+      ],
+      "railVisible": true,
+      "composer": null,
+      "pulse": null,
+      "smallControls": [],
+      "clipped": []
+    },
+    {
+      "label": "mobile-connect-conversation",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "horizontalOverflow": 0,
+      "navLinks": [
+        "Home",
+        "Apps",
+        "Connect",
+        "You"
+      ],
+      "railVisible": false,
+      "composer": {
+        "width": 356,
+        "height": 208,
+        "top": 529,
+        "bottom": 737
+      },
+      "pulse": null,
+      "smallControls": [],
+      "clipped": []
+    },
+    {
+      "label": "mobile-connect-composer",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "horizontalOverflow": 0,
+      "navLinks": [
+        "Home",
+        "Apps",
+        "Connect",
+        "You"
+      ],
+      "railVisible": false,
+      "composer": {
+        "width": 356,
+        "height": 208,
+        "top": 529,
+        "bottom": 737
+      },
+      "pulse": null,
+      "smallControls": [],
+      "clipped": []
+    },
+    {
+      "label": "mobile-record-pulse",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "horizontalOverflow": 0,
+      "navLinks": [
+        "Home",
+        "Apps",
+        "Connect",
+        "You"
+      ],
+      "railVisible": null,
+      "composer": null,
+      "pulse": {
+        "width": 358,
+        "height": 197,
+        "top": 969,
+        "bottom": 1166
+      },
+      "smallControls": [
+        {
+          "tag": "INPUT",
+          "label": "Quantity for line 1",
+          "height": 36
+        },
+        {
+          "tag": "INPUT",
+          "label": "Unit price for line 1",
+          "height": 36
+        },
+        {
+          "tag": "INPUT",
+          "label": "Quantity for line 2",
+          "height": 36
+        },
+        {
+          "tag": "INPUT",
+          "label": "Unit price for line 2",
+          "height": 36
+        },
+        {
+          "tag": "INPUT",
+          "label": "Quantity for line 3",
+          "height": 36
+        },
+        {
+          "tag": "INPUT",
+          "label": "Unit price for line 3",
+          "height": 36
+        }
+      ],
+      "clipped": []
+    },
+    {
+      "label": "mobile-record-pulse-expanded",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "horizontalOverflow": 0,
+      "navLinks": [
+        "Home",
+        "Apps",
+        "Connect",
+        "You"
+      ],
+      "railVisible": null,
+      "composer": null,
+      "pulse": {
+        "width": 358,
+        "height": 1033,
+        "top": 559,
+        "bottom": 1592
+      },
+      "smallControls": [
+        {
+          "tag": "INPUT",
+          "label": "Quantity for line 1",
+          "height": 36
+        },
+        {
+          "tag": "INPUT",
+          "label": "Unit price for line 1",
+          "height": 36
+        },
+        {
+          "tag": "INPUT",
+          "label": "Quantity for line 2",
+          "height": 36
+        },
+        {
+          "tag": "INPUT",
+          "label": "Unit price for line 2",
+          "height": 36
+        },
+        {
+          "tag": "INPUT",
+          "label": "Quantity for line 3",
+          "height": 36
+        },
+        {
+          "tag": "INPUT",
+          "label": "Unit price for line 3",
+          "height": 36
+        }
+      ],
+      "clipped": []
+    },
+    {
+      "label": "mobile-record-pulse-changes",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "horizontalOverflow": 0,
+      "navLinks": [
+        "Home",
+        "Apps",
+        "Connect",
+        "You"
+      ],
+      "railVisible": null,
+      "composer": null,
+      "pulse": {
+        "width": 358,
+        "height": 884,
+        "top": -40,
+        "bottom": 844
+      },
+      "smallControls": [
+        {
+          "tag": "INPUT",
+          "label": "Quantity for line 1",
+          "height": 36
+        },
+        {
+          "tag": "INPUT",
+          "label": "Unit price for line 1",
+          "height": 36
+        },
+        {
+          "tag": "INPUT",
+          "label": "Quantity for line 2",
+          "height": 36
+        },
+        {
+          "tag": "INPUT",
+          "label": "Unit price for line 2",
+          "height": 36
+        },
+        {
+          "tag": "INPUT",
+          "label": "Quantity for line 3",
+          "height": 36
+        },
+        {
+          "tag": "INPUT",
+          "label": "Unit price for line 3",
+          "height": 36
+        }
+      ],
+      "clipped": []
+    },
+    {
+      "label": "mobile-settings",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "horizontalOverflow": 0,
+      "navLinks": [
+        "Home",
+        "Apps",
+        "Connect",
+        "You"
+      ],
+      "railVisible": null,
+      "composer": null,
+      "pulse": null,
+      "smallControls": [],
+      "clipped": []
+    },
+    {
+      "label": "mobile-finance",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "horizontalOverflow": 0,
+      "navLinks": [
+        "Home",
+        "Apps",
+        "Connect",
+        "You"
+      ],
+      "railVisible": null,
+      "composer": null,
+      "pulse": null,
+      "smallControls": [
+        {
+          "tag": "INPUT",
+          "label": "",
+          "height": 32
+        }
+      ],
+      "clipped": []
+    },
+    {
+      "label": "mobile-pos",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "horizontalOverflow": 0,
+      "navLinks": [
+        "Home",
+        "Apps",
+        "Connect",
+        "You"
+      ],
+      "railVisible": null,
+      "composer": null,
+      "pulse": null,
+      "smallControls": [
+        {
+          "tag": "INPUT",
+          "label": "",
+          "height": 1
+        }
+      ],
+      "clipped": []
+    },
+    {
+      "label": "mobile-small-home",
+      "viewport": {
+        "width": 379,
+        "height": 843
+      },
+      "horizontalOverflow": 0,
+      "navLinks": [
+        "Home",
+        "Apps",
+        "Connect",
+        "You"
+      ],
+      "railVisible": null,
+      "composer": null,
+      "pulse": null,
+      "smallControls": [],
+      "clipped": []
+    }
+  ],
+  "issues": []
+}

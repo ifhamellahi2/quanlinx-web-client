@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-03T15:02:22.161Z",
+  "generatedAt": "2026-12-03T19:28:33.572Z",
   "phase": "after",
   "geometry": [
     {
@@ -104,13 +104,13 @@
       "rowHeight": 44,
       "icon": {
         "x": 82,
-        "y": 585,
+        "y": 628,
         "w": 16,
         "h": 16
       },
       "text": {
         "x": 106,
-        "y": 584,
+        "y": 627,
         "h": 18
       },
       "horizontal": true,
@@ -123,13 +123,13 @@
       "rowHeight": 44,
       "icon": {
         "x": 82,
-        "y": 631,
+        "y": 674,
         "w": 16,
         "h": 16
       },
       "text": {
         "x": 106,
-        "y": 630,
+        "y": 673,
         "h": 18
       },
       "horizontal": true,
@@ -142,13 +142,13 @@
       "rowHeight": 44,
       "icon": {
         "x": 82,
-        "y": 677,
+        "y": 720,
         "w": 16,
         "h": 16
       },
       "text": {
         "x": 106,
-        "y": 676,
+        "y": 719,
         "h": 18
       },
       "horizontal": true,
@@ -161,146 +161,13 @@
       "rowHeight": 44,
       "icon": {
         "x": 82,
-        "y": 723,
+        "y": 766,
         "w": 16,
         "h": 16
       },
       "text": {
         "x": 106,
-        "y": 722,
-        "h": 18
-      },
-      "horizontal": true,
-      "gap": 8
-    },
-    {
-      "phase": "after",
-      "viewport": "mobile-account-menu",
-      "label": "Contacts",
-      "rowHeight": 44,
-      "icon": {
-        "x": 82,
-        "y": 811,
-        "w": 16,
-        "h": 16
-      },
-      "text": {
-        "x": 106,
-        "y": 810,
-        "h": 18
-      },
-      "horizontal": true,
-      "gap": 8
-    },
-    {
-      "phase": "after",
-      "viewport": "mobile-account-menu",
-      "label": "Purchases",
-      "rowHeight": 44,
-      "icon": {
-        "x": 82,
-        "y": 857,
-        "w": 16,
-        "h": 16
-      },
-      "text": {
-        "x": 106,
-        "y": 856,
-        "h": 18
-      },
-      "horizontal": true,
-      "gap": 8
-    },
-    {
-      "phase": "after",
-      "viewport": "mobile-account-menu",
-      "label": "Accounting",
-      "rowHeight": 44,
-      "icon": {
-        "x": 82,
-        "y": 903,
-        "w": 16,
-        "h": 16
-      },
-      "text": {
-        "x": 106,
-        "y": 902,
-        "h": 18
-      },
-      "horizontal": true,
-      "gap": 8
-    },
-    {
-      "phase": "after",
-      "viewport": "mobile-account-menu",
-      "label": "Employees",
-      "rowHeight": 44,
-      "icon": {
-        "x": 82,
-        "y": 949,
-        "w": 16,
-        "h": 16
-      },
-      "text": {
-        "x": 106,
-        "y": 948,
-        "h": 18
-      },
-      "horizontal": true,
-      "gap": 8
-    },
-    {
-      "phase": "after",
-      "viewport": "mobile-account-menu",
-      "label": "Documents",
-      "rowHeight": 44,
-      "icon": {
-        "x": 82,
-        "y": 995,
-        "w": 16,
-        "h": 16
-      },
-      "text": {
-        "x": 106,
-        "y": 994,
-        "h": 18
-      },
-      "horizontal": true,
-      "gap": 8
-    },
-    {
-      "phase": "after",
-      "viewport": "mobile-account-menu",
-      "label": "Field Service",
-      "rowHeight": 44,
-      "icon": {
-        "x": 82,
-        "y": 1041,
-        "w": 16,
-        "h": 16
-      },
-      "text": {
-        "x": 106,
-        "y": 1040,
-        "h": 18
-      },
-      "horizontal": true,
-      "gap": 8
-    },
-    {
-      "phase": "after",
-      "viewport": "mobile-account-menu",
-      "label": "Equipment Rental",
-      "rowHeight": 44,
-      "icon": {
-        "x": 82,
-        "y": 1087,
-        "w": 16,
-        "h": 16
-      },
-      "text": {
-        "x": 106,
-        "y": 1086,
+        "y": 765,
         "h": 18
       },
       "horizontal": true,

@@ -16,6 +16,7 @@ import { useSpecializedContext } from "../SpecializedContext";
 import type { SpecializedPageProps } from "../contracts";
 import { RecordReferenceCard } from "../components/RecordPulse";
 import { participantName, useParticipantNames } from "../identity";
+import { useCompactViewport } from "../../responsive/useCompactViewport";
 
 const SHARE_CHOICES = [
   { value: "sale.order|SO-2026-101", label: "Sales order SO-2026-101" },
@@ -45,9 +46,10 @@ export function DiscussWorkspacePage({ definition }: SpecializedPageProps) {
   const { providers, companyId, userId, showToast, refresh } = useSpecializedContext(definition);
   const navigate = useNavigate();
   const directory = useParticipantNames(companyId);
+  const compact = useCompactViewport();
   const [conversationId, setConversationId] = useState("");
-  const [view, setView] = useState<ViewId | null>("inbox");
-  const [draft, setDraft] = useState("");
+  const [view, setView] = useState<ViewId | null>(compact ? null : "inbox");
+  const [drafts, setDrafts] = useState<Record<string, string>>({});
   const [attachment, setAttachment] = useState<MessageAttachment | null>(null);
   const [query, setQuery] = useState("");
   const [searchOpen, setSearchOpen] = useState(false);
@@ -63,6 +65,15 @@ export function DiscussWorkspacePage({ definition }: SpecializedPageProps) {
   const notifications = notificationsQuery.data ?? [];
 
   const selected = conversations.find((conversation) => conversation.id === conversationId);
+  const draft = selected ? drafts[selected.id] ?? "" : "";
+  const setDraft = (updater: string | ((current: string) => string)) => {
+    if (!selected) return;
+    setDrafts((current) => {
+      const previous = current[selected.id] ?? "";
+      const next = typeof updater === "function" ? updater(previous) : updater;
+      return { ...current, [selected.id]: next };
+    });
+  };
   const messagesQuery = useQuery({ queryKey: ["specialized", "messages", companyId, selected?.id], queryFn: () => providers.specializedWorkspace.listMessages(companyId, selected!.id), enabled: Boolean(selected) });
   const messages = messagesQuery.data ?? [];
   const visibleMessages = query
@@ -117,7 +128,7 @@ export function DiscussWorkspacePage({ definition }: SpecializedPageProps) {
     return providers.specializedWorkspace.sendMessage({
       companyId, conversationId: selected.id, authorId: userId,
       body, mentions: [], attachments: attachment ? [attachment] : [], recordRef,
-    }).then(() => { setDraft(""); setAttachment(null); setRecordRefValue(""); setReplyTo(null); showToast("Mock message added", "Nothing is delivered outside this browser."); invalidate(); })
+    }).then(() => { setDrafts((current) => { const next = { ...current }; delete next[selected.id]; return next; }); setAttachment(null); setRecordRefValue(""); setReplyTo(null); showToast("Mock message added", "Nothing is delivered outside this browser."); invalidate(); })
       .catch((caught: unknown) => { setError(caught instanceof Error ? caught.message : "The message could not be added."); throw caught; });
   } });
   const markRead = useMutation({ mutationFn: (id: string) => providers.specializedWorkspace.markConversationRead(id).then(invalidate) });
@@ -133,7 +144,7 @@ export function DiscussWorkspacePage({ definition }: SpecializedPageProps) {
   const mentionRows = mentions.filter((entry) => matches(entry.conversation.label) || matches(entry.message.body));
 
   return (
-    <div className="page connect-page">
+    <div className={`page connect-page${selected || view ? " connect-page--detail" : ""}`}>
       <div className="connect-layout">
         <aside className="connect-rail" aria-label="Communication navigation">
           <header className="connect-rail__head">
@@ -196,6 +207,9 @@ export function DiscussWorkspacePage({ definition }: SpecializedPageProps) {
           ) : selected ? (
             <>
               <header className="connect-head">
+                <button type="button" className="connect-back" aria-label="Back to conversations" onClick={() => { setConversationId(""); setView(null); setQuery(""); setSearchOpen(false); }}>
+                  <Icon icon={ArrowLeft01Icon} size={18} />
+                </button>
                 <div>
                   <h2><span className="connect-head__marker" aria-hidden="true">{selected.kind === "channel" ? "#" : selected.kind === "record" ? "◆" : "•"}</span>{selected.label}</h2>
                   <p>{selected.kind === "channel" ? `${selected.memberIds.length} participants` : selected.kind === "record" ? `Record thread · ${selected.relatedModel ?? "record"}` : "Direct message"} · mock history</p>
@@ -254,7 +268,7 @@ export function DiscussWorkspacePage({ definition }: SpecializedPageProps) {
 
               <div className="connect-composer">
                 <div className="connect-composer__surface">
-                  <TextArea label="Message" rows={2} value={draft} onChange={(event) => setDraft(event.target.value)} placeholder="Write a message…" />
+                  <TextArea label="Message" rows={2} value={draft} onChange={(event) => setDraft(event.target.value)} placeholder="Write a message…" onFocus={(event) => { if (compact) window.setTimeout(() => event.target.scrollIntoView({ block: "nearest", behavior: "smooth" }), 250); }} />
                   {(selectedShare || attachment) && (
                     <div className="connect-composer__previews">
                       {selectedShare && (
@@ -297,6 +311,9 @@ export function DiscussWorkspacePage({ definition }: SpecializedPageProps) {
           ) : view ? (
             <div className="connect-view">
               <header className="connect-head">
+                <button type="button" className="connect-back" aria-label="Back to conversations" onClick={() => { setView(null); }}>
+                  <Icon icon={ArrowLeft01Icon} size={18} />
+                </button>
                 <div>
                   <h2>{viewDefinitions.find((entry) => entry.id === view)?.label}</h2>
                   <p>{view === "inbox" ? "Unread conversations and assigned updates." : view === "mentions" ? "Messages that mention you." : view === "activities" ? "Assigned activities from the mock notification feed." : "Record threads you follow."}</p>

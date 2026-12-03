@@ -70,3 +70,15 @@ describe("Record Pulse value formatting", () => {
     expect(JSON.stringify(data)).not.toContain("[object Object]");
   });
 });
+
+describe("Record Pulse compact presentation", () => {
+  it("collapses the history on small viewports and expands on request", async () => {
+    Object.defineProperty(window, "innerWidth", { configurable: true, value: 390 });
+    const user = userEvent.setup();
+    render(<AppProviders><MemoryRouter><RecordPulse model={partner} record={record} /></MemoryRouter></AppProviders>);
+    expect(screen.queryByRole("tablist", { name: "Record pulse views" })).not.toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: /Show activity, conversation/ }));
+    expect(screen.getByRole("tablist", { name: "Record pulse views" })).toBeInTheDocument();
+    Object.defineProperty(window, "innerWidth", { configurable: true, value: 1024 });
+  });
+});

@@ -6,6 +6,7 @@ import { useProviders } from "../../app/AppProviders";
 import type { EngineRecord, ModelDefinition } from "../../engine/contracts";
 import { buildRecordPulse, type PulseEvent } from "../pulse";
 import { participantName, useParticipantNames } from "../identity";
+import { useCompactViewport } from "../../responsive/useCompactViewport";
 
 /** Shared business-record reference card, used by Connect and Record Pulse. */
 export function RecordReferenceCard({
@@ -63,6 +64,8 @@ export function RecordPulse({
   record: EngineRecord;
   onOpenRelated?: () => void;
 }) {
+  const compact = useCompactViewport();
+  const [expanded, setExpanded] = useState(false);
   const [tab, setTab] = useState<PulseTab>("activity");
   const [note, setNote] = useState("");
   const providers = useProviders();
@@ -105,6 +108,12 @@ export function RecordPulse({
         </div>
         <Badge tone="warning">Simulated activity</Badge>
       </header>
+      {compact && (
+        <button type="button" className="record-pulse__toggle" aria-expanded={expanded} onClick={() => setExpanded((value) => !value)}>
+          {expanded ? "Hide activity and history" : "Show activity, conversation, changes and files"}
+        </button>
+      )}
+      {(!compact || expanded) ? (<>
 
       <dl className="record-pulse__accountability">
         {accountability.map(([term, value]) => (
@@ -193,6 +202,7 @@ export function RecordPulse({
         <Link className="button button--ghost" to="/work/discuss">Open Connect</Link>
         {onOpenRelated && <button type="button" className="button button--ghost" onClick={onOpenRelated}>Open related record</button>}
       </div>
+      </>) : null}
     </section>
   );
 }

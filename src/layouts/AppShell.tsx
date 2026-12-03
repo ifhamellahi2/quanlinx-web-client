@@ -1106,8 +1106,6 @@ export function AppShell() {
     [location.pathname, activeNav, sidebarApps, settingsCategoryLabels],
   );
 
-  const mobilePrimaryItems = useMemo(() => resolveMobilePrimaryItems(sidebarApps), [sidebarApps]);
-
   const connectAvailable = useMemo(
     () => resolveConnectAvailability(navigation),
     [navigation],
@@ -1162,17 +1160,6 @@ export function AppShell() {
     [companies, allowedCompanyIds, companyId],
   );
 
-  const mobileSecondaryApps = useMemo(() => {
-    const primaryIds = new Set(mobilePrimaryItems.map((item) => item.id));
-    const primaryPaths = new Set(mobilePrimaryItems.map((item) => item.path));
-    return sidebarApps
-      .filter((application) => !primaryIds.has(application.id))
-      .map((application) => {
-        const path = preferredAppPath(application.items) ?? firstEnabledPath(application.items);
-        return path && !primaryPaths.has(path) ? { id: application.id, name: application.name, path } : null;
-      })
-      .filter((entry): entry is { id: string; name: string; path: string } => Boolean(entry));
-  }, [sidebarApps, mobilePrimaryItems]);
 
   return (
     <Tooltip.Provider delayDuration={250}>
@@ -1487,28 +1474,31 @@ export function AppShell() {
           </main>
         </div>
 
-        <nav className="mobile-bottom-nav" aria-label="Primary navigation">
-          {mobilePrimaryItems.map((item) => (
-            <NavLink
-              className={({ isActive }) => `mobile-bottom-nav__link ${isActive ? "is-active" : ""}`}
-              key={item.id}
-              to={item.path}
-              end={item.path === "/"}
-            >
-              <Icon icon={appIcons[item.id] ?? Home01Icon} size={20} />
-              <span>{item.label}</span>
+        <nav className="mobile-bottom-nav" aria-label="Primary navigation" style={{ gridTemplateColumns: `repeat(${connectAvailable ? 4 : 3}, 1fr)` }}>
+          <NavLink className={({ isActive }) => `mobile-bottom-nav__link ${isActive ? "is-active" : ""}`} to="/" end>
+            <Icon icon={Home01Icon} size={20} />
+            <span>Home</span>
+          </NavLink>
+          <NavLink className={() => `mobile-bottom-nav__link ${location.pathname.startsWith("/apps") ? "is-active" : ""}`} to="/apps/launcher">
+            <Icon icon={LayoutGridIcon} size={20} />
+            <span>Apps</span>
+          </NavLink>
+          {connectAvailable && (
+            <NavLink className={() => `mobile-bottom-nav__link ${location.pathname.startsWith("/work/discuss") ? "is-active" : ""}`} to="/work/discuss">
+              <Icon icon={appIcons.discuss ?? LayoutGridIcon} size={20} />
+              <span>Connect</span>
             </NavLink>
-          ))}
+          )}
           <Popover.Root open={mobileMoreOpen} onOpenChange={setMobileMoreOpen}>
             <Popover.Trigger asChild>
               <button
                 className={`mobile-bottom-nav__link ${mobileMoreOpen ? "is-active" : ""}`}
                 type="button"
                 aria-expanded={mobileMoreOpen}
-                aria-label="More workspace options"
+                aria-label="Account, workspace and settings"
               >
-                <Icon icon={MoreHorizontalIcon} size={20} />
-                <span>More</span>
+                <Icon icon={UserCircleIcon} size={20} />
+                <span>You</span>
               </button>
             </Popover.Trigger>
             <Popover.Portal>
@@ -1575,6 +1565,14 @@ export function AppShell() {
                         <span>Settings</span>
                       </span>
                     </Link>
+                    {user?.role === ADMIN_ROLES.admin && (
+                      <Link to="/admin/users" onClick={(event) => guardedMobileLink(event, "/admin/users")}>
+                        <span className="mobile-workspace-menu__link-label">
+                          <Icon icon={ShieldCheckIcon} size={16} />
+                          <span>Administration</span>
+                        </span>
+                      </Link>
+                    )}
                     <Link
                       to="/auth/sign-out"
                       className="mobile-workspace-menu__link--danger"
@@ -1588,21 +1586,6 @@ export function AppShell() {
                   </div>
                 </div>
 
-                {mobileSecondaryApps.length > 0 && (
-                  <div className="mobile-workspace-menu__section mobile-workspace-menu__section--nav">
-                    <span className="mobile-workspace-menu__label">Applications</span>
-                    <div className="mobile-workspace-menu__links">
-                      {mobileSecondaryApps.map((application) => (
-                        <Link key={application.id} to={application.path} onClick={(event) => guardedMobileLink(event, application.path)}>
-                          <span className="mobile-workspace-menu__link-label">
-                            <Icon icon={appIcons[application.id] ?? Home01Icon} size={16} />
-                            <span>{application.name}</span>
-                          </span>
-                        </Link>
-                      ))}
-                    </div>
-                  </div>
-                )}
               </Popover.Content>
             </Popover.Portal>
           </Popover.Root>

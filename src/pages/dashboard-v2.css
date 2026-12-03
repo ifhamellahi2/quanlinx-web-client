@@ -546,3 +546,7 @@
   .dashboard-v2 .dash-mini:first-child { border-top: 0; }
   .dot-chart__value { display: none; }
 }
+@media (max-width: 899px) {
+  .dashboard-v2 .dot-chart { --dot-size: 6px; --dot-gap: 3px; }
+  .dashboard-v2 .dot-chart__stacks { gap: 2px; }
+}

@@ -157,7 +157,7 @@ await accountMenuEvidence({ viewport: desktop, prefix: "account-menu" });
 // Mobile account surface: the More menu carries the account destinations on phones.
 {
   const { context, page } = await open(mobile, "/");
-  await page.getByRole("button", { name: "More workspace options" }).click({ force: true });
+  await page.getByRole("button", { name: "Account, workspace and settings" }).click({ force: true });
   await page.waitForTimeout(300);
   const rows = await page.evaluate(() => Array.from(document.querySelectorAll(".mobile-workspace-menu__link-label")).map((label) => {
     const icon = label.querySelector("svg");

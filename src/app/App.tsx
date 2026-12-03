@@ -20,6 +20,7 @@ const NotFoundPage = lazy(() => import("../pages/NotFoundPage").then((module) =>
 const AuthPage = lazy(() => import("../pages/AuthPage").then((module) => ({ default: module.AuthPage })));
 const DashboardPage = lazy(() => import("../pages/DashboardPage").then((module) => ({ default: module.DashboardPage })));
 const ApplicationCenterPage = lazy(() => import("../pages/ApplicationCenterPage").then((module) => ({ default: module.ApplicationCenterPage })));
+const AppsLauncherPage = lazy(() => import("../pages/AppsLauncherPage").then((module) => ({ default: module.AppsLauncherPage })));
 const ApplicationDetailPage = lazy(() => import("../pages/ApplicationDetailPage").then((module) => ({ default: module.ApplicationDetailPage })));
 const ApplicationConfigurePage = lazy(() => import("../pages/ApplicationConfigurePage").then((module) => ({ default: module.ApplicationConfigurePage })));
 const EngineModelPage = lazy(() => import("../engine/EngineModelPage").then((module) => ({ default: module.EngineModelPage })));
@@ -95,6 +96,7 @@ export function App() {
                 <Route path="data/:modelId/:recordId" element={<EngineModelPage />} />
                 <Route path="data/:modelId" element={<EngineModelPage />} />
                 <Route path="apps" element={<ApplicationCenterPage />} />
+                <Route path="apps/launcher" element={<AppsLauncherPage />} />
                 <Route path="apps/:applicationId" element={<ApplicationDetailPage />} />
                 <Route path="apps/:applicationId/configure" element={<ApplicationConfigurePage />} />
                 <Route path="finance" element={<FinanceOverviewPage />} />

@@ -1,0 +1,56 @@
+[
+  {
+    "file": "desktop-dashboard.png"
+  },
+  {
+    "file": "desktop-universal-list.png"
+  },
+  {
+    "file": "desktop-finance.png"
+  },
+  {
+    "file": "desktop-pos.png"
+  },
+  {
+    "file": "desktop-connect.png"
+  },
+  {
+    "file": "tablet-landscape-dashboard.png"
+  },
+  {
+    "file": "tablet-landscape-connect.png"
+  },
+  {
+    "file": "tablet-portrait-connect.png"
+  },
+  {
+    "file": "mobile-home.png"
+  },
+  {
+    "file": "mobile-apps.png"
+  },
+  {
+    "file": "mobile-connect-list.png"
+  },
+  {
+    "file": "mobile-connect-conversation.png"
+  },
+  {
+    "file": "mobile-connect-composer.png"
+  },
+  {
+    "file": "mobile-record-pulse.png"
+  },
+  {
+    "file": "mobile-settings.png"
+  },
+  {
+    "file": "mobile-finance.png"
+  },
+  {
+    "file": "mobile-pos.png"
+  },
+  {
+    "file": "mobile-small-home.png"
+  }
+]

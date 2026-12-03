@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-03T15:53:50.138Z",
+  "generatedAt": "2026-12-03T19:26:55.002Z",
   "audit": [
     {
       "label": "connect-inbox",
@@ -1085,8 +1085,8 @@
         "height": 844
       },
       "horizontalOverflow": 0,
-      "railWidth": 356,
-      "headerHeight": 63,
+      "railWidth": 358,
+      "headerHeight": null,
       "composerSurface": false,
       "composerBottom": null,
       "messagesOverflow": null,
@@ -1097,7 +1097,7 @@
       "viewButtons": [
         {
           "text": "Business Inbox3",
-          "pressed": "true"
+          "pressed": "false"
         },
         {
           "text": "Mentions1",
@@ -1115,47 +1115,37 @@
       "rows": [
         {
           "label": "Business Inbox",
-          "height": 44,
+          "height": 46,
           "horizontal": true
         },
         {
           "label": "Mentions",
-          "height": 44,
+          "height": 46,
           "horizontal": true
         },
         {
           "label": "My activities",
-          "height": 44,
+          "height": 46,
           "horizontal": true
         },
         {
           "label": "Following",
-          "height": 44,
+          "height": 46,
           "horizontal": true
         },
         {
           "label": "Operations",
-          "height": 44,
+          "height": 46,
           "horizontal": true
         },
         {
           "label": "Samira Hasan",
-          "height": 44,
+          "height": 46,
           "horizontal": true
         },
         {
           "label": "INV-2026-084",
-          "height": 44,
-          "horizontal": true
-        },
-        {
-          "label": "Operations",
-          "height": 44,
-          "horizontal": true
-        },
-        {
-          "label": "INV-2026-084",
-          "height": 44,
+          "height": 46,
           "horizontal": true
         }
       ],

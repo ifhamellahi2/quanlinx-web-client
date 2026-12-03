@@ -727,3 +727,36 @@
 .connect-rail__scroll::-webkit-scrollbar-track, .connect-messages::-webkit-scrollbar-track, .connect-view__body::-webkit-scrollbar-track { background: transparent; }
 .connect-rail__scroll::-webkit-scrollbar-thumb, .connect-messages::-webkit-scrollbar-thumb, .connect-view__body::-webkit-scrollbar-thumb { border: 2px solid transparent; border-radius: 999px; background: #DCD9D0; background-clip: padding-box; }
 .connect-rail__scroll::-webkit-scrollbar-button, .connect-messages::-webkit-scrollbar-button, .connect-view__body::-webkit-scrollbar-button { display: none; }
+/* Phase 09.3 — intentional single-pane phone and tablet-portrait communication */
+.connect-back { display: none; width: 36px; height: 36px; flex: 0 0 36px; align-items: center; justify-content: center; border: 1px solid var(--v2-border, #e7e4de); border-radius: 6px; color: var(--v2-secondary, #77766f); background: var(--v2-paper, #fffefa); cursor: pointer; }
+.connect-back:hover { color: var(--v2-text, #292923); }
+@media (max-width: 899px) {
+  .page.connect-page { height: auto; min-height: 0; }
+  .connect-layout { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; height: auto; border-radius: 0; border: 0; background: transparent; }
+  .connect-rail { border-right: 0; border-bottom: 0; background: transparent; }
+  .connect-rail__scroll { max-height: none; overflow: visible; }
+  .connect-page:not(.connect-page--detail) .connect-main { display: none; }
+  .connect-page--detail .connect-rail { display: none; }
+  .connect-main { min-height: calc(100dvh - 200px); border: 1px solid var(--v2-border, #e7e4de); border-radius: 8px; }
+  .connect-messages { max-height: none; min-height: 280px; }
+  .connect-back { display: inline-flex; width: 44px; height: 44px; flex-basis: 44px; }
+  .connect-head { gap: 10px; }
+  .connect-head > div { flex: 1; min-width: 0; }
+  .connect-icon-button { width: 44px; height: 44px; }
+  .connect-head__search .field { min-width: 0; }
+  .connect-message__actions { opacity: 1; }
+  .connect-tool { min-height: 44px; padding: 0 10px; }
+  .connect-composer { position: sticky; bottom: 0; z-index: 2; padding-bottom: calc(10px + env(safe-area-inset-bottom, 0px)); }
+  .connect-composer__surface textarea { min-height: 64px; font-size: 16px; }
+  .connect-row { min-height: 46px; }
+}
+@media (min-width: 900px) and (max-width: 1080px) {
+  .connect-layout { grid-template-columns: minmax(230px, 250px) minmax(0, 1fr); height: 100%; }
+  .connect-rail { border-bottom: 0; border-right: 1px solid var(--v2-border, #e7e4de); }
+}
+.record-pulse__toggle { min-height: 40px; padding: 0 4px; border: 0; color: var(--v2-information, #4c7097); background: transparent; font-size: 13px; font-weight: 600; text-align: left; cursor: pointer; }
+.record-pulse__toggle:hover { text-decoration: underline; }
+@media (max-width: 899px) {
+  .record-pulse__toggle { min-height: 44px; }
+  .record-pulse { padding: var(--v2-space-4, 16px); }
+}

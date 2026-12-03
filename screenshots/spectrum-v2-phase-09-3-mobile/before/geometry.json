@@ -1,0 +1,691 @@
+{
+  "generatedAt": "2026-12-03T18:35:10.920Z",
+  "phase": "before",
+  "audit": [
+    {
+      "label": "desktop-dashboard",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "horizontalOverflow": 0,
+      "navLinks": [
+        "Overview",
+        "Sales",
+        "Inventory",
+        "More"
+      ],
+      "railVisible": null,
+      "composer": null,
+      "pulse": null,
+      "smallControls": [
+        {
+          "tag": "SELECT",
+          "label": "Dashboard period",
+          "height": 34
+        },
+        {
+          "tag": "A",
+          "label": "Finance overview",
+          "height": 34
+        },
+        {
+          "tag": "A",
+          "label": "New invoice",
+          "height": 34
+        },
+        {
+          "tag": "A",
+          "label": "Invoices",
+          "height": 32
+        },
+        {
+          "tag": "A",
+          "label": "View all",
+          "height": 32
+        }
+      ],
+      "clipped": [
+        "section.dash-panel.dash-panel--revenue",
+        "div.dash-panel__body",
+        "figure.dot-chart",
+        "div.dot-chart__body",
+        "div.dot-chart__plot"
+      ]
+    },
+    {
+      "label": "desktop-universal-list",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "horizontalOverflow": 0,
+      "navLinks": [
+        "Overview",
+        "Sales",
+        "Inventory",
+        "More"
+      ],
+      "railVisible": null,
+      "composer": null,
+      "pulse": null,
+      "smallControls": [
+        {
+          "tag": "BUTTON",
+          "label": "List",
+          "height": 36
+        },
+        {
+          "tag": "BUTTON",
+          "label": "Form",
+          "height": 36
+        },
+        {
+          "tag": "BUTTON",
+          "label": "Kanban",
+          "height": 36
+        },
+        {
+          "tag": "BUTTON",
+          "label": "Revenue graph",
+          "height": 36
+        },
+        {
+          "tag": "BUTTON",
+          "label": "Sales pivot",
+          "height": 36
+        },
+        {
+          "tag": "SELECT",
+          "label": "Filter field",
+          "height": 36
+        }
+      ],
+      "clipped": []
+    },
+    {
+      "label": "desktop-finance",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "horizontalOverflow": 0,
+      "navLinks": [
+        "Overview",
+        "Sales",
+        "Inventory",
+        "More"
+      ],
+      "railVisible": null,
+      "composer": null,
+      "pulse": null,
+      "smallControls": [
+        {
+          "tag": "A",
+          "label": "New invoice",
+          "height": 34
+        },
+        {
+          "tag": "A",
+          "label": "Overview",
+          "height": 38
+        },
+        {
+          "tag": "A",
+          "label": "Customer invoices",
+          "height": 38
+        },
+        {
+          "tag": "A",
+          "label": "Vendor bills",
+          "height": 38
+        },
+        {
+          "tag": "A",
+          "label": "Payments",
+          "height": 38
+        },
+        {
+          "tag": "A",
+          "label": "Transactions",
+          "height": 38
+        }
+      ],
+      "clipped": []
+    },
+    {
+      "label": "desktop-pos",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "horizontalOverflow": 0,
+      "navLinks": [
+        "Overview",
+        "Sales",
+        "Inventory",
+        "More"
+      ],
+      "railVisible": null,
+      "composer": null,
+      "pulse": null,
+      "smallControls": [
+        {
+          "tag": "INPUT",
+          "label": "",
+          "height": 38
+        },
+        {
+          "tag": "BUTTON",
+          "label": "No open session",
+          "height": 38
+        },
+        {
+          "tag": "BUTTON",
+          "label": "Open session",
+          "height": 36
+        },
+        {
+          "tag": "INPUT",
+          "label": "",
+          "height": 38
+        },
+        {
+          "tag": "BUTTON",
+          "label": "Walk-in customer",
+          "height": 38
+        },
+        {
+          "tag": "BUTTON",
+          "label": "Cash",
+          "height": 38
+        }
+      ],
+      "clipped": []
+    },
+    {
+      "label": "desktop-connect",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "horizontalOverflow": 0,
+      "navLinks": [
+        "Overview",
+        "Sales",
+        "Inventory",
+        "More"
+      ],
+      "railVisible": true,
+      "composer": {
+        "width": 858,
+        "height": 199,
+        "top": 674,
+        "bottom": 873
+      },
+      "pulse": null,
+      "smallControls": [
+        {
+          "tag": "INPUT",
+          "label": "",
+          "height": 38
+        },
+        {
+          "tag": "BUTTON",
+          "label": "Business Inbox2",
+          "height": 38
+        },
+        {
+          "tag": "BUTTON",
+          "label": "Mentions1",
+          "height": 38
+        },
+        {
+          "tag": "BUTTON",
+          "label": "My activities3",
+          "height": 38
+        },
+        {
+          "tag": "BUTTON",
+          "label": "Following1",
+          "height": 38
+        },
+        {
+          "tag": "BUTTON",
+          "label": "#Operations",
+          "height": 38
+        }
+      ],
+      "clipped": []
+    },
+    {
+      "label": "tablet-landscape-dashboard",
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "horizontalOverflow": 0,
+      "navLinks": [
+        "Overview",
+        "Sales",
+        "Inventory",
+        "More"
+      ],
+      "railVisible": null,
+      "composer": null,
+      "pulse": null,
+      "smallControls": [
+        {
+          "tag": "SELECT",
+          "label": "Dashboard period",
+          "height": 34
+        },
+        {
+          "tag": "A",
+          "label": "Finance overview",
+          "height": 34
+        },
+        {
+          "tag": "A",
+          "label": "New invoice",
+          "height": 34
+        },
+        {
+          "tag": "A",
+          "label": "Invoices",
+          "height": 32
+        },
+        {
+          "tag": "A",
+          "label": "View all",
+          "height": 32
+        }
+      ],
+      "clipped": [
+        "div.page.dashboard-v2",
+        "div.dash-grid",
+        "section.dash-panel.dash-panel--revenue",
+        "div.dash-panel__body",
+        "figure.dot-chart"
+      ]
+    },
+    {
+      "label": "tablet-landscape-connect",
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "horizontalOverflow": 0,
+      "navLinks": [
+        "Overview",
+        "Sales",
+        "Inventory",
+        "More"
+      ],
+      "railVisible": true,
+      "composer": {
+        "width": 746,
+        "height": 199,
+        "top": 857,
+        "bottom": 1056
+      },
+      "pulse": null,
+      "smallControls": [
+        {
+          "tag": "INPUT",
+          "label": "",
+          "height": 38
+        },
+        {
+          "tag": "BUTTON",
+          "label": "Business Inbox2",
+          "height": 38
+        },
+        {
+          "tag": "BUTTON",
+          "label": "Mentions1",
+          "height": 38
+        },
+        {
+          "tag": "BUTTON",
+          "label": "My activities3",
+          "height": 38
+        },
+        {
+          "tag": "BUTTON",
+          "label": "Following1",
+          "height": 38
+        },
+        {
+          "tag": "BUTTON",
+          "label": "#Operations",
+          "height": 38
+        }
+      ],
+      "clipped": []
+    },
+    {
+      "label": "tablet-portrait-connect",
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "horizontalOverflow": 0,
+      "navLinks": [
+        "Overview",
+        "Sales",
+        "Inventory",
+        "More"
+      ],
+      "railVisible": true,
+      "composer": null,
+      "pulse": null,
+      "smallControls": [],
+      "clipped": []
+    },
+    {
+      "label": "mobile-home",
+      "viewport": {
+        "width": 407,
+        "height": 881
+      },
+      "horizontalOverflow": 0,
+      "navLinks": [
+        "Overview",
+        "Sales",
+        "Inventory",
+        "More"
+      ],
+      "railVisible": null,
+      "composer": null,
+      "pulse": null,
+      "smallControls": [],
+      "clipped": [
+        "div.page.dashboard-v2",
+        "div.dash-grid",
+        "section.dash-panel.dash-panel--revenue",
+        "div.dash-panel__body",
+        "figure.dot-chart"
+      ]
+    },
+    {
+      "label": "mobile-apps",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "horizontalOverflow": 0,
+      "navLinks": [
+        "Overview",
+        "Sales",
+        "Inventory",
+        "More"
+      ],
+      "railVisible": null,
+      "composer": null,
+      "pulse": null,
+      "smallControls": [],
+      "clipped": []
+    },
+    {
+      "label": "mobile-connect-list",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "horizontalOverflow": 0,
+      "navLinks": [
+        "Overview",
+        "Sales",
+        "Inventory",
+        "More"
+      ],
+      "railVisible": true,
+      "composer": null,
+      "pulse": null,
+      "smallControls": [],
+      "clipped": []
+    },
+    {
+      "label": "mobile-connect-conversation",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "horizontalOverflow": 0,
+      "navLinks": [
+        "Overview",
+        "Sales",
+        "Inventory",
+        "More"
+      ],
+      "railVisible": true,
+      "composer": {
+        "width": 356,
+        "height": 210,
+        "top": 839,
+        "bottom": 1049
+      },
+      "pulse": null,
+      "smallControls": [
+        {
+          "tag": "BUTTON",
+          "label": "Search in conversation",
+          "height": 36
+        },
+        {
+          "tag": "BUTTON",
+          "label": "Mention",
+          "height": 32
+        },
+        {
+          "tag": "BUTTON",
+          "label": "Link record",
+          "height": 32
+        }
+      ],
+      "clipped": []
+    },
+    {
+      "label": "mobile-connect-composer",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "horizontalOverflow": 0,
+      "navLinks": [
+        "Overview",
+        "Sales",
+        "Inventory",
+        "More"
+      ],
+      "railVisible": true,
+      "composer": {
+        "width": 356,
+        "height": 210,
+        "top": 545,
+        "bottom": 755
+      },
+      "pulse": null,
+      "smallControls": [
+        {
+          "tag": "BUTTON",
+          "label": "Search in conversation",
+          "height": 36
+        },
+        {
+          "tag": "BUTTON",
+          "label": "Mention",
+          "height": 32
+        },
+        {
+          "tag": "BUTTON",
+          "label": "Link record",
+          "height": 32
+        }
+      ],
+      "clipped": []
+    },
+    {
+      "label": "mobile-record-pulse",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "horizontalOverflow": 0,
+      "navLinks": [
+        "Overview",
+        "Sales",
+        "Inventory",
+        "More"
+      ],
+      "railVisible": null,
+      "composer": null,
+      "pulse": {
+        "width": 358,
+        "height": 973,
+        "top": 969,
+        "bottom": 1942
+      },
+      "smallControls": [
+        {
+          "tag": "INPUT",
+          "label": "Quantity for line 1",
+          "height": 36
+        },
+        {
+          "tag": "INPUT",
+          "label": "Unit price for line 1",
+          "height": 36
+        },
+        {
+          "tag": "INPUT",
+          "label": "Quantity for line 2",
+          "height": 36
+        },
+        {
+          "tag": "INPUT",
+          "label": "Unit price for line 2",
+          "height": 36
+        },
+        {
+          "tag": "INPUT",
+          "label": "Quantity for line 3",
+          "height": 36
+        },
+        {
+          "tag": "INPUT",
+          "label": "Unit price for line 3",
+          "height": 36
+        }
+      ],
+      "clipped": []
+    },
+    {
+      "label": "mobile-settings",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "horizontalOverflow": 0,
+      "navLinks": [
+        "Overview",
+        "Sales",
+        "Inventory",
+        "More"
+      ],
+      "railVisible": null,
+      "composer": null,
+      "pulse": null,
+      "smallControls": [],
+      "clipped": []
+    },
+    {
+      "label": "mobile-finance",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "horizontalOverflow": 0,
+      "navLinks": [
+        "Overview",
+        "Sales",
+        "Inventory",
+        "More"
+      ],
+      "railVisible": null,
+      "composer": null,
+      "pulse": null,
+      "smallControls": [
+        {
+          "tag": "INPUT",
+          "label": "",
+          "height": 32
+        }
+      ],
+      "clipped": []
+    },
+    {
+      "label": "mobile-pos",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "horizontalOverflow": 0,
+      "navLinks": [
+        "Overview",
+        "Sales",
+        "Inventory",
+        "More"
+      ],
+      "railVisible": null,
+      "composer": null,
+      "pulse": null,
+      "smallControls": [
+        {
+          "tag": "INPUT",
+          "label": "",
+          "height": 1
+        }
+      ],
+      "clipped": []
+    },
+    {
+      "label": "mobile-small-home",
+      "viewport": {
+        "width": 379,
+        "height": 843
+      },
+      "horizontalOverflow": 0,
+      "navLinks": [
+        "Overview",
+        "Sales",
+        "Inventory",
+        "More"
+      ],
+      "railVisible": null,
+      "composer": null,
+      "pulse": null,
+      "smallControls": [],
+      "clipped": [
+        "div.page.dashboard-v2",
+        "div.dash-grid",
+        "section.dash-panel.dash-panel--revenue",
+        "div.dash-panel__body",
+        "figure.dot-chart"
+      ]
+    }
+  ],
+  "issues": [
+    "desktop-dashboard: clipped section.dash-panel.dash-panel--revenue, div.dash-panel__body, figure.dot-chart, div.dot-chart__body, div.dot-chart__plot",
+    "tablet-landscape-dashboard: clipped div.page.dashboard-v2, div.dash-grid, section.dash-panel.dash-panel--revenue, div.dash-panel__body, figure.dot-chart",
+    "mobile-home: clipped div.page.dashboard-v2, div.dash-grid, section.dash-panel.dash-panel--revenue, div.dash-panel__body, figure.dot-chart",
+    "mobile-connect-conversation: touch target \"Search in conversation\" is 36px",
+    "mobile-connect-conversation: touch target \"Mention\" is 32px",
+    "mobile-connect-conversation: touch target \"Link record\" is 32px",
+    "mobile-connect-composer: touch target \"Search in conversation\" is 36px",
+    "mobile-connect-composer: touch target \"Mention\" is 32px",
+    "mobile-connect-composer: touch target \"Link record\" is 32px",
+    "mobile-small-home: clipped div.page.dashboard-v2, div.dash-grid, section.dash-panel.dash-panel--revenue, div.dash-panel__body, figure.dot-chart"
+  ]
+}
