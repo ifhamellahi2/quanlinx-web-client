@@ -8,8 +8,9 @@ import { createApplicationCatalogProvider } from "../applications/provider";
 import { resetApplicationState } from "../applications/state";
 import { AuthSessionProvider } from "../features/auth/AuthSessionProvider";
 import { WorkspaceProvider } from "../features/workspace/WorkspaceProvider";
-import { DashboardPage } from "./DashboardPage";
+import { DashboardPage, collectActiveWidgets } from "./DashboardPage";
 import { ApplicationCenterPage } from "./ApplicationCenterPage";
+import { mockProvider } from "../providers/mock/mock-provider";
 
 function renderWorkspace(page: React.ReactNode) {
   return render(
@@ -65,13 +66,21 @@ describe("business workspace", () => {
 
   it("updates dashboard widgets when an application is installed", async () => {
     const initial = renderWorkspace(<DashboardPage />);
-    expect(await screen.findByText(/5 dashboard widgets available/)).toBeInTheDocument();
+    expect(await screen.findByRole("heading", { name: "Business overview" })).toBeInTheDocument();
+    expect(screen.queryByText(/dashboard widgets available/)).not.toBeInTheDocument();
     initial.unmount();
+
+    const before = collectActiveWidgets(await mockProvider.navigation.getForCompany("company-1", APPLICATION_ROLES.admin));
+    expect(before.size).toBe(5);
 
     const result = await createApplicationCatalogProvider().install("manufacturing", "company-1", APPLICATION_ROLES.admin);
     expect(result.status).toBe("success");
     queryClient.clear();
     renderWorkspace(<DashboardPage />);
-    expect(await screen.findByText(/6 dashboard widgets available/)).toBeInTheDocument();
+    expect(await screen.findByRole("heading", { name: "Business overview" })).toBeInTheDocument();
+
+    const after = collectActiveWidgets(await mockProvider.navigation.getForCompany("company-1", APPLICATION_ROLES.admin));
+    expect(after.size).toBe(6);
+    expect(after.has("production-planning") || [...after].some((widget) => !before.has(widget))).toBe(true);
   });
 });

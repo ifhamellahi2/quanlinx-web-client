@@ -69,14 +69,24 @@ function ConfirmationMark({ tone = "success" }: { tone?: "success" | "neutral" }
   );
 }
 
+function SpectrumDotField() {
+  // Restrained multicolor dot artwork: mostly neutral, a few Spectrum accents.
+  const accents: Record<number, string> = { 6: "sage", 13: "sky", 21: "iris", 26: "sage", 34: "amber" };
+  return (
+    <div className="authv2-dots" aria-hidden="true">
+      {Array.from({ length: 40 }, (_unused, index) => (
+        <span key={index} className={`authv2-dot${accents[index] ? ` authv2-dot--${accents[index]}` : ""}`} />
+      ))}
+    </div>
+  );
+}
+
 function AuthLayout({
-  eyebrow = "Workspace access",
   title,
   description,
   children,
   footer,
 }: {
-  eyebrow?: string;
   title: string;
   description: string;
   children: ReactNode;
@@ -87,45 +97,21 @@ function AuthLayout({
       <aside className="authv2-aside" aria-label="About QuanLinx">
         <div className="authv2-brand">
           <span className="authv2-brand__name">QuanLinx</span>
-          <span className="authv2-brand__edition">Workspace access</span>
         </div>
         <div className="authv2-aside__body">
           <p className="authv2-aside__kicker">Spectrum V2.0</p>
-          <h2>One calm place for the work that keeps moving.</h2>
-          <p>A focused interface for finance, inventory, operations and customer work.</p>
-          <div className="authv2-aside__list">
-            <div className="authv2-aside__item">
-              <span>01</span>
-              <div>
-                <strong>Clarity first</strong>
-                <p>Every screen has one job and a clear next step.</p>
-              </div>
-            </div>
-            <div className="authv2-aside__item">
-              <span>02</span>
-              <div>
-                <strong>Built for teams</strong>
-                <p>Navigation follows the apps your workspace actually uses.</p>
-              </div>
-            </div>
-            <div className="authv2-aside__item">
-              <span>03</span>
-              <div>
-                <strong>Private by design</strong>
-                <p>Sessions, recovery and access stay deliberate and visible.</p>
-              </div>
-            </div>
-          </div>
+          <h2>A calmer world of business.</h2>
+          <p className="authv2-aside__tagline">Powerful underneath. Peaceful on the surface.</p>
+          <SpectrumDotField />
         </div>
         <div className="authv2-aside__footer">
           <span>Customer-owned workspace</span>
-          <span>Private · Secure · Spectrum V2.0</span>
+          <span>Spectrum V2.0</span>
         </div>
       </aside>
       <section className="authv2-main" aria-label={title}>
         <div className="authv2-card">
           <header className="authv2-card__header">
-            <p className="authv2-eyebrow">{eyebrow}</p>
             <h1>{title}</h1>
             <p>{description}</p>
           </header>
@@ -212,9 +198,14 @@ function SignInView() {
         </div>
         <AuthButton loading={loading} type="submit">Sign in</AuthButton>
       </form>
-      <div className="authv2-demo">
-        <div className="authv2-demo__head">
-          <strong>Demo access</strong>
+      <details className="authv2-demo">
+        <summary className="authv2-demo__summary">
+          <span>Demo access</span>
+          <span className="authv2-demo__hint">Mock credentials</span>
+        </summary>
+        <div className="authv2-demo__body">
+          <p>Demo users: <code>{DEMO_AUTH.username}</code> or <code>{DEMO_AUTH.mfaUsername}</code></p>
+          <p>Password: <code>{DEMO_AUTH.password}</code></p>
           <button
             className="authv2-demo__fill"
             type="button"
@@ -226,9 +217,7 @@ function SignInView() {
             Use details
           </button>
         </div>
-        <p>Demo users: <code>{DEMO_AUTH.username}</code> or <code>{DEMO_AUTH.mfaUsername}</code></p>
-        <p>Password: <code>{DEMO_AUTH.password}</code></p>
-      </div>
+      </details>
     </AuthLayout>
   );
 }
@@ -264,7 +253,6 @@ function CreateAccountView() {
 
   return (
     <AuthLayout
-      eyebrow="Get started"
       title="Create your account"
       description="Set up the details you would use to join a workspace."
       footer={
@@ -295,7 +283,6 @@ function CreateAccountPendingView() {
 
   return (
     <AuthLayout
-      eyebrow="Get started"
       title="Check your inbox"
       description="An activation link would normally arrive here."
       footer={<Link className="authv2-link" to="/auth/sign-in">Back to sign in</Link>}
@@ -329,7 +316,6 @@ function SimpleAuthView({
   if (route === "recovery-confirmation") {
     return (
       <AuthLayout
-        eyebrow="Account recovery"
         title="Check your email"
         description="If an account matches this address, recovery instructions are available."
         footer={<Link className="authv2-link" to="/auth/sign-in">Back to sign in</Link>}
@@ -346,7 +332,6 @@ function SimpleAuthView({
   if (route === "reset-confirmation") {
     return (
       <AuthLayout
-        eyebrow="Account recovery"
         title="Password reset"
         description="Your password has been updated."
         footer={<AuthButton onClick={() => navigate("/auth/sign-in")}>Return to sign in</AuthButton>}
@@ -375,7 +360,6 @@ function SimpleAuthView({
 
   return (
     <AuthLayout
-      eyebrow="Account recovery"
       title="Forgot password"
       description="Request a password reset for your workspace account."
       footer={<Link className="authv2-link" to="/auth/sign-in">Back to sign in</Link>}
@@ -423,7 +407,6 @@ function ResetPasswordView() {
 
   return (
     <AuthLayout
-      eyebrow="Account recovery"
       title="Reset password"
       description="Choose a strong password for this workspace."
       footer={<Link className="authv2-link" to="/auth/sign-in">Back to sign in</Link>}
@@ -468,7 +451,6 @@ function TwoFactorView({ recovery = false }: { recovery?: boolean }) {
 
   return (
     <AuthLayout
-      eyebrow="Security check"
       title={recovery ? "Use a recovery code" : "Two-factor authentication"}
       description={recovery ? "Enter one of the recovery codes for your account." : "Enter the verification code from your authenticator."}
       footer={
@@ -539,7 +521,6 @@ function InvitationView({ activation = false }: { activation?: boolean }) {
   if (activation) {
     return (
       <AuthLayout
-        eyebrow="Invitation"
         title="Activate account"
         description="Confirm activation to finish setting up this invited account."
         footer={<Link className="authv2-link" to="/auth/sign-in">Back to sign in</Link>}
@@ -555,7 +536,6 @@ function InvitationView({ activation = false }: { activation?: boolean }) {
 
   return (
     <AuthLayout
-      eyebrow="Invitation"
       title="Set up your profile"
       description={invitation ? `Join ${invitation.companyName}` : "Invitation details"}
       footer={<Link className="authv2-link" to="/auth/sign-in">Back to sign in</Link>}
@@ -584,7 +564,6 @@ function SessionExpiredView() {
 
   return (
     <AuthLayout
-      eyebrow="Security"
       title="Session expired"
       description="For your security, your workspace session has ended."
       footer={<AuthButton onClick={() => navigate("/auth/sign-in")}>Sign in again</AuthButton>}
@@ -600,7 +579,6 @@ function SessionExpiredView() {
 function AccessDeniedView() {
   return (
     <AuthLayout
-      eyebrow="Security"
       title="Access denied"
       description="This account does not have permission to open that workspace area."
       footer={<Link className="authv2-link" to="/">Return to workspace</Link>}
@@ -631,7 +609,6 @@ function SignOutView() {
 
   return (
     <AuthLayout
-      eyebrow="Security"
       title="Sign out"
       description="End this QuanLinx workspace session."
       footer={<Link className="authv2-link" to="/">Cancel and return</Link>}

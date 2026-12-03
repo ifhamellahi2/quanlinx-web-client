@@ -1,0 +1,330 @@
+{
+  "generatedAt": "2026-12-03T12:27:10.979Z",
+  "phase": "after",
+  "geometry": [
+    {
+      "phase": "after",
+      "viewport": "account-menu",
+      "label": "My profile",
+      "rowHeight": 38,
+      "icon": {
+        "x": 28,
+        "y": 621,
+        "w": 18,
+        "h": 18
+      },
+      "text": {
+        "x": 56,
+        "y": 620,
+        "h": 20
+      },
+      "horizontal": true,
+      "gap": 10
+    },
+    {
+      "phase": "after",
+      "viewport": "account-menu",
+      "label": "Personal preferences",
+      "rowHeight": 38,
+      "icon": {
+        "x": 28,
+        "y": 659,
+        "w": 18,
+        "h": 18
+      },
+      "text": {
+        "x": 56,
+        "y": 658,
+        "h": 20
+      },
+      "horizontal": true,
+      "gap": 10
+    },
+    {
+      "phase": "after",
+      "viewport": "account-menu",
+      "label": "Switch workspace",
+      "rowHeight": 38,
+      "icon": {
+        "x": 28,
+        "y": 697,
+        "w": 18,
+        "h": 18
+      },
+      "text": {
+        "x": 56,
+        "y": 696,
+        "h": 20
+      },
+      "horizontal": true,
+      "gap": 10
+    },
+    {
+      "phase": "after",
+      "viewport": "account-menu",
+      "label": "Settings",
+      "rowHeight": 38,
+      "icon": {
+        "x": 28,
+        "y": 748,
+        "w": 18,
+        "h": 18
+      },
+      "text": {
+        "x": 56,
+        "y": 747,
+        "h": 20
+      },
+      "horizontal": true,
+      "gap": 10
+    },
+    {
+      "phase": "after",
+      "viewport": "account-menu",
+      "label": "Sign out",
+      "rowHeight": 38,
+      "icon": {
+        "x": 28,
+        "y": 799,
+        "w": 18,
+        "h": 18
+      },
+      "text": {
+        "x": 56,
+        "y": 798,
+        "h": 20
+      },
+      "horizontal": true,
+      "gap": 10
+    },
+    {
+      "phase": "after",
+      "viewport": "mobile-account-menu",
+      "label": "My profile",
+      "rowHeight": 44,
+      "icon": {
+        "x": 82,
+        "y": 585,
+        "w": 16,
+        "h": 16
+      },
+      "text": {
+        "x": 106,
+        "y": 584,
+        "h": 18
+      },
+      "horizontal": true,
+      "gap": 8
+    },
+    {
+      "phase": "after",
+      "viewport": "mobile-account-menu",
+      "label": "Personal preferences",
+      "rowHeight": 44,
+      "icon": {
+        "x": 82,
+        "y": 631,
+        "w": 16,
+        "h": 16
+      },
+      "text": {
+        "x": 106,
+        "y": 630,
+        "h": 18
+      },
+      "horizontal": true,
+      "gap": 8
+    },
+    {
+      "phase": "after",
+      "viewport": "mobile-account-menu",
+      "label": "Settings",
+      "rowHeight": 44,
+      "icon": {
+        "x": 82,
+        "y": 677,
+        "w": 16,
+        "h": 16
+      },
+      "text": {
+        "x": 106,
+        "y": 676,
+        "h": 18
+      },
+      "horizontal": true,
+      "gap": 8
+    },
+    {
+      "phase": "after",
+      "viewport": "mobile-account-menu",
+      "label": "Sign out",
+      "rowHeight": 44,
+      "icon": {
+        "x": 82,
+        "y": 723,
+        "w": 16,
+        "h": 16
+      },
+      "text": {
+        "x": 106,
+        "y": 722,
+        "h": 18
+      },
+      "horizontal": true,
+      "gap": 8
+    },
+    {
+      "phase": "after",
+      "viewport": "mobile-account-menu",
+      "label": "Contacts",
+      "rowHeight": 44,
+      "icon": {
+        "x": 82,
+        "y": 811,
+        "w": 16,
+        "h": 16
+      },
+      "text": {
+        "x": 106,
+        "y": 810,
+        "h": 18
+      },
+      "horizontal": true,
+      "gap": 8
+    },
+    {
+      "phase": "after",
+      "viewport": "mobile-account-menu",
+      "label": "Purchases",
+      "rowHeight": 44,
+      "icon": {
+        "x": 82,
+        "y": 857,
+        "w": 16,
+        "h": 16
+      },
+      "text": {
+        "x": 106,
+        "y": 856,
+        "h": 18
+      },
+      "horizontal": true,
+      "gap": 8
+    },
+    {
+      "phase": "after",
+      "viewport": "mobile-account-menu",
+      "label": "Accounting",
+      "rowHeight": 44,
+      "icon": {
+        "x": 82,
+        "y": 903,
+        "w": 16,
+        "h": 16
+      },
+      "text": {
+        "x": 106,
+        "y": 902,
+        "h": 18
+      },
+      "horizontal": true,
+      "gap": 8
+    },
+    {
+      "phase": "after",
+      "viewport": "mobile-account-menu",
+      "label": "Employees",
+      "rowHeight": 44,
+      "icon": {
+        "x": 82,
+        "y": 949,
+        "w": 16,
+        "h": 16
+      },
+      "text": {
+        "x": 106,
+        "y": 948,
+        "h": 18
+      },
+      "horizontal": true,
+      "gap": 8
+    },
+    {
+      "phase": "after",
+      "viewport": "mobile-account-menu",
+      "label": "Documents",
+      "rowHeight": 44,
+      "icon": {
+        "x": 82,
+        "y": 995,
+        "w": 16,
+        "h": 16
+      },
+      "text": {
+        "x": 106,
+        "y": 994,
+        "h": 18
+      },
+      "horizontal": true,
+      "gap": 8
+    },
+    {
+      "phase": "after",
+      "viewport": "mobile-account-menu",
+      "label": "Discuss",
+      "rowHeight": 44,
+      "icon": {
+        "x": 82,
+        "y": 1041,
+        "w": 16,
+        "h": 16
+      },
+      "text": {
+        "x": 106,
+        "y": 1040,
+        "h": 18
+      },
+      "horizontal": true,
+      "gap": 8
+    },
+    {
+      "phase": "after",
+      "viewport": "mobile-account-menu",
+      "label": "Field Service",
+      "rowHeight": 44,
+      "icon": {
+        "x": 82,
+        "y": 1087,
+        "w": 16,
+        "h": 16
+      },
+      "text": {
+        "x": 106,
+        "y": 1086,
+        "h": 18
+      },
+      "horizontal": true,
+      "gap": 8
+    },
+    {
+      "phase": "after",
+      "viewport": "mobile-account-menu",
+      "label": "Equipment Rental",
+      "rowHeight": 44,
+      "icon": {
+        "x": 82,
+        "y": 1133,
+        "w": 16,
+        "h": 16
+      },
+      "text": {
+        "x": 106,
+        "y": 1132,
+        "h": 18
+      },
+      "horizontal": true,
+      "gap": 8
+    }
+  ],
+  "issues": []
+}

@@ -1,0 +1,54 @@
+[
+  {
+    "file": "sign-in.png",
+    "kind": "screenshot"
+  },
+  {
+    "file": "create-account.png",
+    "kind": "screenshot"
+  },
+  {
+    "file": "mobile-sign-in.png",
+    "kind": "screenshot"
+  },
+  {
+    "file": "dashboard-upper.png",
+    "kind": "screenshot"
+  },
+  {
+    "file": "dashboard-lower.png",
+    "kind": "screenshot"
+  },
+  {
+    "file": "revenue-chart.png",
+    "kind": "screenshot"
+  },
+  {
+    "file": "mobile-dashboard.png",
+    "kind": "screenshot"
+  },
+  {
+    "file": "account-menu-account-menu.png",
+    "kind": "screenshot"
+  },
+  {
+    "file": "mobile-account-menu.png",
+    "kind": "screenshot"
+  },
+  {
+    "file": "workspace-switcher.png",
+    "kind": "screenshot"
+  },
+  {
+    "file": "sidebar-expanded.png",
+    "kind": "screenshot"
+  },
+  {
+    "file": "sidebar-collapsed.png",
+    "kind": "screenshot"
+  },
+  {
+    "file": "business-record.png",
+    "kind": "screenshot"
+  }
+]

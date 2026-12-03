@@ -41,7 +41,9 @@ export function SpectrumDotMatrixChart({
   const max = Math.max(...data.map((point) => point.value), 0);
   const unit = niceUnit(max / 14);
   const maxDots = Math.max(1, Math.ceil(max / unit));
-  const rows = Math.min(20, Math.max(10, maxDots));
+  // Wider periods draw as a small group of dot columns; one dot still equals `unit`.
+  const columns = Math.min(4, Math.max(1, Math.ceil(maxDots / 8)));
+  const rows = Math.min(12, Math.max(8, Math.ceil(maxDots / columns)));
   const scaleMax = rows * unit;
   const ticks = [scaleMax, scaleMax / 2, 0];
   const summary = data
@@ -58,19 +60,27 @@ export function SpectrumDotMatrixChart({
         <div
           className="dot-chart__plot"
           role="img"
-          aria-label={`${label}. ${summary}. Scale zero to ${formatMoney(scaleMax, currency)}. Each dot represents approximately ${formatMoney(unit, currency)}.`}
+          aria-label={`${label}. ${summary}. Scale zero to ${formatMoney(scaleMax, currency)} per column. Each dot represents approximately ${formatMoney(unit, currency)}.`}
         >
           {data.map((point) => {
-            const dots = point.value > 0 ? Math.min(rows, Math.max(1, Math.round(point.value / unit))) : 0;
+            const dots = point.value > 0 ? Math.min(maxDots, Math.max(1, Math.round(point.value / unit))) : 0;
+            const perColumn = Math.ceil(dots / columns);
             return (
               <div className="dot-chart__column" key={point.label} tabIndex={0}>
-                <div className="dot-chart__stack" aria-hidden="true">
-                  {Array.from({ length: rows }, (_, index) => (
-                    <span
-                      className={`dot-chart__dot${index >= rows - dots ? " is-filled" : ""}`}
-                      key={index}
-                    />
-                  ))}
+                <div className="dot-chart__stacks" aria-hidden="true">
+                  {Array.from({ length: columns }, (_unused, column) => {
+                    const filled = Math.max(0, Math.min(perColumn, dots - column * perColumn));
+                    return (
+                      <div className="dot-chart__stack" key={column}>
+                        {Array.from({ length: rows }, (_, index) => (
+                          <span
+                            className={`dot-chart__dot${index >= rows - filled ? " is-filled" : ""}`}
+                            key={index}
+                          />
+                        ))}
+                      </div>
+                    );
+                  })}
                 </div>
                 <span className="dot-chart__tooltip" aria-hidden="true">
                   {point.label} · {formatMoney(point.value, currency)}

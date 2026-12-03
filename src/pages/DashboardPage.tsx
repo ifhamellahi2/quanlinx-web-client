@@ -7,7 +7,7 @@ import { Badge, Button, Skeleton } from "../components/ui/Primitives";
 import { SpectrumDotMatrixChart } from "../components/charts/SpectrumDotMatrixChart";
 import { useWorkspace } from "../features/workspace/WorkspaceProvider";
 import { applicationCatalog } from "../applications/catalog";
-import type { DashboardMetric, DashboardPeriod, DashboardTransaction } from "../types/domain";
+import type { DashboardMetric, DashboardPeriod, DashboardTransaction, NavigationApplication } from "../types/domain";
 import "./dashboard-v2.css";
 
 const metricWidgets: Record<string, string> = {
@@ -23,6 +23,13 @@ const periodLabels: Record<DashboardPeriod, string> = {
 };
 
 const lowerIsBetter = new Set(["expenses", "payables", "receivables", "inventory"]);
+
+/** Widgets contributed by the installed applications in the current navigation. */
+export function collectActiveWidgets(navigation: NavigationApplication[]): Set<string> {
+  return new Set(applicationCatalog
+    .filter((application) => navigation.some((item) => item.id === application.id && item.installed && item.enabled))
+    .flatMap((application) => application.dashboardWidgets));
+}
 
 function formatCurrency(value: number, compact = false) {
   return `PKR ${new Intl.NumberFormat("en-PK", {
@@ -122,9 +129,7 @@ export function DashboardPage() {
     queryFn: () => providers.dashboard.getDashboard(companyId, period),
   });
 
-  const activeWidgets = useMemo(() => new Set(applicationCatalog
-    .filter((application) => navigation.some((item) => item.id === application.id && item.installed && item.enabled))
-    .flatMap((application) => application.dashboardWidgets)), [navigation]);
+  const activeWidgets = useMemo(() => collectActiveWidgets(navigation), [navigation]);
 
   const metrics = data?.metrics ?? [];
   const primaryMetrics = useMemo(() => {
@@ -171,7 +176,6 @@ export function DashboardPage() {
     <div className="page dashboard-v2">
       <header className="dash-head">
         <div className="dash-head__copy">
-          <p className="dash-eyebrow">Business overview</p>
           <h1>Business overview</h1>
           <p className="dash-context">
             <span>{configuration?.name ?? "Demonstration workspace"}</span>
@@ -360,7 +364,6 @@ export function DashboardPage() {
             ))}
             {activities.length === 0 && <p className="dash-empty">There are no upcoming activities for your role.</p>}
           </div>
-          <p className="dash-footnote">{activeWidgets.size} dashboard widgets available</p>
         </section>
       </div>
 

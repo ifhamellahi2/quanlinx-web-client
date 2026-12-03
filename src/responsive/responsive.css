@@ -74,6 +74,15 @@ button, a, input, textarea, select, summary { -webkit-tap-highlight-color: trans
   .dialog-content, .transaction-dialog, .select-content, .menu-content, .toast { animation: none; }
 }
 
+/* Tab strips scroll horizontally; native scrollbar arrows add noise. */
+.engine-form-tabs,
+.fin-nav,
+.settings-nav,
+.mobile-bottom-nav { scrollbar-width: none; }
+.engine-form-tabs::-webkit-scrollbar,
+.fin-nav::-webkit-scrollbar,
+.settings-nav::-webkit-scrollbar { display: none; }
+
 /* Phase 08 — shared touch layer. Width covers phones and portrait tablets; the
    pointer query additionally covers landscape phones wider than the width
    breakpoint. Compact dense exceptions (POS cart rows, table-internal

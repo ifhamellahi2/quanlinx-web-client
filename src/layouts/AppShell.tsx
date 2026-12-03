@@ -1256,13 +1256,13 @@ export function AppShell() {
                       </DropdownMenu.Label>
                       <DropdownMenu.Item className="menu-item" onSelect={() => setProfileOpen(true)}>
                         <span className="menu-item__label">
-                          <Icon icon={UserIcon} size={16} />
+                          <Icon icon={UserIcon} size={18} />
                           <span>My profile</span>
                         </span>
                       </DropdownMenu.Item>
                       <DropdownMenu.Item className="menu-item" onSelect={() => guardedNavigate("/settings/personal")}>
                         <span className="menu-item__label">
-                          <Icon icon={Settings02Icon} size={16} />
+                          <Icon icon={UserCircleIcon} size={18} />
                           <span>Personal preferences</span>
                         </span>
                       </DropdownMenu.Item>
@@ -1274,7 +1274,7 @@ export function AppShell() {
                         }}
                       >
                         <span className="menu-item__label">
-                          <Icon icon={Building02Icon} size={16} />
+                          <Icon icon={Building02Icon} size={18} />
                           <span>Switch workspace</span>
                         </span>
                         <span className="menu-item__trailing">
@@ -1285,14 +1285,14 @@ export function AppShell() {
                       <DropdownMenu.Separator className="menu-separator" />
                       <DropdownMenu.Item className="menu-item" onSelect={() => guardedNavigate("/settings")}>
                         <span className="menu-item__label">
-                          <Icon icon={Settings01Icon} size={16} />
+                          <Icon icon={Settings01Icon} size={18} />
                           <span>Settings</span>
                         </span>
                       </DropdownMenu.Item>
                       <DropdownMenu.Separator className="menu-separator" />
                       <DropdownMenu.Item className="menu-item menu-item--danger" onSelect={() => guardedNavigate("/auth/sign-out")}>
                         <span className="menu-item__label">
-                          <Icon icon={Logout01Icon} size={16} />
+                          <Icon icon={Logout01Icon} size={18} />
                           <span>Sign out</span>
                         </span>
                       </DropdownMenu.Item>
@@ -1320,6 +1320,7 @@ export function AppShell() {
                           <DropdownMenu.Item
                             className={`menu-item ${isCurrent ? "is-selected" : ""}`}
                             key={company.id}
+                            title={company.name}
                             disabled={!allowedCompanyIds.includes(company.id)}
                             onSelect={() => {
                               guard(() => setCompanyId(company.id));
@@ -1499,6 +1500,7 @@ export function AppShell() {
                         <button
                           type="button"
                           key={company.id}
+                          title={`${company.name}${configName ? ` ┬╖ ${configName}` : ""}`}
                           aria-pressed={company.id === companyId}
                           onClick={() => {
                             guard(() => setCompanyId(company.id));

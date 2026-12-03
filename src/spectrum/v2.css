@@ -776,12 +776,12 @@
   align-items: center;
   justify-content: space-between;
   gap: 10px;
-  min-height: 36px;
-  padding: 4px 8px;
+  min-height: 38px;
+  padding: 2px 10px;
   border-radius: 6px;
   color: var(--v2-text);
-  font-size: 13px;
-  line-height: 18px;
+  font-size: 14px;
+  line-height: 20px;
   cursor: pointer;
   outline: none;
 }
@@ -789,17 +789,17 @@
 .spectrum-v2-menu .menu-item:focus,
 .spectrum-v2-menu .menu-item.is-selected { background: var(--v2-canvas); color: var(--v2-text); }
 .spectrum-v2-menu .menu-item[data-disabled] { opacity: 0.45; cursor: not-allowed; }
-.spectrum-v2-menu .menu-item__label { display: inline-flex; flex-direction: row; align-items: center; gap: 8px; min-width: 0; }
-.spectrum-v2-menu .menu-item__label svg { color: #65645D; flex: 0 0 auto; }
+.spectrum-v2-menu .menu-item__label { display: inline-flex; flex-direction: row; align-items: center; gap: 10px; min-width: 0; }
+.spectrum-v2-menu .menu-item__label svg { width: 18px; height: 18px; color: #65645D; flex: 0 0 auto; }
 .spectrum-v2-menu .menu-item__label > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.spectrum-v2-menu .menu-item__trailing { display: inline-flex; align-items: center; gap: 4px; color: #65645D; min-width: 0; max-width: 120px; }
+.spectrum-v2-menu .menu-item__trailing { display: inline-flex; align-items: center; gap: 4px; color: #65645D; min-width: 0; max-width: 132px; flex: 0 1 auto; }
 .spectrum-v2-menu .menu-item__trailing small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 11px; color: #65645D; }
 .spectrum-v2-menu .menu-item--back { color: #65645D; font-weight: 550; }
 .spectrum-v2-menu .menu-item--danger { color: var(--v2-danger); }
 .spectrum-v2-menu .menu-item--danger .menu-item__label svg { color: var(--v2-danger); }
 .spectrum-v2-menu .menu-item__workspace { display: flex; min-width: 0; flex-direction: column; gap: 2px; padding: 3px 0; }
-.spectrum-v2-menu .menu-item__workspace strong { font-size: 13px; font-weight: 550; line-height: 18px; color: var(--v2-text); }
-.spectrum-v2-menu .menu-item__workspace small { color: #65645D; font-size: 12px; line-height: 16px; }
+.spectrum-v2-menu .menu-item__workspace strong { font-size: 13px; font-weight: 550; line-height: 18px; color: var(--v2-text); overflow-wrap: anywhere; }
+.spectrum-v2-menu .menu-item__workspace small { color: #65645D; font-size: 12px; line-height: 16px; overflow-wrap: anywhere; }
 .spectrum-v2-menu .menu-item__check {
   display: inline-flex;
   align-items: center;

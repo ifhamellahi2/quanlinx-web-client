@@ -379,7 +379,6 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
 .select-item[data-disabled], .menu-item[data-disabled] { color: #A09E96; cursor: not-allowed; }
 .select-item svg { color: var(--success); }
 .menu-content__heading { display: block; padding: 7px 9px 6px; color: var(--muted); font-size: 9px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
-.menu-item > span:first-child { display: flex; flex-direction: column; gap: 4px; }
 .menu-item strong { font-size: 11px; font-weight: 550; }
 .menu-item small { color: var(--muted); font-size: 9px; }
 .menu-item__check { color: var(--success); font-size: 9px; }
