@@ -104,6 +104,7 @@ Key rules (details in `AGENTS.md`):
 | `docs/spectrum-v2-performance-report.md` | Bundle measurements and trade-offs |
 | `docs/spectrum-v2-odoo-readiness.md` | Earlier integration-readiness notes |
 | `ODOO-INTEGRATION.md` | How the next agent should integrate a real Odoo installation |
+| `docs/spectrum-v2-release-operations.md` | Update, rollback, database-preservation and Odoo acceptance checklist |
 | `screenshots/` | Phase evidence (desktop, tablet, mobile) |
 
 ## Boundaries
