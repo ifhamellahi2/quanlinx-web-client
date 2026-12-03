@@ -40,16 +40,19 @@ describe("business workspace", () => {
     expect(await screen.findByText(/This week · PKR/)).toBeInTheDocument();
   });
 
-  it("switches the mock business configuration and its application set", async () => {
+  it("searches and filters the mock application catalog", async () => {
     const user = userEvent.setup();
     renderWorkspace(<ApplicationCenterPage />);
 
-    const manufacturing = (await screen.findByText("Orbit Textile Demo")).closest("button");
-    expect(manufacturing).not.toBeNull();
-    await user.click(manufacturing!);
-    expect(manufacturing).toHaveAttribute("aria-pressed", "true");
-    expect(screen.getByText(/Production orders, material planning and finished goods/)).toBeInTheDocument();
-    expect(screen.getAllByText("Manufacturing").length).toBeGreaterThan(0);
+    expect(await screen.findByRole("heading", { name: "Application Center" })).toBeInTheDocument();
+    const catalog = screen.getByRole("region", { name: "Application catalog" });
+    await user.type(screen.getByRole("searchbox", { name: "Search applications" }), "field service");
+    expect(await within(catalog).findByText("Field Service")).toBeInTheDocument();
+    expect(within(catalog).queryByRole("heading", { name: "Manufacturing" })).not.toBeInTheDocument();
+
+    await user.clear(screen.getByRole("searchbox", { name: "Search applications" }));
+    await user.click(within(catalog).getByRole("button", { name: "Services" }));
+    expect(within(catalog).getByText("Equipment Rental")).toBeInTheDocument();
   });
 
   it("opens a focused transaction preview", async () => {

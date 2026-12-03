@@ -1,5 +1,7 @@
 import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
+import { PageTitle } from "../layouts/AppShell";
+import { SettingsArea } from "../settings/SettingsNavigation";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useProviders, useToast } from "../app/AppProviders";
 import { Badge } from "../components/ui/Primitives";
@@ -56,9 +58,14 @@ export function PermissionMatrixPage() {
 
   return (
     <div className="page administration-page">
+      <SettingsArea>
+      <PageTitle
+        title="Roles & permissions"
+        description="Direct, inherited, effective and feature-dependent access. Browser-local only; nothing is enforced by a backend."
+        actions={<Link className="button button--secondary button--sm" to="/admin/record-rules">Review record rules</Link>}
+      />
       <div className="administration-intro">
-        <span className="administration-intro__eyebrow">ADMINISTRATION CENTER</span>
-        <p>Direct, inherited, effective and feature-dependent access · browser-local only</p>
+        <span className="administration-intro__eyebrow">SETTINGS · ACCESS</span>
         <Link to="/admin/record-rules">Review record rule concepts</Link>
       </div>
       <section className="admin-panel">
@@ -125,6 +132,7 @@ export function PermissionMatrixPage() {
           {!effective.some((permission) => permission.allowed) && <p>No permissions are allowed for this user and company combination.</p>}
         </div>
       </section>
+      </SettingsArea>
     </div>
   );
 }

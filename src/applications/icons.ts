@@ -54,6 +54,7 @@ export const applicationIcons: Record<string, IconSvgElement> = {
   analytics: ChartIcon,
   message: MessageSquareIcon,
   truck: TruckIcon,
+  briefcase: Briefcase01Icon,
   grid: Grid02Icon,
 };
 
@@ -84,6 +85,8 @@ export const applicationNavIcons: Record<string, IconSvgElement> = Object.fromEn
     ["calendar", "calendar"],
     ["discuss", "message"],
     ["fleet", "truck"],
+    ["field-service", "wrench"],
+    ["equipment-rental", "briefcase"],
     ["studio", "grid"],
   ].map(([id, icon]) => [id, applicationIcons[icon]]),
 );

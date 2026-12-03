@@ -42,7 +42,7 @@ describe("administration screens", () => {
   it("renders status tabs and applies a tab filter through the shared list view", async () => {
     const user = userEvent.setup();
     renderAdmin("/admin/users");
-    expect(await screen.findByRole("heading", { name: "Users" })).toBeInTheDocument();
+    expect(await screen.findByRole("heading", { name: "Members" })).toBeInTheDocument();
     expect((await screen.findAllByText("Ayesha Khan")).length).toBeGreaterThan(0);
     await user.click(screen.getByRole("button", { name: "Invited" }));
     expect((await screen.findAllByText("Amina Rahman")).length).toBeGreaterThan(0);

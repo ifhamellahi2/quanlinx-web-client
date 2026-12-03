@@ -122,24 +122,56 @@ const generalCategories: SettingsCategory[] = [
     ],
   },
   {
-    id: "user", label: "User preferences", description: "Personal preferences isolated for each mock user.", scope: "user", requiredRoles: ALL_ROLES,
+    id: "profile", label: "My profile", description: "Your personal identity details in this demonstration workspace.", scope: "user", requiredRoles: ALL_ROLES,
     sections: [
       section("profile", "Personal profile", [
         group("identity", "Identity", [
-          text("user.profile.displayName", "Display name", "Personal display name; does not change the user record.", "user", "Demo Workspace User"),
-          select("user.profile.language", "Preferred language", "Personal language preference.", "user", "en", languages),
-          select("user.profile.timezone", "Preferred time zone", "Personal time zone preference.", "user", "Asia/Karachi", timezones),
-          select("user.profile.dateFormat", "Preferred date format", "Personal date display format.", "user", "dd MMM yyyy", dateFormats),
-          select("user.profile.timeFormat", "Preferred time format", "Personal time display format.", "user", "12h", timeFormats),
+          text("profile.displayName", "Display name", "Personal display name; does not change the user record.", "user", "Demo Workspace User"),
+          text("profile.jobTitle", "Job title", "Shown beside your name in demonstrations.", "user", "Operations lead"),
+          text("profile.phone", "Contact number", "Personal contact number for mock activity.", "user", "+92 300 1234567"),
+          image("profile.avatar", "Profile photo", "A mock image selection; no file is uploaded.", "user", { help: "Only the chosen file name is stored in this browser." }),
         ]),
       ]),
+    ],
+  },
+  {
+    id: "personal", label: "Personal preferences", description: "Personal workspace behaviour, isolated for each mock user.", scope: "user", requiredRoles: ALL_ROLES,
+    sections: [
       section("workspace", "Workspace experience", [
         group("layout", "Layout", [
-          radio("user.workspace.listDensity", "List density", "Preferred density for list views.", "user", "comfortable", options(["comfortable", "Comfortable"], ["compact", "Compact"])),
-          select("user.workspace.defaultWorkspace", "Default workspace", "Page shown after sign-in.", "user", "/", options(["/", "Business overview"], ["/contacts", "Contacts"], ["/apps", "Application Center"])),
-          multi("user.workspace.shortcuts", "Navigation shortcuts", "Preferred shortcuts; visibility is simulated.", "user", ["dashboard", "contacts"], options(["dashboard", "Overview"], ["contacts", "Contacts"], ["apps", "Application Center"], ["settings", "Settings"])),
-          bool("user.workspace.reducedMotion", "Reduce motion", "Requests reduced animation where supported.", "user", false, { help: "A preference only; the design system does not add a new theme." }),
+          radio("personal.listDensity", "List density", "Preferred density for list views.", "user", "comfortable", options(["comfortable", "Comfortable"], ["compact", "Compact"])),
+          select("personal.defaultWorkspace", "Default workspace", "Page shown after sign-in.", "user", "/", options(["/", "Business overview"], ["/contacts", "Contacts"], ["/apps", "Application Center"])),
+          multi("personal.shortcuts", "Navigation shortcuts", "Preferred shortcuts; visibility is simulated.", "user", ["dashboard", "contacts"], options(["dashboard", "Overview"], ["contacts", "Contacts"], ["apps", "Application Center"], ["settings", "Settings"])),
+          bool("personal.reducedMotion", "Reduce motion", "Requests reduced animation where supported.", "user", false, { help: "A preference only; the design system does not add a new theme." }),
         ], { actions: [{ id: "open-user-notifications", label: "Open notification preferences", path: "/settings/notifications" }] }),
+      ]),
+    ],
+  },
+  {
+    id: "regional", label: "Language & regional", description: "Personal language, time zone and formatting preferences.", scope: "user", requiredRoles: ALL_ROLES,
+    sections: [
+      section("locale", "Language and regional format", [
+        group("formats", "Formats", [
+          select("regional.language", "Preferred language", "Personal language preference.", "user", "en", languages),
+          select("regional.timezone", "Preferred time zone", "Personal time zone preference.", "user", "Asia/Karachi", timezones),
+          select("regional.dateFormat", "Preferred date format", "Personal date display format.", "user", "dd MMM yyyy", dateFormats),
+          select("regional.timeFormat", "Preferred time format", "Personal time display format.", "user", "12h", timeFormats),
+          select("regional.numberFormat", "Number format", "Preferred numeric grouping.", "user", "en-PK", numberFormats),
+          select("regional.firstDay", "First day of week", "Used in calendar and date pickers.", "user", "monday", options(["monday", "Monday"], ["sunday", "Sunday"])),
+        ]),
+      ]),
+    ],
+  },
+  {
+    id: "account", label: "Account security", description: "Sign-in concepts for your personal account. No policy is enforced.", scope: "user", requiredRoles: ALL_ROLES,
+    sections: [
+      section("account", "Account security", [
+        group("access", "Sign-in", [
+          readonly("account.password.changed", "Password", "Managed by the demonstration sign-in flow; no password is stored here.", "user", "Mock password · last changed in this demo"),
+          bool("account.twoFactor", "Two-factor verification", "Concept only; the mock sign-in flow is unchanged.", "user", false, { warning: "This does not enforce real two-factor authentication." }),
+          bool("account.loginAlerts", "Sign-in alerts", "Concept only; no email is sent.", "user", true),
+          readonly("account.sessions", "Active sessions", "Review mock sessions in Administration → Active sessions.", "user", "Mock entry point · no real sessions revoked"),
+        ], { actions: [{ id: "open-account-sessions", label: "Review active sessions", path: "/admin/security/sessions" }] }),
       ]),
     ],
   },
@@ -427,6 +459,18 @@ const appSettingSections: Record<string, SettingSection[]> = {
       bool("contacts.duplicateWarning", "Duplicate warning", "Show illustrative duplicate-contact warnings.", "company", true),
       select("contacts.addressFormat", "Address format", "Preferred address display format.", "company", "standard", options(["standard", "Standard"], ["compact", "Compact"])),
     ]),
+  ])],
+  "equipment-rental": [section("configuration", "Equipment rental configuration", [
+    group("agreements", "Rental agreements", [
+      number("rental.defaultDurationDays", "Default rental duration", "Days proposed for a new rental agreement.", "company", 7, { validation: { min: 1, max: 365 } }),
+      money("rental.deposit", "Security deposit", "Illustrative deposit requested with each agreement.", "company", 25000, { validation: { min: 0 } }),
+      percent("rental.lateFee", "Late return fee", "Percentage applied after the agreed return date.", "company", 10, { validation: { min: 0, max: 100 } }),
+      bool("rental.contractRequired", "Require a signed agreement", "Reveals the agreement confirmation step in mock handovers.", "company", true),
+      relation("rental.pickupLocation", "Default pickup location", "Location proposed when an agreement starts.", "company", "karachi", warehouses, "stock.warehouse"),
+      select("rental.handoverMode", "Handover mode", "How equipment is handed to the renter.", "company", "pickup", options(["pickup", "Customer pickup"], ["delivery", "Delivery"], ["onsite", "On-site handover"])),
+      multi("rental.equipmentCategories", "Equipment categories", "Categories available in the rental catalogue.", "company", ["tools"], options(["tools", "Tools"], ["vehicles", "Vehicles"], ["events", "Event equipment"])),
+      field("rental.scheduleWidget", "Availability schedule", "Metadata supplied by the rental integration using a widget this client does not implement.", "unsupported", "company", "week-grid", { unsupportedType: "rental-week-grid", warning: "The definition and its stored value are preserved for a future integration." }),
+    ], { actions: [{ id: "open-rental", label: "Open rental agreements", path: "/pending/rental-agreements" }] }),
   ])],
 };
 

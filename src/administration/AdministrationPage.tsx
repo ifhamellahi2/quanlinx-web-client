@@ -1,5 +1,6 @@
 import { useMemo } from "react";
 import { Link, useNavigate, useParams, useSearchParams } from "react-router-dom";
+import { SettingsArea } from "../settings/SettingsNavigation";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useProviders, useToast } from "../app/AppProviders";
 import type { EngineRecord, FilterGroup } from "../engine/contracts";
@@ -15,9 +16,9 @@ const ALL_FILTERS: FilterGroup = { operator: "and", rules: [] };
 
 const SECTIONS: Record<SectionKey, { model: string; label: string; description: string; banner: string; tabs?: Tab[] }> = {
   users: {
-    model: ADMIN_MODEL_IDS.users, label: "Users",
-    description: "Customer-managed demonstration users with roles, groups, company access and security status.",
-    banner: "Users are browser-local records. No identity provider, password store or email service is connected.",
+    model: ADMIN_MODEL_IDS.users, label: "Members",
+    description: "Workspace members with roles, groups, company access and security status.",
+    banner: "Members are browser-local records. No identity provider, password store or email service is connected.",
     tabs: [
       { id: "all", label: "All" },
       { id: "active", label: "Active", filter: adminFilter("status", "active") },
@@ -213,9 +214,11 @@ export function AdministrationPage({ section: sectionOverride }: { section?: str
 
   return (
     <div className="page administration-page">
+      <SettingsArea>
       <div className="administration-intro">
-        <span className="administration-intro__eyebrow">ADMINISTRATION CENTER</span>
-        <p>{section === "users" ? `${userCount} mock users · ${invitationCount} pending invitations` : "Mock data · browser-local · no real authorization"}</p>
+        <span className="administration-intro__eyebrow">SETTINGS · ADMINISTRATION</span>
+        <p>{section === "users" ? `${userCount} mock members · ${invitationCount} pending invitations` : "Mock data · browser-local · no real authorization"}</p>
+        <Link to="/settings">Back to settings</Link>
         <Link to="/settings/security">Security settings</Link>
       </div>
       {config.tabs && (
@@ -241,6 +244,7 @@ export function AdministrationPage({ section: sectionOverride }: { section?: str
         banner={config.banner}
         hideViewSwitcher
       />
+      </SettingsArea>
     </div>
   );
 }

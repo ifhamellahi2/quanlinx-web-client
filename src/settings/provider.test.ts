@@ -33,7 +33,7 @@ describe("settings provider scopes and visibility", () => {
   it("isolates company, user and application namespaces", async () => {
     const result = await settingsProvider.saveValues({
       "company.defaults.warehouse": "lahore",
-      "user.profile.displayName": "Custom Demo User",
+      "profile.displayName": "Custom Demo User",
       "general.regional.timezone": "UTC",
       "sales.quotations.validityDays": 45,
     }, memberInput);
@@ -41,7 +41,7 @@ describe("settings provider scopes and visibility", () => {
 
     const own = await settingsProvider.getValues(memberInput);
     expect(own["company.defaults.warehouse"]).toBe("lahore");
-    expect(own["user.profile.displayName"]).toBe("Custom Demo User");
+    expect(own["profile.displayName"]).toBe("Custom Demo User");
     expect(own["general.regional.timezone"]).toBe("UTC");
     expect(own["sales.quotations.validityDays"]).toBe(45);
 
@@ -51,7 +51,7 @@ describe("settings provider scopes and visibility", () => {
     expect(otherCompany["sales.quotations.validityDays"]).toBe(30);
 
     const otherUser = await settingsProvider.getValues(adminInput);
-    expect(otherUser["user.profile.displayName"]).toBe("Demo Workspace User");
+    expect(otherUser["profile.displayName"]).toBe("Demo Workspace User");
 
     const manufacturingCompany = await settingsProvider.getValues({ ...memberInput, companyId: "company-3" });
     expect(manufacturingCompany["company.defaults.warehouse"]).toBe("karachi");

@@ -941,8 +941,8 @@ function ProfileDialog({
     enabled: open,
   });
 
-  const preferredLanguage = String(userValues?.["user.profile.language"] ?? settings?.locale ?? "en");
-  const preferredTimezone = String(userValues?.["user.profile.timezone"] ?? settings?.timezone ?? "Asia/Karachi");
+  const preferredLanguage = String(userValues?.["regional.language"] ?? settings?.locale ?? "en");
+  const preferredTimezone = String(userValues?.["regional.timezone"] ?? settings?.timezone ?? "Asia/Karachi");
   const isAdmin = role === ADMIN_ROLES.admin;
 
   function goTo(path: string) {
@@ -984,11 +984,11 @@ function ProfileDialog({
               <dl className="spectrum-v2-profile-list">
                 <div><dt>Language</dt><dd>{preferredLanguage === "ur" ? "Urdu (ur)" : "English (en)"}</dd></div>
                 <div><dt>Time zone</dt><dd>{preferredTimezone}</dd></div>
-                <div><dt>Date format</dt><dd>{String(userValues?.["user.profile.dateFormat"] ?? settings?.dateFormat ?? "dd MMM yyyy")}</dd></div>
+                <div><dt>Date format</dt><dd>{String(userValues?.["regional.dateFormat"] ?? settings?.dateFormat ?? "dd MMM yyyy")}</dd></div>
                 <div><dt>Display currency</dt><dd>{settings?.currency ?? activeCompany?.currency ?? "PKR"}</dd></div>
               </dl>
               <div className="spectrum-v2-profile-actions">
-                <Button variant="secondary" type="button" onClick={() => goTo("/settings/user")}>
+                <Button variant="secondary" type="button" onClick={() => goTo("/settings/personal")}>
                   Personal preferences
                 </Button>
                 <Button variant="secondary" type="button" onClick={() => goTo("/settings/notifications")}>
@@ -1260,7 +1260,7 @@ export function AppShell() {
                           <span>My profile</span>
                         </span>
                       </DropdownMenu.Item>
-                      <DropdownMenu.Item className="menu-item" onSelect={() => guardedNavigate("/settings/user")}>
+                      <DropdownMenu.Item className="menu-item" onSelect={() => guardedNavigate("/settings/personal")}>
                         <span className="menu-item__label">
                           <Icon icon={Settings02Icon} size={16} />
                           <span>Personal preferences</span>
@@ -1531,7 +1531,7 @@ export function AppShell() {
                         <span>My profile</span>
                       </span>
                     </button>
-                    <Link to="/settings/user" onClick={(event) => guardedMobileLink(event, "/settings/user")}>
+                    <Link to="/settings/personal" onClick={(event) => guardedMobileLink(event, "/settings/personal")}>
                       <span className="mobile-workspace-menu__link-label">
                         <Icon icon={Settings02Icon} size={16} />
                         <span>Personal preferences</span>

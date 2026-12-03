@@ -1,5 +1,7 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
+import { PageTitle } from "../layouts/AppShell";
+import { SettingsArea } from "../settings/SettingsNavigation";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useProviders, useToast } from "../app/AppProviders";
 import { Badge } from "../components/ui/Primitives";
@@ -28,14 +30,20 @@ export function SecurityPage() {
 
   return (
     <div className="page administration-page">
+      <SettingsArea>
+      <PageTitle
+        title="Security"
+        description="Security posture, sign-in history and mock recovery status. No real second factor or password is stored."
+        actions={<Link className="button button--secondary button--sm" to="/admin/permissions">Review permissions</Link>}
+      />
       <div className="administration-intro">
-        <span className="administration-intro__eyebrow">ADMINISTRATION CENTER</span>
-        <p>Security posture · sign-in history · mock recovery status</p>
+        <span className="administration-intro__eyebrow">SETTINGS · SECURITY</span>
         <Link to="/admin/security/sessions">Open active sessions</Link>
+        <Link to="/admin/permissions">Review permissions</Link>
       </div>
       <section className="admin-panel">
         <header className="admin-panel__header">
-          <div><h2>Security</h2><p>Status flags are demonstration metadata. No real second factor, recovery code or password is stored.</p></div>
+          <div><h2>Security posture</h2><p>Status flags are demonstration metadata. No real second factor, recovery code or password is stored.</p></div>
           <label>User
             <select aria-label="Security user" value={user?.id ?? ""} onChange={(event) => setUserId(event.target.value)}>
               {(snapshot?.users ?? []).map((item) => <option key={item.id} value={item.id}>{item.name}</option>)}
@@ -79,6 +87,7 @@ export function SecurityPage() {
           </table>
         </div>
       </section>
+      </SettingsArea>
     </div>
   );
 }

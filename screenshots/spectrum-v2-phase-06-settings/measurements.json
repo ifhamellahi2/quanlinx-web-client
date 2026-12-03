@@ -1,0 +1,1331 @@
+{
+  "generatedAt": "2026-12-03T02:41:42.154Z",
+  "base": "http://127.0.0.1:4173",
+  "audit": [
+    {
+      "label": "1440x900-settings-landing",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "horizontalOverflow": 0,
+      "heading": {
+        "width": 539,
+        "height": 35,
+        "top": 90,
+        "fontSize": "30px",
+        "fontFamily": "\"Space Grotesk Variable\", \"Space Grotesk\", sans-serif"
+      },
+      "rail": {
+        "width": 184,
+        "height": 518,
+        "top": 175,
+        "fontSize": "16px",
+        "fontFamily": "\"Inter Variable\", Inter, sans-serif"
+      },
+      "content": {
+        "width": 952,
+        "height": 1047,
+        "top": 175,
+        "fontSize": "16px",
+        "fontFamily": "\"Inter Variable\", Inter, sans-serif"
+      },
+      "field": null,
+      "card": null,
+      "controls": [],
+      "clipped": [],
+      "navLinks": 18,
+      "selectedCategory": null
+    },
+    {
+      "label": "1440x900-settings-general",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "horizontalOverflow": 0,
+      "heading": {
+        "width": 523,
+        "height": 35,
+        "top": 90,
+        "fontSize": "30px",
+        "fontFamily": "\"Space Grotesk Variable\", \"Space Grotesk\", sans-serif"
+      },
+      "rail": {
+        "width": 184,
+        "height": 518,
+        "top": 175,
+        "fontSize": "16px",
+        "fontFamily": "\"Inter Variable\", Inter, sans-serif"
+      },
+      "content": {
+        "width": 952,
+        "height": 3411,
+        "top": 175,
+        "fontSize": "16px",
+        "fontFamily": "\"Inter Variable\", Inter, sans-serif"
+      },
+      "field": {
+        "width": 918,
+        "height": 77,
+        "top": 314,
+        "fontSize": "16px",
+        "fontFamily": "\"Inter Variable\", Inter, sans-serif"
+      },
+      "card": null,
+      "controls": [
+        {
+          "label": "Company name",
+          "height": 36
+        },
+        {
+          "label": "Country",
+          "height": 36
+        },
+        {
+          "label": "State or region",
+          "height": 36
+        },
+        {
+          "label": "City",
+          "height": 36
+        },
+        {
+          "label": "Postal code",
+          "height": 36
+        },
+        {
+          "label": "Telephone",
+          "height": 36
+        },
+        {
+          "label": "Email",
+          "height": 36
+        },
+        {
+          "label": "Website",
+          "height": 36
+        },
+        {
+          "label": "Tax registration reference",
+          "height": 36
+        },
+        {
+          "label": "Business registration reference",
+          "height": 36
+        },
+        {
+          "label": "Language",
+          "height": 36
+        },
+        {
+          "label": "Time zone",
+          "height": 36
+        },
+        {
+          "label": "Currency",
+          "height": 36
+        },
+        {
+          "label": "Date format",
+          "height": 36
+        },
+        {
+          "label": "Time format",
+          "height": 36
+        },
+        {
+          "label": "Number format",
+          "height": 36
+        },
+        {
+          "label": "Financial year start",
+          "height": 36
+        },
+        {
+          "label": "Paper format",
+          "height": 36
+        },
+        {
+          "label": "Reference prefix",
+          "height": 36
+        },
+        {
+          "label": "Notification digest",
+          "height": 36
+        },
+        {
+          "label": "Reset General to defaults",
+          "height": 36
+        }
+      ],
+      "clipped": [],
+      "navLinks": 18,
+      "selectedCategory": "General"
+    },
+    {
+      "label": "1440x900-application-center",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "horizontalOverflow": 0,
+      "heading": {
+        "width": 544,
+        "height": 35,
+        "top": 90,
+        "fontSize": "30px",
+        "fontFamily": "\"Space Grotesk Variable\", \"Space Grotesk\", sans-serif"
+      },
+      "rail": {
+        "width": 184,
+        "height": 828,
+        "top": 175,
+        "fontSize": "16px",
+        "fontFamily": "\"Inter Variable\", Inter, sans-serif"
+      },
+      "content": {
+        "width": 952,
+        "height": 2412,
+        "top": 175,
+        "fontSize": "16px",
+        "fontFamily": "\"Inter Variable\", Inter, sans-serif"
+      },
+      "field": null,
+      "card": {
+        "width": 297,
+        "height": 204,
+        "top": 372,
+        "fontSize": "16px",
+        "fontFamily": "\"Inter Variable\", Inter, sans-serif"
+      },
+      "controls": [
+        {
+          "label": "Search applications",
+          "height": 36
+        }
+      ],
+      "clipped": [],
+      "navLinks": 18,
+      "selectedCategory": "Application Center"
+    },
+    {
+      "label": "1440x900-app-config-field-service",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "horizontalOverflow": 0,
+      "heading": {
+        "width": 363,
+        "height": 35,
+        "top": 127,
+        "fontSize": "30px",
+        "fontFamily": "\"Space Grotesk Variable\", \"Space Grotesk\", sans-serif"
+      },
+      "rail": {
+        "width": 184,
+        "height": 829,
+        "top": 212,
+        "fontSize": "16px",
+        "fontFamily": "\"Inter Variable\", Inter, sans-serif"
+      },
+      "content": {
+        "width": 952,
+        "height": 426,
+        "top": 212,
+        "fontSize": "16px",
+        "fontFamily": "\"Inter Variable\", Inter, sans-serif"
+      },
+      "field": {
+        "width": 918,
+        "height": 101,
+        "top": 381,
+        "fontSize": "16px",
+        "fontFamily": "\"Inter Variable\", Inter, sans-serif"
+      },
+      "card": null,
+      "controls": [
+        {
+          "label": "Configuration notes",
+          "height": 36
+        },
+        {
+          "label": "Reset Field Service to defaults",
+          "height": 36
+        }
+      ],
+      "clipped": [],
+      "navLinks": 18,
+      "selectedCategory": "Field Service"
+    },
+    {
+      "label": "1440x900-app-config-equipment-rental",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "horizontalOverflow": 0,
+      "heading": {
+        "width": 422,
+        "height": 35,
+        "top": 127,
+        "fontSize": "30px",
+        "fontFamily": "\"Space Grotesk Variable\", \"Space Grotesk\", sans-serif"
+      },
+      "rail": {
+        "width": 184,
+        "height": 829,
+        "top": 212,
+        "fontSize": "16px",
+        "fontFamily": "\"Inter Variable\", Inter, sans-serif"
+      },
+      "content": {
+        "width": 952,
+        "height": 1025,
+        "top": 212,
+        "fontSize": "16px",
+        "fontFamily": "\"Inter Variable\", Inter, sans-serif"
+      },
+      "field": {
+        "width": 918,
+        "height": 77,
+        "top": 381,
+        "fontSize": "16px",
+        "fontFamily": "\"Inter Variable\", Inter, sans-serif"
+      },
+      "card": null,
+      "controls": [
+        {
+          "label": "Default rental duration",
+          "height": 36
+        },
+        {
+          "label": "Security deposit",
+          "height": 36
+        },
+        {
+          "label": "Late return fee",
+          "height": 36
+        },
+        {
+          "label": "Default pickup location",
+          "height": 36
+        },
+        {
+          "label": "Handover mode",
+          "height": 36
+        },
+        {
+          "label": "Add equipment categories",
+          "height": 36
+        },
+        {
+          "label": "Reset Equipment Rental to defaults",
+          "height": 36
+        }
+      ],
+      "clipped": [],
+      "navLinks": 18,
+      "selectedCategory": "Equipment Rental"
+    },
+    {
+      "label": "1440x900-app-detail-field-service",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "horizontalOverflow": 0,
+      "heading": {
+        "width": 122,
+        "height": 30,
+        "top": 138,
+        "fontSize": "20px",
+        "fontFamily": "\"Space Grotesk Variable\", \"Space Grotesk\", sans-serif"
+      },
+      "rail": {
+        "width": 184,
+        "height": 518,
+        "top": 90,
+        "fontSize": "16px",
+        "fontFamily": "\"Inter Variable\", Inter, sans-serif"
+      },
+      "content": {
+        "width": 952,
+        "height": 788,
+        "top": 90,
+        "fontSize": "16px",
+        "fontFamily": "\"Inter Variable\", Inter, sans-serif"
+      },
+      "field": null,
+      "card": null,
+      "controls": [
+        {
+          "label": "Open configuration",
+          "height": 36
+        },
+        {
+          "label": "Remove application",
+          "height": 36
+        },
+        {
+          "label": "Back to catalog",
+          "height": 36
+        }
+      ],
+      "clipped": [],
+      "navLinks": 18,
+      "selectedCategory": null
+    },
+    {
+      "label": "1440x900-settings-profile",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "horizontalOverflow": 0,
+      "heading": {
+        "width": 386,
+        "height": 35,
+        "top": 90,
+        "fontSize": "30px",
+        "fontFamily": "\"Space Grotesk Variable\", \"Space Grotesk\", sans-serif"
+      },
+      "rail": {
+        "width": 184,
+        "height": 518,
+        "top": 175,
+        "fontSize": "16px",
+        "fontFamily": "\"Inter Variable\", Inter, sans-serif"
+      },
+      "content": {
+        "width": 952,
+        "height": 555,
+        "top": 175,
+        "fontSize": "16px",
+        "fontFamily": "\"Inter Variable\", Inter, sans-serif"
+      },
+      "field": {
+        "width": 918,
+        "height": 77,
+        "top": 314,
+        "fontSize": "16px",
+        "fontFamily": "\"Inter Variable\", Inter, sans-serif"
+      },
+      "card": null,
+      "controls": [
+        {
+          "label": "Display name",
+          "height": 36
+        },
+        {
+          "label": "Job title",
+          "height": 36
+        },
+        {
+          "label": "Contact number",
+          "height": 36
+        },
+        {
+          "label": "Reset My profile to defaults",
+          "height": 36
+        }
+      ],
+      "clipped": [],
+      "navLinks": 18,
+      "selectedCategory": "My profile"
+    },
+    {
+      "label": "1440x900-admin-members",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "horizontalOverflow": 0,
+      "heading": {
+        "width": 480,
+        "height": 35,
+        "top": 173,
+        "fontSize": "30px",
+        "fontFamily": "\"Space Grotesk Variable\", \"Space Grotesk\", sans-serif"
+      },
+      "rail": {
+        "width": 184,
+        "height": 694,
+        "top": 90,
+        "fontSize": "16px",
+        "fontFamily": "\"Inter Variable\", Inter, sans-serif"
+      },
+      "content": {
+        "width": 952,
+        "height": 1297,
+        "top": 90,
+        "fontSize": "16px",
+        "fontFamily": "\"Inter Variable\", Inter, sans-serif"
+      },
+      "field": null,
+      "card": null,
+      "controls": [
+        {
+          "label": "Filter field",
+          "height": 36
+        },
+        {
+          "label": "Filter operator",
+          "height": 36
+        },
+        {
+          "label": "Filter value",
+          "height": 36
+        },
+        {
+          "label": "Add filter",
+          "height": 36
+        },
+        {
+          "label": "Group by",
+          "height": 36
+        },
+        {
+          "label": "Display density",
+          "height": 36
+        },
+        {
+          "label": "Export",
+          "height": 36
+        },
+        {
+          "label": "New user",
+          "height": 36
+        },
+        {
+          "label": "Saved view name",
+          "height": 36
+        },
+        {
+          "label": "Save view",
+          "height": 36
+        }
+      ],
+      "clipped": [],
+      "navLinks": 23,
+      "selectedCategory": "Members"
+    },
+    {
+      "label": "1440x900-admin-invitations",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "horizontalOverflow": 0,
+      "heading": {
+        "width": 513,
+        "height": 35,
+        "top": 173,
+        "fontSize": "30px",
+        "fontFamily": "\"Space Grotesk Variable\", \"Space Grotesk\", sans-serif"
+      },
+      "rail": {
+        "width": 184,
+        "height": 694,
+        "top": 90,
+        "fontSize": "16px",
+        "fontFamily": "\"Inter Variable\", Inter, sans-serif"
+      },
+      "content": {
+        "width": 952,
+        "height": 833,
+        "top": 90,
+        "fontSize": "16px",
+        "fontFamily": "\"Inter Variable\", Inter, sans-serif"
+      },
+      "field": null,
+      "card": null,
+      "controls": [
+        {
+          "label": "Filter field",
+          "height": 36
+        },
+        {
+          "label": "Filter operator",
+          "height": 36
+        },
+        {
+          "label": "Filter value",
+          "height": 36
+        },
+        {
+          "label": "Add filter",
+          "height": 36
+        },
+        {
+          "label": "Group by",
+          "height": 36
+        },
+        {
+          "label": "Display density",
+          "height": 36
+        },
+        {
+          "label": "Export",
+          "height": 36
+        },
+        {
+          "label": "New invitation",
+          "height": 36
+        },
+        {
+          "label": "Saved view name",
+          "height": 36
+        },
+        {
+          "label": "Save view",
+          "height": 36
+        }
+      ],
+      "clipped": [],
+      "navLinks": 23,
+      "selectedCategory": "Invitations"
+    },
+    {
+      "label": "1440x900-admin-roles",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "horizontalOverflow": 0,
+      "heading": {
+        "width": 563,
+        "height": 35,
+        "top": 173,
+        "fontSize": "30px",
+        "fontFamily": "\"Space Grotesk Variable\", \"Space Grotesk\", sans-serif"
+      },
+      "rail": {
+        "width": 184,
+        "height": 694,
+        "top": 90,
+        "fontSize": "16px",
+        "fontFamily": "\"Inter Variable\", Inter, sans-serif"
+      },
+      "content": {
+        "width": 952,
+        "height": 1526,
+        "top": 90,
+        "fontSize": "16px",
+        "fontFamily": "\"Inter Variable\", Inter, sans-serif"
+      },
+      "field": null,
+      "card": null,
+      "controls": [
+        {
+          "label": "Filter field",
+          "height": 36
+        },
+        {
+          "label": "Filter operator",
+          "height": 36
+        },
+        {
+          "label": "Filter value",
+          "height": 36
+        },
+        {
+          "label": "Add filter",
+          "height": 36
+        },
+        {
+          "label": "Group by",
+          "height": 36
+        },
+        {
+          "label": "Display density",
+          "height": 36
+        },
+        {
+          "label": "Export",
+          "height": 36
+        },
+        {
+          "label": "New role",
+          "height": 36
+        },
+        {
+          "label": "Saved view name",
+          "height": 36
+        },
+        {
+          "label": "Save view",
+          "height": 36
+        }
+      ],
+      "clipped": [],
+      "navLinks": 23,
+      "selectedCategory": "Roles & permissions"
+    },
+    {
+      "label": "1440x900-admin-permissions",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "horizontalOverflow": 0,
+      "heading": {
+        "width": 690,
+        "height": 35,
+        "top": 90,
+        "fontSize": "30px",
+        "fontFamily": "\"Space Grotesk Variable\", \"Space Grotesk\", sans-serif"
+      },
+      "rail": {
+        "width": 184,
+        "height": 694,
+        "top": 90,
+        "fontSize": "16px",
+        "fontFamily": "\"Inter Variable\", Inter, sans-serif"
+      },
+      "content": {
+        "width": 952,
+        "height": 1956,
+        "top": 90,
+        "fontSize": "16px",
+        "fontFamily": "\"Inter Variable\", Inter, sans-serif"
+      },
+      "field": null,
+      "card": null,
+      "controls": [
+        {
+          "label": "Permission subject",
+          "height": 36
+        },
+        {
+          "label": "Permission category",
+          "height": 36
+        },
+        {
+          "label": "Grant Sales application",
+          "height": 36
+        },
+        {
+          "label": "Grant Accounting application",
+          "height": 36
+        },
+        {
+          "label": "Grant Inventory application",
+          "height": 36
+        },
+        {
+          "label": "Grant Employees application",
+          "height": 36
+        },
+        {
+          "label": "Grant Read contacts",
+          "height": 36
+        },
+        {
+          "label": "Grant Create contacts",
+          "height": 36
+        },
+        {
+          "label": "Grant Edit contacts",
+          "height": 36
+        },
+        {
+          "label": "Grant Delete contacts",
+          "height": 36
+        },
+        {
+          "label": "Grant Read sales orders",
+          "height": 36
+        },
+        {
+          "label": "Grant Create sales orders",
+          "height": 36
+        },
+        {
+          "label": "Grant Confirm sales orders",
+          "height": 36
+        },
+        {
+          "label": "Grant Read purchase orders",
+          "height": 36
+        },
+        {
+          "label": "Grant Approve purchase orders",
+          "height": 36
+        },
+        {
+          "label": "Grant Read stock moves",
+          "height": 36
+        },
+        {
+          "label": "Grant Process stock moves",
+          "height": 36
+        },
+        {
+          "label": "Grant Read employee records",
+          "height": 36
+        },
+        {
+          "label": "Grant Financial reports",
+          "height": 36
+        },
+        {
+          "label": "Grant Sales reports",
+          "height": 36
+        },
+        {
+          "label": "Grant Inventory reports",
+          "height": 36
+        },
+        {
+          "label": "Grant View users",
+          "height": 36
+        },
+        {
+          "label": "Grant Manage users",
+          "height": 36
+        },
+        {
+          "label": "Grant Manage companies",
+          "height": 36
+        },
+        {
+          "label": "Grant Manage roles and groups",
+          "height": 36
+        },
+        {
+          "label": "Grant Manage permissions",
+          "height": 36
+        },
+        {
+          "label": "Grant Manage security sessions",
+          "height": 36
+        },
+        {
+          "label": "Grant Read audit log",
+          "height": 36
+        },
+        {
+          "label": "Effective user",
+          "height": 36
+        },
+        {
+          "label": "Effective company",
+          "height": 36
+        }
+      ],
+      "clipped": [],
+      "navLinks": 23,
+      "selectedCategory": null
+    },
+    {
+      "label": "1440x900-admin-security",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "horizontalOverflow": 0,
+      "heading": {
+        "width": 640,
+        "height": 35,
+        "top": 90,
+        "fontSize": "30px",
+        "fontFamily": "\"Space Grotesk Variable\", \"Space Grotesk\", sans-serif"
+      },
+      "rail": {
+        "width": 184,
+        "height": 694,
+        "top": 90,
+        "fontSize": "16px",
+        "fontFamily": "\"Inter Variable\", Inter, sans-serif"
+      },
+      "content": {
+        "width": 952,
+        "height": 581,
+        "top": 90,
+        "fontSize": "16px",
+        "fontFamily": "\"Inter Variable\", Inter, sans-serif"
+      },
+      "field": null,
+      "card": null,
+      "controls": [
+        {
+          "label": "Security user",
+          "height": 36
+        },
+        {
+          "label": "Open user record",
+          "height": 36
+        },
+        {
+          "label": "Terminate other mock sessions",
+          "height": 36
+        }
+      ],
+      "clipped": [],
+      "navLinks": 23,
+      "selectedCategory": null
+    },
+    {
+      "label": "1920x1080-settings-landing",
+      "viewport": {
+        "width": 1920,
+        "height": 1080
+      },
+      "horizontalOverflow": 0,
+      "heading": {
+        "width": 539,
+        "height": 35,
+        "top": 90,
+        "fontSize": "30px",
+        "fontFamily": "\"Space Grotesk Variable\", \"Space Grotesk\", sans-serif"
+      },
+      "rail": {
+        "width": 184,
+        "height": 518,
+        "top": 175,
+        "fontSize": "16px",
+        "fontFamily": "\"Inter Variable\", Inter, sans-serif"
+      },
+      "content": {
+        "width": 1432,
+        "height": 773,
+        "top": 175,
+        "fontSize": "16px",
+        "fontFamily": "\"Inter Variable\", Inter, sans-serif"
+      },
+      "field": null,
+      "card": null,
+      "controls": [],
+      "clipped": [],
+      "navLinks": 18,
+      "selectedCategory": null
+    },
+    {
+      "label": "1440x900-settings-landing",
+      "viewport": {
+        "width": 1440,
+        "height": 900
+      },
+      "horizontalOverflow": 0,
+      "heading": {
+        "width": 539,
+        "height": 35,
+        "top": 90,
+        "fontSize": "30px",
+        "fontFamily": "\"Space Grotesk Variable\", \"Space Grotesk\", sans-serif"
+      },
+      "rail": {
+        "width": 184,
+        "height": 518,
+        "top": 175,
+        "fontSize": "16px",
+        "fontFamily": "\"Inter Variable\", Inter, sans-serif"
+      },
+      "content": {
+        "width": 952,
+        "height": 1047,
+        "top": 175,
+        "fontSize": "16px",
+        "fontFamily": "\"Inter Variable\", Inter, sans-serif"
+      },
+      "field": null,
+      "card": null,
+      "controls": [],
+      "clipped": [],
+      "navLinks": 18,
+      "selectedCategory": null
+    },
+    {
+      "label": "1280x800-settings-landing",
+      "viewport": {
+        "width": 1280,
+        "height": 800
+      },
+      "horizontalOverflow": 0,
+      "heading": {
+        "width": 539,
+        "height": 32,
+        "top": 90,
+        "fontSize": "28.16px",
+        "fontFamily": "\"Space Grotesk Variable\", \"Space Grotesk\", sans-serif"
+      },
+      "rail": {
+        "width": 184,
+        "height": 518,
+        "top": 173,
+        "fontSize": "16px",
+        "fontFamily": "\"Inter Variable\", Inter, sans-serif"
+      },
+      "content": {
+        "width": 792,
+        "height": 1248,
+        "top": 173,
+        "fontSize": "16px",
+        "fontFamily": "\"Inter Variable\", Inter, sans-serif"
+      },
+      "field": null,
+      "card": null,
+      "controls": [],
+      "clipped": [],
+      "navLinks": 18,
+      "selectedCategory": null
+    },
+    {
+      "label": "1024x768-settings-landing",
+      "viewport": {
+        "width": 1024,
+        "height": 768
+      },
+      "horizontalOverflow": 0,
+      "heading": {
+        "width": 539,
+        "height": 30,
+        "top": 90,
+        "fontSize": "26px",
+        "fontFamily": "\"Space Grotesk Variable\", \"Space Grotesk\", sans-serif"
+      },
+      "rail": {
+        "width": 184,
+        "height": 518,
+        "top": 170,
+        "fontSize": "16px",
+        "fontFamily": "\"Inter Variable\", Inter, sans-serif"
+      },
+      "content": {
+        "width": 548,
+        "height": 1636,
+        "top": 170,
+        "fontSize": "16px",
+        "fontFamily": "\"Inter Variable\", Inter, sans-serif"
+      },
+      "field": null,
+      "card": null,
+      "controls": [],
+      "clipped": [],
+      "navLinks": 18,
+      "selectedCategory": null
+    },
+    {
+      "label": "768x1024-settings-landing",
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "horizontalOverflow": 0,
+      "heading": {
+        "width": 539,
+        "height": 30,
+        "top": 81,
+        "fontSize": "26px",
+        "fontFamily": "\"Space Grotesk Variable\", \"Space Grotesk\", sans-serif"
+      },
+      "rail": {
+        "width": 720,
+        "height": 138,
+        "top": 161,
+        "fontSize": "16px",
+        "fontFamily": "\"Inter Variable\", Inter, sans-serif"
+      },
+      "content": {
+        "width": 720,
+        "height": 1343,
+        "top": 315,
+        "fontSize": "16px",
+        "fontFamily": "\"Inter Variable\", Inter, sans-serif"
+      },
+      "field": null,
+      "card": null,
+      "controls": [],
+      "clipped": [],
+      "navLinks": 18,
+      "selectedCategory": null
+    },
+    {
+      "label": "768x1024-application-center",
+      "viewport": {
+        "width": 768,
+        "height": 1024
+      },
+      "horizontalOverflow": 0,
+      "heading": {
+        "width": 544,
+        "height": 30,
+        "top": 81,
+        "fontSize": "26px",
+        "fontFamily": "\"Space Grotesk Variable\", \"Space Grotesk\", sans-serif"
+      },
+      "rail": {
+        "width": 720,
+        "height": 138,
+        "top": 161,
+        "fontSize": "16px",
+        "fontFamily": "\"Inter Variable\", Inter, sans-serif"
+      },
+      "content": {
+        "width": 720,
+        "height": 3403,
+        "top": 315,
+        "fontSize": "16px",
+        "fontFamily": "\"Inter Variable\", Inter, sans-serif"
+      },
+      "field": null,
+      "card": {
+        "width": 335,
+        "height": 218,
+        "top": 555,
+        "fontSize": "16px",
+        "fontFamily": "\"Inter Variable\", Inter, sans-serif"
+      },
+      "controls": [
+        {
+          "label": "Search applications",
+          "height": 44
+        }
+      ],
+      "clipped": [],
+      "navLinks": 18,
+      "selectedCategory": "Application Center"
+    },
+    {
+      "label": "390x844-settings-landing",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "horizontalOverflow": 0,
+      "heading": {
+        "width": 280,
+        "height": 30,
+        "top": 77,
+        "fontSize": "26px",
+        "fontFamily": "\"Space Grotesk Variable\", \"Space Grotesk\", sans-serif"
+      },
+      "rail": {
+        "width": 358,
+        "height": 138,
+        "top": 169,
+        "fontSize": "16px",
+        "fontFamily": "\"Inter Variable\", Inter, sans-serif"
+      },
+      "content": {
+        "width": 358,
+        "height": 2008,
+        "top": 323,
+        "fontSize": "16px",
+        "fontFamily": "\"Inter Variable\", Inter, sans-serif"
+      },
+      "field": null,
+      "card": null,
+      "controls": [],
+      "clipped": [],
+      "navLinks": 18,
+      "selectedCategory": null
+    },
+    {
+      "label": "390x844-application-center",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "horizontalOverflow": 0,
+      "heading": {
+        "width": 280,
+        "height": 30,
+        "top": 77,
+        "fontSize": "26px",
+        "fontFamily": "\"Space Grotesk Variable\", \"Space Grotesk\", sans-serif"
+      },
+      "rail": {
+        "width": 358,
+        "height": 138,
+        "top": 225,
+        "fontSize": "16px",
+        "fontFamily": "\"Inter Variable\", Inter, sans-serif"
+      },
+      "content": {
+        "width": 358,
+        "height": 7336,
+        "top": 379,
+        "fontSize": "16px",
+        "fontFamily": "\"Inter Variable\", Inter, sans-serif"
+      },
+      "field": null,
+      "card": {
+        "width": 332,
+        "height": 243,
+        "top": 795,
+        "fontSize": "16px",
+        "fontFamily": "\"Inter Variable\", Inter, sans-serif"
+      },
+      "controls": [
+        {
+          "label": "Search applications",
+          "height": 44
+        }
+      ],
+      "clipped": [],
+      "navLinks": 18,
+      "selectedCategory": "Application Center"
+    },
+    {
+      "label": "320x640-settings-landing",
+      "viewport": {
+        "width": 320,
+        "height": 640
+      },
+      "horizontalOverflow": 0,
+      "heading": {
+        "width": 280,
+        "height": 30,
+        "top": 77,
+        "fontSize": "26px",
+        "fontFamily": "\"Space Grotesk Variable\", \"Space Grotesk\", sans-serif"
+      },
+      "rail": {
+        "width": 288,
+        "height": 138,
+        "top": 169,
+        "fontSize": "16px",
+        "fontFamily": "\"Inter Variable\", Inter, sans-serif"
+      },
+      "content": {
+        "width": 288,
+        "height": 2181,
+        "top": 323,
+        "fontSize": "16px",
+        "fontFamily": "\"Inter Variable\", Inter, sans-serif"
+      },
+      "field": null,
+      "card": null,
+      "controls": [],
+      "clipped": [],
+      "navLinks": 18,
+      "selectedCategory": null
+    },
+    {
+      "label": "320x640-application-center",
+      "viewport": {
+        "width": 320,
+        "height": 640
+      },
+      "horizontalOverflow": 0,
+      "heading": {
+        "width": 280,
+        "height": 30,
+        "top": 77,
+        "fontSize": "26px",
+        "fontFamily": "\"Space Grotesk Variable\", \"Space Grotesk\", sans-serif"
+      },
+      "rail": {
+        "width": 288,
+        "height": 138,
+        "top": 225,
+        "fontSize": "16px",
+        "fontFamily": "\"Inter Variable\", Inter, sans-serif"
+      },
+      "content": {
+        "width": 288,
+        "height": 7629,
+        "top": 379,
+        "fontSize": "16px",
+        "fontFamily": "\"Inter Variable\", Inter, sans-serif"
+      },
+      "field": null,
+      "card": {
+        "width": 262,
+        "height": 243,
+        "top": 836,
+        "fontSize": "16px",
+        "fontFamily": "\"Inter Variable\", Inter, sans-serif"
+      },
+      "controls": [
+        {
+          "label": "Search applications",
+          "height": 44
+        }
+      ],
+      "clipped": [],
+      "navLinks": 18,
+      "selectedCategory": "Application Center"
+    },
+    {
+      "label": "390x844-admin-members",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "horizontalOverflow": 0,
+      "heading": {
+        "width": 280,
+        "height": 30,
+        "top": 377,
+        "fontSize": "26px",
+        "fontFamily": "\"Space Grotesk Variable\", \"Space Grotesk\", sans-serif"
+      },
+      "rail": {
+        "width": 358,
+        "height": 138,
+        "top": 77,
+        "fontSize": "16px",
+        "fontFamily": "\"Inter Variable\", Inter, sans-serif"
+      },
+      "content": {
+        "width": 358,
+        "height": 4784,
+        "top": 231,
+        "fontSize": "16px",
+        "fontFamily": "\"Inter Variable\", Inter, sans-serif"
+      },
+      "field": null,
+      "card": null,
+      "controls": [
+        {
+          "label": "Filter field",
+          "height": 44
+        },
+        {
+          "label": "Filter operator",
+          "height": 44
+        },
+        {
+          "label": "Filter value",
+          "height": 44
+        },
+        {
+          "label": "Add filter",
+          "height": 44
+        },
+        {
+          "label": "Group by",
+          "height": 44
+        },
+        {
+          "label": "Display density",
+          "height": 44
+        },
+        {
+          "label": "Export",
+          "height": 44
+        },
+        {
+          "label": "New user",
+          "height": 44
+        },
+        {
+          "label": "Saved view name",
+          "height": 44
+        },
+        {
+          "label": "Save view",
+          "height": 44
+        }
+      ],
+      "clipped": [],
+      "navLinks": 23,
+      "selectedCategory": "Members"
+    }
+  ],
+  "issues": []
+}

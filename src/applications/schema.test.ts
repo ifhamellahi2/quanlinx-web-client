@@ -4,9 +4,9 @@ import { parseApplicationCatalog } from "./schema";
 
 describe("application catalog metadata", () => {
   it("validates and exposes the full illustrative catalog", () => {
-    expect(applicationCatalog.length).toBe(27);
+    expect(applicationCatalog.length).toBe(28);
     expect(applicationCatalogById.get("sales")?.name).toBe("Sales");
-    expect(parseApplicationCatalog(applicationCatalog)).toHaveLength(27);
+    expect(parseApplicationCatalog(applicationCatalog)).toHaveLength(28);
   });
 
   it("rejects invalid metadata at the trust boundary", () => {

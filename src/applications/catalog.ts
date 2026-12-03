@@ -300,6 +300,16 @@ const rawCatalog: ApplicationMetadata[] = [
     permissionRequirements: permissions(), releaseNotes: ["Metadata-declared menus and submenus", "Dispatch board placeholder"], dependencyChanges: ["Contacts 1.8 or newer"], compatibilityWarnings: [], dashboardWidgets: [],
   },
   {
+    id: "equipment-rental", name: "Equipment Rental", description: "Rental agreements, deposits, handover and equipment availability.", category: "Services",
+    icon: "briefcase", accent: "amber", publisher: "QuanLinx Partner", version: "1.2.0", availableVersion: "1.2.0", initialState: "installed",
+    dependencies: [req("contacts"), opt("inventory")], supportedModels: ["rental.agreement"], views: ["list", "form"],
+    navigation: [item("rental-agreements", "Rental agreements", "/pending/rental-agreements")],
+    settings: settingsFor("equipment-rental", [["agreements", "Agreements", ["Default duration", "Security deposit", "Signed agreement"]], ["handover", "Handover", ["Pickup location", "Delivery options", "Equipment categories"]]]),
+    features: [{ id: "agreements", label: "Rental agreements", description: "Draft synthetic rental agreements and handovers.", enabledByDefault: true }],
+    compatibility: { minClientVersion: "0.1.0", supportedCompanies: ALL_COMPANIES, notes: "Synthetic rental metadata used to prove that a second app needs no custom React page." },
+    permissionRequirements: permissions(), releaseNotes: ["Metadata-only settings fixture", "Unsupported availability widget preserved"], dependencyChanges: ["Contacts 1.8 or newer"], compatibilityWarnings: [], dashboardWidgets: [],
+  },
+  {
     id: "studio", name: "Field Studio", description: "Metadata-driven field and widget catalogue for builders.", category: "Developer",
     icon: "grid", accent: "iris", publisher: "QuanLinx Platform", version: "1.4.0", availableVersion: "1.4.0", initialState: "installed", platform: true,
     dependencies: [], supportedModels: ["demo.widget-lab"], views: ["list", "form", "kanban", "calendar", "graph", "pivot", "activity"],

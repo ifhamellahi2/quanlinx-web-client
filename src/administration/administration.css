@@ -56,3 +56,6 @@
   .admin-table--permissions tbody td select { min-height: 44px; }
   .admin-permission-chips { max-height: none; }
 }
+@media (min-width: 961px) {
+  .admin-panel__header select, .admin-panel__filters select, .admin-panel__controls select, .admin-table select { min-height: 36px; }
+}

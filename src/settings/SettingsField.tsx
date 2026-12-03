@@ -11,6 +11,8 @@ interface Props {
   evaluation: SettingEvaluation;
   context: SettingEvaluationContext;
   invalid?: boolean;
+  showScope?: boolean;
+  modified?: boolean;
   onChange: (value: SettingValue) => void;
   onReset: () => void;
 }
@@ -47,7 +49,7 @@ function engineField(setting: SettingDefinition): FieldDefinition {
   }
 }
 
-export function SettingsField({ setting, value, evaluation, context, invalid, onChange, onReset }: Props) {
+export function SettingsField({ setting, value, evaluation, context, invalid, showScope, modified, onChange, onReset }: Props) {
   if (!evaluation.visible) return null;
 
   const field = engineField(setting);
@@ -56,7 +58,7 @@ export function SettingsField({ setting, value, evaluation, context, invalid, on
   const describedBy = [setting.help ? helpId : null, evaluation.warning ? warningId : null].filter(Boolean).join(" ") || undefined;
 
   return (
-    <div className="setting-field" data-setting-id={setting.id} data-scope={setting.scope}>
+    <div className="setting-field" data-setting-id={setting.id} data-scope={setting.scope} data-modified={modified ? "true" : undefined}>
       <div className="setting-field__header">
         <div>
           <label className="setting-field__label" htmlFor={setting.readOnly ? undefined : setting.id}>
@@ -64,15 +66,16 @@ export function SettingsField({ setting, value, evaluation, context, invalid, on
             {evaluation.required && <span className="setting-field__required" aria-label="required"> *</span>}
           </label>
           <div className="setting-field__meta">
-            <Badge tone={setting.scope === "installation" ? "iris" : setting.scope === "company" ? "sky" : "sage"}>{scopeLabel(setting.scope)}</Badge>
+            {showScope && <Badge tone={setting.scope === "installation" ? "iris" : setting.scope === "company" ? "sky" : "sage"}>{scopeLabel(setting.scope)}</Badge>}
             {setting.advanced && <Badge tone="neutral">Advanced</Badge>}
+            {setting.type === "unsupported" && <Badge tone="warning">Unsupported type</Badge>}
             {evaluation.missingFeatures.length > 0 && <Badge tone="warning">Requires feature</Badge>}
             {evaluation.missingApps.length > 0 && <Badge tone="warning">Requires app</Badge>}
             {evaluation.conflicts.length > 0 && <Badge tone="danger">Conflict</Badge>}
             {!evaluation.editable && !setting.readOnly && <Badge tone="neutral">Read only</Badge>}
           </div>
         </div>
-        {setting.resettable !== false && !setting.readOnly && (
+        {modified && setting.resettable !== false && !setting.readOnly && (
           <Button type="button" variant="ghost" className="button--sm" disabled={!evaluation.editable} onClick={onReset}>Reset</Button>
         )}
       </div>
@@ -82,6 +85,12 @@ export function SettingsField({ setting, value, evaluation, context, invalid, on
       <div className="setting-field__control" id={`${setting.id}-control`} aria-describedby={describedBy}>
         {setting.type === "readonly" ? (
           <output id={setting.id} className="setting-field__readonly">{String(value ?? "—")}</output>
+        ) : setting.type === "unsupported" ? (
+          <div className="setting-field__unsupported" role="note">
+            <p>This configuration came from metadata with a widget this client does not implement. Its value is preserved and remains discoverable.</p>
+            <output className="setting-field__readonly">{String(value ?? "—")}</output>
+            <code>Unsupported field or widget: {setting.unsupportedType ?? "unsupported"}</code>
+          </div>
         ) : (
           <FieldControl
             field={field}

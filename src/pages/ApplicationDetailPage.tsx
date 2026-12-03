@@ -6,6 +6,7 @@ import { AlertState, Badge, Button, EmptyState, Skeleton } from "../components/u
 import { PageTitle } from "../layouts/AppShell";
 import { useWorkspace } from "../features/workspace/WorkspaceProvider";
 import { AppIcon, LifecycleDialog, StatusBadge, useApplicationActions } from "../applications/ui";
+import { SettingsArea } from "../settings/SettingsNavigation";
 import { canConfigureApplication, canManageApplication, type ApplicationCatalogEntry, type ApplicationOperationKind } from "../applications/contracts";
 
 export function ApplicationDetailPage() {
@@ -53,6 +54,7 @@ export function ApplicationDetailPage() {
 
   return (
     <div className="page application-detail-page">
+      <SettingsArea>
       <nav className="breadcrumbs" aria-label="Breadcrumb">
         <Link to="/apps">Application Center</Link><span aria-hidden="true">/</span><span>{application.name}</span>
       </nav>
@@ -178,6 +180,7 @@ export function ApplicationDetailPage() {
           onComplete={() => { void refresh(); }}
         />
       )}
+      </SettingsArea>
     </div>
   );
 }

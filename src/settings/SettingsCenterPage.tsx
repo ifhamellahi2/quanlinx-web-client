@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { Link, useNavigate, useParams } from "react-router-dom";
+import { Link, useLocation, useNavigate, useParams } from "react-router-dom";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { PageTitle } from "../layouts/AppShell";
 import { AlertState, Badge, Button, EmptyState, Skeleton } from "../components/ui/Primitives";
@@ -10,11 +10,12 @@ import { getApplicationState, getConfiguredApplicationIds } from "../application
 import { ADMIN_ROLES } from "../administration/contracts";
 import { applicationCatalogById } from "../applications/catalog";
 import { canConfigureApplication, isInstalledState } from "../applications/contracts";
-import { settingsCatalog, settingsFieldsById } from "./metadata";
+import { settingsFieldsById } from "./metadata";
 import { evaluateSetting, collectSettingIssues } from "./dependencies";
 import { SettingsField } from "./SettingsField";
+import { SettingsLayout, buildSettingsNavigation } from "./SettingsNavigation";
 import { useSettingsDraft } from "./SettingsDraftContext";
-import type { SettingDefinition, SettingValue, SettingsCategory, SettingsContextInput } from "./contracts";
+import { type SettingDefinition, type SettingScope, type SettingValue, type SettingsCategory, type SettingsContextInput } from "./contracts";
 
 interface Props {
   applicationId?: string;
@@ -27,8 +28,137 @@ function valuesEqual(left: Record<string, SettingValue>, right: Record<string, S
   return JSON.stringify(left) === JSON.stringify(right);
 }
 
+function collectScopes(fields: SettingDefinition[]): SettingScope[] {
+  return [...new Set(fields.map((field) => field.scope))];
+}
+
+function describeScope(scope: SettingScope, companyName: string, userName: string): string {
+  if (scope === "installation") return "Installation-wide";
+  if (scope === "company") return `Company · ${companyName}`;
+  return `Personal · ${userName}`;
+}
+
+function Landing({
+  categories,
+  companyName,
+  userName,
+  role,
+}: {
+  categories: SettingsCategory[];
+  companyName: string;
+  userName: string;
+  role: string;
+}) {
+  const applicationCount = categories.filter((category) => category.applicationId).length;
+  const isAdmin = role === ADMIN_ROLES.admin;
+  const groups = buildSettingsNavigation(categories, role);
+  const firstApplication = categories.find((category) => category.applicationId);
+
+  const cards = [
+    {
+      id: "company",
+      title: "Company configuration",
+      description: `Identity, regional defaults and documents for ${companyName}.`,
+      meta: "General · Company preferences",
+      path: "/settings/general",
+    },
+    {
+      id: "applications",
+      title: "Applications",
+      description: "Install, update and remove mock applications, then open their settings.",
+      meta: `${applicationCount} installed app${applicationCount === 1 ? "" : "s"}`,
+      path: "/apps",
+    },
+    {
+      id: "people",
+      title: "People & access",
+      description: isAdmin ? "Members, invitations, companies and effective permissions." : "Your profile and personal preferences.",
+      meta: isAdmin ? "Members · Invitations · Roles" : "Profile · Preferences",
+      path: isAdmin ? "/admin/users" : "/settings/profile",
+    },
+    {
+      id: "customize",
+      title: "App customization",
+      description: "Open the metadata-driven configuration of an installed application.",
+      meta: "Metadata-driven settings",
+      path: firstApplication ? `/apps/${firstApplication.applicationId}/configure` : "/apps",
+    },
+    {
+      id: "security",
+      title: "Security & permissions",
+      description: isAdmin ? "Review policy concepts, sessions and audit history." : "Review your account security concepts.",
+      meta: isAdmin ? "Policy · Sessions · Audit" : "Account security",
+      path: isAdmin ? "/admin/security" : "/settings/account",
+    },
+  ];
+
+  return (
+    <div className="settings-landing">
+      <div className="settings-landing__intro">
+        <div>
+          <p className="settings-landing__eyebrow">Workspace settings</p>
+          <h2>{companyName}</h2>
+          <p>Signed in as {userName || "Workspace user"} · {role || "Workspace member"}</p>
+        </div>
+      </div>
+
+      <div className="settings-landing__grid">
+        {cards.map((card) => (
+          <Link className="settings-card" to={card.path} key={card.id}>
+            <strong>{card.title}</strong>
+            <span>{card.description}</span>
+            <small>{card.meta}</small>
+          </Link>
+        ))}
+      </div>
+
+      <div className="settings-landing__groups">
+        {groups.filter((group) => group.id !== "applications").map((group) => (
+          <section className="settings-landing__group" key={group.id} aria-labelledby={`settings-landing-${group.id}`}>
+            <h3 id={`settings-landing-${group.id}`}>{group.label}</h3>
+            <ul>
+              {group.destinations.map((destination) => (
+                <li key={destination.id}>
+                  <Link to={destination.path}>
+                    <span>{destination.label}</span>
+                    <small>{destination.description}</small>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))}
+        <section className="settings-landing__group" aria-labelledby="settings-landing-applications">
+          <h3 id="settings-landing-applications">Applications</h3>
+          <ul>
+            <li>
+              <Link to="/apps">
+                <span>Application Center</span>
+                <small>Install, update and remove mock applications.</small>
+              </Link>
+            </li>
+            {categories.filter((category) => category.applicationId).map((category) => (
+              <li key={category.id}>
+                <Link to={`/apps/${category.applicationId}/configure`}>
+                  <span>{category.label} settings</span>
+                  <small>{category.description}</small>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      </div>
+
+      <p className="settings-landing__note">
+        Settings are stored in this browser only. No backend, email delivery, security policy or module installation is performed.
+      </p>
+    </div>
+  );
+}
+
 export function SettingsCenterPage({ applicationId }: Props) {
   const { categoryId } = useParams();
+  const { pathname } = useLocation();
   const navigate = useNavigate();
   const queryClient = useQueryClient();
   const providers = useProviders();
@@ -54,13 +184,16 @@ export function SettingsCenterPage({ applicationId }: Props) {
     queryFn: () => providers.settingsCenter.getValues(input),
   });
 
+  const application = applicationId ? applicationCatalogById.get(applicationId) : undefined;
+  const landing = !applicationId && !categoryId;
   const activeCategoryId = applicationId
     ? `application.${applicationId}`
-    : (categoryId ?? categories[0]?.id ?? "general");
+    : (categoryId ?? "");
 
   const { data: activeCategory, isLoading: loadingCategory } = useQuery({
     queryKey: ["settings-category", activeCategoryId, companyId, role],
-    queryFn: () => providers.settingsCenter.getCategory(activeCategoryId, input),
+    queryFn: async () => (await providers.settingsCenter.getCategory(activeCategoryId, input)) ?? null,
+    enabled: Boolean(activeCategoryId),
   });
 
   const knownCategory = categories.some((category) => category.id === activeCategoryId);
@@ -90,11 +223,12 @@ export function SettingsCenterPage({ applicationId }: Props) {
   [attempted, isDirty, fields, draft, evaluationContext]);
   const invalidIds = new Set(issues.filter((issue) => ["required", "invalid", "dependency", "conflict"].includes(issue.code)).map((issue) => issue.field));
 
-  const application = applicationId ? applicationCatalogById.get(applicationId) : undefined;
   const installed = applicationId ? isInstalledState(getApplicationState(companyId, applicationId).state) : true;
   const configureAllowed = application
     ? installed && canConfigureApplication(application, role)
     : true;
+  const canEdit = configureAllowed && !activeCategory?.restricted;
+  const developmentTools = activeCategoryId === "advanced";
 
   function go(path: string) {
     guard(() => navigate(path));
@@ -127,6 +261,7 @@ export function SettingsCenterPage({ applicationId }: Props) {
       await refresh();
       setDirty(false);
       setAttempted(false);
+      setSimulateFailure(false);
       showToast("Settings saved", result.message);
     } else {
       showToast("Settings were not saved", result.message);
@@ -153,17 +288,24 @@ export function SettingsCenterPage({ applicationId }: Props) {
     }
   }
 
-  if (loadingCategories || loadingValues || loadingCategory) return <Skeleton className="settings-skeleton" />;
+  if (loadingCategories || (activeCategoryId && (loadingValues || loadingCategory))) return <Skeleton className="settings-skeleton" />;
 
-  const title = application ? `${application.name} configuration` : "Settings Center";
+  const title = application
+    ? `${application.name} configuration`
+    : landing
+      ? "Settings Center"
+      : (activeCategory?.label ?? "Settings Center");
   const description = application
     ? "Metadata-driven configuration for this installed application."
-    : "Configure installation, company and personal preferences from one place.";
+    : landing
+      ? "Configure the workspace, your personal preferences, installed applications and access."
+      : (activeCategory?.description ?? "Configure this metadata-driven settings category.");
 
   return (
     <div className="page settings-page">
       {applicationId && (
         <nav className="breadcrumbs" aria-label="Breadcrumb">
+          <Link to="/settings">Settings</Link><span aria-hidden="true">/</span>
           <Link to="/apps">Application Center</Link><span aria-hidden="true">/</span>
           <Link to={`/apps/${applicationId}`}>{application?.name ?? applicationId}</Link><span aria-hidden="true">/</span><span>Configure</span>
         </nav>
@@ -171,194 +313,185 @@ export function SettingsCenterPage({ applicationId }: Props) {
       <PageTitle
         title={title}
         description={description}
-        actions={
+        actions={!landing ? (
           <div className="settings-actions">
             {dirty && <Badge tone="warning">Unsaved changes</Badge>}
-            <label className="settings-actions__simulate">
-              <input type="checkbox" checked={simulateFailure} onChange={(event) => setSimulateFailure(event.target.checked)} />
-              Simulate save failure
-            </label>
             <Button type="button" variant="secondary" disabled={!dirty || saving} onClick={handleDiscard}>Discard</Button>
-            <Button type="button" disabled={!dirty || saving || !configureAllowed} loading={saving} onClick={handleSave}>Save changes</Button>
+            <Button type="button" disabled={!dirty || saving || !canEdit} loading={saving} onClick={handleSave}>Save changes</Button>
           </div>
-        }
+        ) : undefined}
       />
 
-      <div className="demo-banner">
-        All values are mock settings stored in this browser. No backend, email, security policy or module installation is performed.
-      </div>
-
-      <div className={`settings-layout${applicationId ? " settings-layout--single" : ""}`}>
-        {!applicationId && (
-          <nav className="settings-nav" aria-label="Settings categories">
-            <p className="settings-nav__title">Categories</p>
-            {categories.map((category) => {
-              const restricted = Boolean(category.requiredRoles?.length && !category.requiredRoles.includes(role));
-              const active = category.id === activeCategoryId;
-              return (
-                <Link
-                  key={category.id}
-                  to={`/settings/${category.id}`}
-                  aria-current={active ? "page" : undefined}
-                  className={`settings-nav__link ${active ? "is-active" : ""}`}
-                  onClick={(event) => {
-                    if (!dirty) return;
-                    event.preventDefault();
-                    go(`/settings/${category.id}`);
-                  }}
-                >
-                  <span>{category.label}</span>
-                  {restricted && <Badge tone="warning">Restricted</Badge>}
-                  {category.applicationId && <Badge tone="neutral">App</Badge>}
-                </Link>
-              );
-            })}
-            <div className="settings-nav__divider" aria-hidden="true" />
-            <Link
-              to="/apps"
-              className="settings-nav__link settings-nav__link--utility"
-              onClick={(event) => {
-                if (!dirty) return;
-                event.preventDefault();
-                go("/apps");
-              }}
-            >
-              <span>Application Center</span>
-            </Link>
-            {role === ADMIN_ROLES.admin && (
-              <Link
-                to="/admin/users"
-                className="settings-nav__link settings-nav__link--utility"
-                onClick={(event) => {
-                  if (!dirty) return;
-                  event.preventDefault();
-                  go("/admin/users");
-                }}
-              >
-                <span>Administration</span>
-              </Link>
+      <SettingsLayout categories={categories} role={role} pathname={pathname}>
+        {landing ? (
+          <Landing
+            categories={categories}
+            companyName={activeCompany?.name ?? companyId}
+            userName={user?.name ?? userId}
+            role={role}
+          />
+        ) : (
+          <>
+            {applicationId && (
+              <Link className="settings-back" to="/apps" onClick={(event) => { if (dirty) { event.preventDefault(); go("/apps"); } }}>← Back to Application Center</Link>
             )}
-          </nav>
-        )}
 
-        <div className="settings-content">
-          {applicationId && (
-            <Link className="settings-back" to="/apps" onClick={(event) => { if (dirty) { event.preventDefault(); go("/apps"); } }}>← Back to Application Center</Link>
-          )}
+            {applicationId && !configureAllowed && (
+              <AlertState
+                title={installed ? "Configuration access restricted" : "Application not installed"}
+                message={installed
+                  ? `Your role cannot configure ${application?.name ?? "this application"}.`
+                  : "Install this application for this company before editing its settings."}
+              />
+            )}
 
-          {applicationId && !configureAllowed && (
-            <AlertState
-              title={installed ? "Configuration access restricted" : "Application not installed"}
-              message={installed
-                ? `Your role cannot configure ${application?.name ?? "this application"}.`
-                : "Install this application for this company before editing its settings."}
-            />
-          )}
+            {!categoryExists && (
+              <AlertState title="Settings unavailable" message="This category is not installed or enabled for the selected company." />
+            )}
 
-          {!categoryExists && (
-            <AlertState title="Settings unavailable" message="This category is not installed or enabled for the selected company." />
-          )}
+            {activeCategory?.restricted && (
+              <AlertState title="Restricted access" message={activeCategory.unavailableReason ?? "Your role cannot view these settings."} />
+            )}
 
-          {activeCategory?.restricted && (
-            <AlertState title="Restricted access" message={activeCategory.unavailableReason ?? "Your role cannot view these settings."} />
-          )}
+            {activeCategory && !activeCategory.restricted && activeCategory.sections.length === 0 && (
+              <EmptyState title="No settings available" description={activeCategory.unavailableReason ?? "No controls are available for this company."} />
+            )}
 
-          {activeCategory && !activeCategory.restricted && activeCategory.sections.length === 0 && (
-            <EmptyState title="No settings available" description={activeCategory.unavailableReason ?? "No controls are available for this company."} />
-          )}
-
-          {activeCategory && !activeCategory.restricted && activeCategory.sections.length > 0 && (
-            <>
-              <div className="settings-context">
-                <span>Company: <strong>{activeCompany?.name ?? companyId}</strong></span>
-                <span>User: <strong>{user?.name ?? userId}</strong></span>
-                <span>Role: <strong>{role || "Unknown"}</strong></span>
-              </div>
-
-              {issues.length > 0 && (
-                <div className="settings-issues" role="alert">
-                  <strong>Review before saving</strong>
-                  <ul>
-                    {issues.map((issue) => <li key={`${issue.field}-${issue.code}`}>{issue.message}</li>)}
-                  </ul>
+            {activeCategory && !activeCategory.restricted && activeCategory.sections.length > 0 && (
+              <>
+                <div className="settings-context">
+                  <span>Company: <strong>{activeCompany?.name ?? companyId}</strong></span>
+                  <span>User: <strong>{user?.name ?? userId}</strong></span>
+                  <span>Role: <strong>{role || "Unknown"}</strong></span>
                 </div>
-              )}
 
-              {activeCategory.sections.map((section) => (
-                <section className="settings-section" key={section.id} aria-labelledby={`${section.id}-title`}>
-                  <header className="settings-section__header">
-                    <div>
-                      <h2 id={`${section.id}-title`}>{section.label === title ? "Configuration" : section.label}</h2>
-                      {section.description && <p>{section.description}</p>}
-                    </div>
-                    {section.applicationId && <Badge tone="sky">Application specific</Badge>}
-                  </header>
+                {issues.length > 0 && (
+                  <div className="settings-issues" role="alert">
+                    <strong>Review before saving</strong>
+                    <ul>
+                      {issues.map((issue) => <li key={`${issue.field}-${issue.code}`}>{issue.message}</li>)}
+                    </ul>
+                  </div>
+                )}
 
-                  {section.groups.map((group) => {
-                    const groupFields = group.fields.filter((field) => evaluateSetting(field, draft, evaluationContext).visible);
-                    if (groupFields.length === 0) return null;
-                    const content = (
-                      <div className="settings-group__fields">
-                        {groupFields.map((field) => (
-                          <SettingsField
-                            key={field.id}
-                            setting={field}
-                            value={draft[field.id] ?? field.defaultValue}
-                            evaluation={evaluateSetting(field, draft, evaluationContext)}
-                            context={evaluationContext}
-                            invalid={invalidIds.has(field.id)}
-                            onChange={(value) => update(field.id, value)}
-                            onReset={() => resetField(field.id)}
-                          />
-                        ))}
-                        {group.actions?.length ? (
-                          <div className="settings-group__actions">
-                            {group.actions.map((action) => (
-                              <Link key={action.id} className="button button--secondary button--sm" to={action.path}
-                                onClick={(event) => { if (dirty) { event.preventDefault(); go(action.path); } }}>
-                                {action.label} →
-                              </Link>
-                            ))}
-                          </div>
-                        ) : null}
+                {activeCategory.sections.map((section) => {
+                  const sectionScopes = [...new Set(section.groups
+                    .flatMap((group) => group.fields)
+                    .filter((field) => evaluateSetting(field, draft, evaluationContext).visible)
+                    .map((field) => field.scope))];
+                  return (
+                  <section className="settings-section" key={section.id} aria-labelledby={`${section.id}-title`}>
+                    <header className="settings-section__header">
+                      <div>
+                        <h2 id={`${section.id}-title`}>{section.label === title ? "Configuration" : section.label}</h2>
+                        {section.description && <p>{section.description}</p>}
                       </div>
-                    );
-                    return group.advanced ? (
-                      <details className="settings-group settings-group--advanced" key={group.id}>
-                        <summary>{group.label}<span>Advanced options</span></summary>
-                        {group.description && <p className="settings-group__description">{group.description}</p>}
-                        {content}
-                      </details>
-                    ) : (
-                      <div className="settings-group" key={group.id}>
-                        <h3>{group.label}</h3>
-                        {group.description && <p className="settings-group__description">{group.description}</p>}
-                        {content}
+                      <div className="settings-section__meta">
+                        {sectionScopes.length === 1 && (
+                          <span className="settings-section__scope">
+                            {describeScope(sectionScopes[0], activeCompany?.name ?? "This company", user?.name ?? "You")}
+                          </span>
+                        )}
+                        {section.applicationId && <Badge tone="sky">Application specific</Badge>}
                       </div>
-                    );
-                  })}
+                    </header>
 
-                  {section.groups.every((group) => group.fields.every((field) => !evaluateSetting(field, draft, evaluationContext).visible)) && (
-                    <EmptyState title="No active controls" description="Turn on a prerequisite feature to reveal its settings." />
+                    {section.groups.map((group) => {
+                      const groupFields = group.fields.filter((field) => evaluateSetting(field, draft, evaluationContext).visible);
+                      if (groupFields.length === 0) return null;
+                      const scopes = collectScopes(groupFields);
+                      const content = (
+                        <div className="settings-group__fields">
+                          {groupFields.map((field) => {
+                            const current = draft[field.id] ?? field.defaultValue;
+                            const saved = values[field.id] ?? field.defaultValue;
+                            return (
+                            <SettingsField
+                              key={field.id}
+                              setting={field}
+                              value={current}
+                              evaluation={evaluateSetting(field, draft, evaluationContext)}
+                              context={evaluationContext}
+                              invalid={invalidIds.has(field.id)}
+                              showScope={scopes.length > 1}
+                              modified={JSON.stringify(current) !== JSON.stringify(saved)}
+                              onChange={(value) => update(field.id, value)}
+                              onReset={() => resetField(field.id)}
+                            />
+                            );
+                          })}
+                          {group.actions?.length ? (
+                            <div className="settings-group__actions">
+                              {group.actions.map((action) => (
+                                <Link key={action.id} className="button button--secondary button--sm" to={action.path}
+                                  onClick={(event) => { if (dirty) { event.preventDefault(); go(action.path); } }}>
+                                  {action.label} →
+                                </Link>
+                              ))}
+                            </div>
+                          ) : null}
+                        </div>
+                      );
+                      const heading = (
+                        <div className="settings-group__heading">
+                          <h3>{group.label}</h3>
+                          {sectionScopes.length > 1 && scopes.length === 1 && (
+                            <span className="settings-group__scope">
+                              {describeScope(scopes[0], activeCompany?.name ?? "This company", user?.name ?? "You")}
+                            </span>
+                          )}
+                        </div>
+                      );
+                      const description = group.description && <p className="settings-group__description">{group.description}</p>;
+                      return group.advanced ? (
+                        <details className="settings-group settings-group--advanced" key={group.id}>
+                          <summary>{group.label}<span>Advanced options</span></summary>
+                          {description}
+                          {content}
+                        </details>
+                      ) : (
+                        <div className="settings-group" key={group.id}>
+                          {heading}
+                          {description}
+                          {content}
+                        </div>
+                      );
+                    })}
+
+                    {section.groups.every((group) => group.fields.every((field) => !evaluateSetting(field, draft, evaluationContext).visible)) && (
+                      <EmptyState title="No active controls" description="Turn on a prerequisite feature to reveal its settings." />
+                    )}
+                  </section>
+                  );
+                })}
+
+                <div className="settings-footer">
+                  <ConfirmationDialog
+                    trigger={<Button type="button" variant="secondary" disabled={saving || fieldIds.length === 0 || !canEdit}>Reset {activeCategory.label} to defaults</Button>}
+                    title={`Reset ${activeCategory.label}?`}
+                    description={`Every field in ${activeCategory.label} returns to its default value. Saved values for other categories and companies are untouched.`}
+                    confirmLabel="Reset category"
+                    onConfirm={handleResetCategory}
+                  />
+                  {issues.length > 0 && <span className="muted">Resolve highlighted issues before saving.</span>}
+                  {developmentTools ? (
+                    <details className="settings-development">
+                      <summary>Development tools</summary>
+                      <label className="settings-actions__simulate">
+                        <input type="checkbox" checked={simulateFailure} onChange={(event) => setSimulateFailure(event.target.checked)} />
+                        Simulate save failure
+                      </label>
+                      <p>Used only to verify error states. No production setting is affected.</p>
+                    </details>
+                  ) : (
+                    <span className="muted">Changes are saved to this browser only.</span>
                   )}
-                </section>
-              ))}
-
-              <div className="settings-footer">
-                <ConfirmationDialog
-                  trigger={<Button type="button" variant="secondary" disabled={saving || fieldIds.length === 0}>Reset {activeCategory.label} to defaults</Button>}
-                  title={`Reset ${activeCategory.label}?`}
-                  description={`Every field in ${activeCategory.label} returns to its default value. Saved values for other categories and companies are untouched.`}
-                  confirmLabel="Reset category"
-                  onConfirm={handleResetCategory}
-                />
-                {issues.length > 0 && <span className="muted">Resolve highlighted issues before saving.</span>}
-                <span className="muted">{settingsCatalog.length} categories available</span>
-              </div>
-            </>
-          )}
-        </div>
-      </div>
+                </div>
+              </>
+            )}
+          </>
+        )}
+      </SettingsLayout>
     </div>
   );
 }
